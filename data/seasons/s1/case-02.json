@@ -41,7 +41,7 @@
   {
    "id": "c1",
    "kind": "cmd",
-   "text": "서버 코드 전체에서 innerHTML 이 쓰인 곳을 grep -rn 으로 찾기",
+   "text": "서버 코드 폴더 /srv/hanbitnet 전체에서 innerHTML 이 쓰인 곳 찾기",
    "cmdHint": "grep -rn",
    "reveal": [
     "C1"
@@ -55,12 +55,15 @@
     "from": "서하은",
     "text": "두 군데가 나왔지? banner.js 는 관리자가 쓴 고정 문구라 사용자 입력이 안 들어가. search.js 를 의심해보자. 그 전에 실제로 그 링크가 퍼졌는지 접속 기록도 확인하자."
    },
-   "explain": "-r 은 폴더 안의 모든 파일을 한꺼번에 뒤지는 옵션이야. -rn 처럼 옵션 두 개를 붙여 쓸 수 있어. 모양: grep -rn 찾을말 폴더경로. 결과는 \"파일경로:줄번호:그 줄\" 모양이라 위험한 출력이 어느 파일 몇째 줄에 있는지 한눈에 보여. 서버 코드는 /srv/hanbitnet."
+   "explain": "-r 은 폴더 안의 모든 파일을 한꺼번에 뒤지는 옵션이야. -rn 처럼 옵션 두 개를 붙여 쓸 수 있어. 모양: grep -rn 찾을말 폴더경로. 결과는 \"파일경로:줄번호:그 줄\" 모양이라 위험한 출력이 어느 파일 몇째 줄에 있는지 한눈에 보여. 서버 코드는 /srv/hanbitnet.",
+   "where": [
+    "/srv/hanbitnet"
+   ]
   },
   {
    "id": "c2",
    "kind": "cmd",
-   "text": "access.log 에서 NULL 이 퍼뜨린 검색 링크 기록 찾기",
+   "text": "/var/log/access.log 에서 NULL 이 퍼뜨린 검색 링크 기록 찾기",
    "cmdHint": "grep",
    "reveal": [
     "C2"
@@ -70,19 +73,25 @@
     "NULL 이라는 말이 기록 어딘가에 남아 있어.",
     "grep NULL /var/log/access.log"
    ],
-   "explain": "검색창 공격은 값이 든 링크를 퍼뜨리는 방식이라, 접속 기록에 그 링크를 연 흔적이 남아. 접속 기록은 /var/log/access.log. 관제실은 NULL 관련 기록에 표시를 남겨뒀어. 모양: grep 찾을말 파일"
+   "explain": "검색창 공격은 값이 든 링크를 퍼뜨리는 방식이라, 접속 기록에 그 링크를 연 흔적이 남아. 접속 기록은 /var/log/access.log. 관제실은 NULL 관련 기록에 표시를 남겨뒀어. 모양: grep 찾을말 파일",
+   "where": [
+    "/var/log/access.log"
+   ]
   },
   {
    "id": "c3",
    "kind": "mark",
-   "text": "search.js 에서 source 와 sink 를 하나씩 표시하기",
+   "text": "/srv/hanbitnet/search/search.js 에서 source 와 sink 를 하나씩 표시하기",
    "cmdHint": "mark 줄 source / mark 줄 sink",
    "hints": [
     "open code /srv/hanbitnet/search/search.js 로 줄 번호를 보자.",
     "source 는 남이 정할 수 있는 값이 들어오는 곳: 주소(location)를 읽는 줄.",
     "sink 는 그 값이 HTML 로 들어가는 줄. mark 줄번호 source, mark 줄번호 sink"
    ],
-   "explain": "source 는 \"남이 정할 수 있는 값이 처음 들어오는 곳\", sink 는 \"그 값이 위험하게 쓰이는 곳\". open code 로 search.js 를 열고 위에서부터 읽어: 주소(location)를 읽는 줄이 source, 그 값이 흘러가 innerHTML 에 들어가는 줄이 sink. 두 줄을 각각 mark 해. 첫 표시를 끝내면 확산 타이머가 멈춰."
+   "explain": "source 는 \"남이 정할 수 있는 값이 처음 들어오는 곳\", sink 는 \"그 값이 위험하게 쓰이는 곳\". open code 로 search.js 를 열고 위에서부터 읽어: 주소(location)를 읽는 줄이 source, 그 값이 흘러가 innerHTML 에 들어가는 줄이 sink. 두 줄을 각각 mark 해. 첫 표시를 끝내면 확산 타이머가 멈춰.",
+   "where": [
+    "/srv/hanbitnet/search/search.js"
+   ]
   },
   {
    "id": "c4",

@@ -81,6 +81,19 @@ export class Terminal {
     this.renderPrompt();
   }
 
+  // 커서 자리에 글자 끼워 넣기 (앞뒤 띄어쓰기 맞춤)
+  insert(text) {
+    const el = this.input;
+    const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? a;
+    const before = el.value.slice(0, a), after = el.value.slice(b);
+    const pre = before && !/\s$/.test(before) ? ' ' : '';
+    const post = after && !/^\s/.test(after) ? ' ' : '';
+    el.value = before + pre + text + post + after;
+    const pos = (before + pre + text + post).length;
+    this.focus();
+    el.setSelectionRange(pos, pos);
+  }
+
   submit() {
     if (this.busy) return;
     const v = this.input.value;

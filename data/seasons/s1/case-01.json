@@ -37,7 +37,7 @@
   {
    "id": "b1",
    "kind": "cmd",
-   "text": "board.log 에서 NULL 이 남긴 줄을 grep -n 으로 찾기",
+   "text": "/var/log/board.log 에서 NULL 이 남긴 줄을 줄 번호와 함께 찾기",
    "cmdHint": "grep -n",
    "reveal": [
     "B1"
@@ -51,12 +51,15 @@
     "from": "서하은",
     "text": "제목이 \"태그가 섞인 입력\" 으로 가려져 있지? 관제실 로그는 위험한 입력을 그대로 보여주지 않게 가려서 기록해. 이제 게시판 목록을 그리는 코드를 보자: /srv/hanbitnet/board/render.js"
    },
-   "explain": "grep 은 긴 파일에서 특정 글자가 든 줄만 골라 보여줘. 모양: grep -n 찾을말 파일경로. -n 을 붙이면 각 줄 앞에 몇 번째 줄인지가 붙어. 게시판 기록은 /var/log/board.log, 찾을 말은 어제 security.log 에서 본 그 서명이야. 대소문자까지 똑같이."
+   "explain": "grep 은 긴 파일에서 특정 글자가 든 줄만 골라 보여줘. 모양: grep -n 찾을말 파일경로. -n 을 붙이면 각 줄 앞에 몇 번째 줄인지가 붙어. 게시판 기록은 /var/log/board.log, 찾을 말은 어제 security.log 에서 본 그 서명이야. 대소문자까지 똑같이.",
+   "where": [
+    "/var/log/board.log"
+   ]
   },
   {
    "id": "b2",
    "kind": "cmd",
-   "text": "게시판 목록을 그리는 코드(render.js) 읽기",
+   "text": "게시판 출력 코드 /srv/hanbitnet/board/render.js 읽기",
    "cmdHint": "open code",
    "reveal": [
     "B2"
@@ -65,19 +68,25 @@
     "cat 으로 읽어도 되지만, open code 경로 로 열면 줄 번호가 붙은 코드 화면이 열려.",
     "open code /srv/hanbitnet/board/render.js"
    ],
-   "explain": "사용자가 쓴 제목이 화면에 어떻게 그려지는지 보려면 그 일을 하는 코드를 읽어야 해. cat 으로도 되지만, open code 파일경로 로 열면 줄 번호가 붙은 코드 화면이 위에 떠. 다음 단계에서 줄 번호가 필요해."
+   "explain": "사용자가 쓴 제목이 화면에 어떻게 그려지는지 보려면 그 일을 하는 코드를 읽어야 해. cat 으로도 되지만, open code 파일경로 로 열면 줄 번호가 붙은 코드 화면이 위에 떠. 다음 단계에서 줄 번호가 필요해.",
+   "where": [
+    "/srv/hanbitnet/board/render.js"
+   ]
   },
   {
    "id": "b3",
    "kind": "mark",
-   "text": "위험한 출력 줄을 sink 로 표시하기",
+   "text": "render.js 에서 위험한 출력 줄을 sink 로 표시하기",
    "cmdHint": "mark 줄 sink",
    "hints": [
     "사용자가 쓴 제목(post.title)이 어디에 들어가는지 따라가 봐.",
     "글자를 HTML 로 해석해서 넣는 속성이 뭐였지? (3주차 2일차)",
     "innerHTML 에 post.title 이 들어가는 줄 번호를 찾아서: mark 그줄번호 sink"
    ],
-   "explain": "sink 는 \"값이 도착해서 위험하게 쓰이는 곳\"이야. 여기서는 사용자가 쓴 글 제목(post.title)이 HTML 로 들어가는 줄. 코드 화면에서 그 줄의 번호를 누르면 sink 버튼이 나오고, 누르면 터미널에 mark 명령이 채워져. Enter 로 실행. 모양: mark 줄번호 sink"
+   "explain": "sink 는 \"값이 도착해서 위험하게 쓰이는 곳\"이야. 여기서는 사용자가 쓴 글 제목(post.title)이 HTML 로 들어가는 줄. 코드 화면에서 그 줄의 번호를 누르면 sink 버튼이 나오고, 누르면 터미널에 mark 명령이 채워져. Enter 로 실행. 모양: mark 줄번호 sink",
+   "where": [
+    "/srv/hanbitnet/board/render.js"
+   ]
   },
   {
    "id": "b4",

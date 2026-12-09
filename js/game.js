@@ -214,7 +214,10 @@ export class Game {
         if (!file) return { lines: [err('open code: 열 파일 경로를 써줘'), gl('예) open code /srv/hanbitnet/board/render.js')], ok: false };
         const abs = this.runner.vfs.resolve(file, sh.cwd, sh.home);
         const n = this.runner.vfs.get(abs);
-        if (!n) return { lines: [err(`open: ${file}: No such file or directory`), gl('그런 파일이 없어. ls 나 find 로 경로를 확인해.')], ok: false };
+        if (!n) {
+          const hits = sh.locate ? sh.locate(file) : [];
+          return { lines: [err(`open: ${file}: No such file or directory`), hits.length ? gl(`'${file}' 는 지금 위치에 없어. 실제 위치: ${hits.join(' , ')}  →  예) open code ${hits[0]}`) : gl('그런 파일이 없어. ls 나 find 로 경로를 확인해.')], ok: false };
+        }
         if (n.type === 'd') return { lines: [err(`open: ${file}: Is a directory`), gl('폴더는 열 수 없어. 안의 파일 경로를 써줘.')], ok: false };
         this.codePath = abs;
         this.code.show(abs, n.content, this.runner.cur.marks);
@@ -679,6 +682,8 @@ export class Game {
       const li = h('li', { class: (done ? 'done' : now ? 'now' : 'lock') + (i === justIdx ? ' just' : '') },
         h('span', { class: 'ic', text: done ? '✓' : now ? '▶' : '·' }),
         h('div', {}, h('div', { text: st.text }), i === first && st.cmdHint ? h('span', { class: 'need', text: '명령: ' + st.cmdHint }) : null,
+          i === first && st.where ? h('div', { class: 'where' }, h('span', { class: 'wl', text: '대상' }),
+            st.where.map((w) => h('button', { class: 'wpath', title: '누르면 터미널에 이 경로가 들어가', text: w, onclick: () => { this.term.insert(w); toast('터미널에 경로를 넣었어: ' + w); } }))) : null,
           i === first && st.explain ? h('details', { class: 'explain', open: !this.s.seen.__explainClosed },
             h('summary', { text: '설명', onclick: (e) => { setTimeout(() => { this.s.seen.__explainClosed = !e.target.parentElement.open; this.saveSoon(); }, 0); } }),
             h('div', { text: st.explain })) : null));

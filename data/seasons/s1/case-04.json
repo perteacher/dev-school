@@ -42,7 +42,7 @@
   {
    "id": "f1",
    "kind": "cmd",
-   "text": "wc -l 로 오늘(guestbook.log)과 어제(guestbook.log.1) 기록 줄 수 비교하기",
+   "text": "오늘(/var/log/guestbook.log)과 어제(/var/log/guestbook.log.1) 기록 줄 수 비교하기",
    "cmdHint": "wc -l",
    "reveal": [
     "F1"
@@ -52,12 +52,16 @@
     "파일은 /var/log/guestbook.log 와 /var/log/guestbook.log.1",
     "wc -l /var/log/guestbook.log /var/log/guestbook.log.1"
    ],
-   "explain": "wc -l 은 파일이 몇 줄인지 세. 로그는 한 줄이 기록 하나라서 줄 수가 곧 기록 수야. 파일을 두 개 주면 각각 세고 합계도 보여줘. 모양: wc -l 파일1 파일2. guestbook.log 가 오늘, guestbook.log.1 이 어제 기록이야(로그는 날마다 번호를 붙여 넘겨)."
+   "explain": "wc -l 은 파일이 몇 줄인지 세. 로그는 한 줄이 기록 하나라서 줄 수가 곧 기록 수야. 파일을 두 개 주면 각각 세고 합계도 보여줘. 모양: wc -l 파일1 파일2. guestbook.log 가 오늘, guestbook.log.1 이 어제 기록이야(로그는 날마다 번호를 붙여 넘겨).",
+   "where": [
+    "/var/log/guestbook.log",
+    "/var/log/guestbook.log.1"
+   ]
   },
   {
    "id": "f2",
    "kind": "cmd",
-   "text": "grep -c 로 NULL 서명이 붙은 글이 몇 개인지 세기",
+   "text": "/var/log/guestbook.log 에서 NULL 서명이 붙은 글이 몇 개인지 세기",
    "cmdHint": "grep -c",
    "reveal": [
     "F2"
@@ -66,12 +70,15 @@
     "-c 를 붙이면 줄 대신 개수만 나와.",
     "grep -c NULL /var/log/guestbook.log"
    ],
-   "explain": "grep 에 -c 를 붙이면 줄 내용 대신 \"몇 줄이 걸렸는지\" 개수만 알려줘. 수백 줄을 눈으로 세지 않아도 돼. 모양: grep -c 찾을말 파일"
+   "explain": "grep 에 -c 를 붙이면 줄 내용 대신 \"몇 줄이 걸렸는지\" 개수만 알려줘. 수백 줄을 눈으로 세지 않아도 돼. 모양: grep -c 찾을말 파일",
+   "where": [
+    "/var/log/guestbook.log"
+   ]
   },
   {
    "id": "f3",
    "kind": "cmd",
-   "text": "서버 코드에서 eval 이 쓰인 곳을 grep -rn 으로 찾기",
+   "text": "서버 코드 폴더 /srv/hanbitnet 전체에서 eval 이 쓰인 곳 찾기",
    "cmdHint": "grep -rn",
    "reveal": [
     "F3"
@@ -80,12 +87,15 @@
     "2주차 5일차에 배운 위험한 함수야.",
     "grep -rn eval /srv/hanbitnet"
    ],
-   "explain": "eval 은 글자를 자바스크립트 코드로 실행하는 함수야. 글자 안에 누가 코드를 숨겨두면 그대로 실행돼서, 코드 리뷰 때 제일 먼저 찾는 위험 함수 중 하나야. 서버 코드 폴더 전체에서 찾아봐. 모양: grep -rn 찾을말 폴더"
+   "explain": "eval 은 글자를 자바스크립트 코드로 실행하는 함수야. 글자 안에 누가 코드를 숨겨두면 그대로 실행돼서, 코드 리뷰 때 제일 먼저 찾는 위험 함수 중 하나야. 서버 코드 폴더 전체에서 찾아봐. 모양: grep -rn 찾을말 폴더",
+   "where": [
+    "/srv/hanbitnet"
+   ]
   },
   {
    "id": "f4",
    "kind": "cmd",
-   "text": "방명록 출력 코드(guestbook.js) 읽기",
+   "text": "방명록 출력 코드 /srv/hanbitnet/guestbook/guestbook.js 읽기",
    "cmdHint": "open code",
    "reveal": [
     "F4"
@@ -93,19 +103,26 @@
    "hints": [
     "open code /srv/hanbitnet/guestbook/guestbook.js"
    ],
-   "explain": "방명록 글을 화면에 그리는 코드를 열어. 모양: open code 파일경로. 경로는 /srv/hanbitnet/guestbook/ 안에 있어."
+   "explain": "방명록 글을 화면에 그리는 코드를 열어. 모양: open code 파일경로. 경로는 /srv/hanbitnet/guestbook/ 안에 있어.",
+   "where": [
+    "/srv/hanbitnet/guestbook/guestbook.js"
+   ]
   },
   {
    "id": "f5",
    "kind": "mark",
-   "text": "두 파일에서 sink 를 하나씩 표시하기 (guestbook.js, settings.js)",
+   "text": "guestbook.js 와 /srv/hanbitnet/admin/settings.js 에서 sink 를 하나씩 표시하기",
    "cmdHint": "mark 파일 줄 sink",
    "hints": [
     "지금 열린 코드가 아닌 파일은 mark 경로 줄 sink 로 표시할 수 있어.",
     "방명록: 이름과 글이 HTML 로 들어가는 곳. 설정: 글자가 코드로 실행되는 곳.",
     "guestbook.js 의 book.innerHTML 줄, settings.js 의 eval 줄"
    ],
-   "explain": "이번엔 sink 가 두 파일에 하나씩 있어. 지금 코드 화면에 열린 파일은 mark 줄번호 sink, 다른 파일은 mark 파일경로 줄번호 sink 처럼 경로까지 써. 방명록은 이름·글이 HTML 로 들어가는 줄, 설정은 글자가 코드로 실행되는 줄이야."
+   "explain": "이번엔 sink 가 두 파일에 하나씩 있어. 지금 코드 화면에 열린 파일은 mark 줄번호 sink, 다른 파일은 mark 파일경로 줄번호 sink 처럼 경로까지 써. 방명록은 이름·글이 HTML 로 들어가는 줄, 설정은 글자가 코드로 실행되는 줄이야.",
+   "where": [
+    "/srv/hanbitnet/guestbook/guestbook.js",
+    "/srv/hanbitnet/admin/settings.js"
+   ]
   },
   {
    "id": "f6",

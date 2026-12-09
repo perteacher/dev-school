@@ -139,8 +139,27 @@ export function createShell(vfs, opts = {}) {
   const err = (t) => ({ t, c: 'err' });
   const gloss = (t) => ({ t: '  ↳ ' + t, c: 'gloss' });
 
-  function notFound(cmd, p) {
-    return [err(`${cmd}: ${p}: No such file or directory`), gloss('그런 파일이나 폴더가 없다는 뜻이야. 경로 철자와 ls 결과를 다시 확인해봐.')];
+  // 이름이 같은 파일을 파일시스템 전체에서 찾아 진짜 위치를 알려준다
+  function locate(p) {
+    const base = String(p).replace(/\/+$/, '').split('/').pop();
+    if (!base || base === '.' || base === '..' || base === '~') return [];
+    const hits = [];
+    vfs.walk('/', (path) => { if (path !== '/' && path.split('/').pop() === base) hits.push(path); });
+    return hits.slice(0, 3);
+  }
+  sh.locate = locate;
+  const here = () => (sh.cwd === home ? '~ (' + home + ')' : sh.cwd);
+  function notFound(cmd, p, example) {
+    const out = [err(`${cmd}: ${p}: No such file or directory`)];
+    const hits = locate(p);
+    if (hits.length) {
+      const dir = hits[0].slice(0, hits[0].lastIndexOf('/')) || '/';
+      out.push(gloss(`'${p}' 는 지금 위치 ${here()} 에 없어. 실제 위치: ${hits.join(' , ')}`));
+      out.push(gloss(`경로를 / 부터 통째로 써줘. 예) ${example ? example(hits[0]) : cmd + ' ' + hits[0]}   (또는 cd ${dir} 로 이동한 뒤 이름만)`));
+    } else {
+      out.push(gloss(`그런 파일이나 폴더가 없어. 지금 위치는 ${here()}. 철자를 확인하거나, 이름을 알면 find / -name "이름" 으로 위치를 찾아봐.`));
+    }
+    return out;
   }
 
   sh.prompt = () => {
@@ -314,7 +333,13 @@ export function createShell(vfs, opts = {}) {
     for (const f of targets) {
       const abs = vfs.resolve(f, sh.cwd, home);
       const n = vfs.get(abs);
-      if (!n) { lines.push({ t: `grep: ${f}: No such file or directory`, c: 'err' }); ok = false; continue; }
+      if (!n) {
+        const pn = vfs.get(vfs.resolve(pat, sh.cwd, home));
+        if (pn && pn.type === 'f') { lines.push(err(`grep: ${f}: No such file or directory`), gloss(`순서가 반대인 것 같아. grep 은 "찾을말" 이 먼저, "파일" 이 나중이야. 예) grep ${f} ${pat}`)); ok = false; continue; }
+        const flagStr = [...a.flags].length ? '-' + [...a.flags].join('') + ' ' : '';
+        lines.push(...notFound('grep', f, (hit) => `grep ${flagStr}${pat} ${hit}`).map((l, i) => (i === 0 ? { t: `grep: ${f}: No such file or directory`, c: 'err' } : l)));
+        ok = false; continue;
+      }
       paths.push(abs);
       if (n.type === 'd') {
         if (!rec) { lines.push({ t: `grep: ${f}: Is a directory`, c: 'err' }, gloss('폴더 안을 뒤지려면 -r 을 붙여.')); continue; }
@@ -349,6 +374,15 @@ export function createShell(vfs, opts = {}) {
         lines.push({ seg });
       });
       if (cnt) lines.push({ t: (multi ? shown + ':' : '') + c });
+    }
+    if (list.length && !cnt && !lines.some((l) => l.seg)) {
+      lines.push({ t: '(찾는 말이 든 줄이 하나도 없어)', c: 'dim' });
+      let alt = 0;
+      if (!ci && !inv) { const ri = new RegExp(re.source, 'i'); for (const [, , node] of list) alt += node.content.split('\n').filter((l) => ri.test(l)).length; }
+      if (alt) lines.push(gloss(`grep 은 대소문자를 구분해. 대소문자를 무시하는 -i 를 붙이면 ${alt}줄이 나와. 찾을 말의 대소문자를 다시 봐.`));
+      else lines.push(gloss('찾을 말 철자와 파일이 맞는지 확인해. 사건 파일 목표 아래 "대상" 칸에 볼 파일 경로가 적혀 있어.'));
+      lines.push(gloss('결과가 없었으니 행동력은 쓰지 않았어.'));
+      return { lines, ok: false, paths };
     }
     return { lines, ok: ok || paths.length > 0, paths };
   };
