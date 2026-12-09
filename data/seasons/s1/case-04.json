@@ -1,0 +1,274 @@
+{
+ "id": "c04",
+ "no": 4,
+ "title": "NULL 의 첫 경고",
+ "subtitle": "방명록과 관리자 설정",
+ "time": "night",
+ "difficulty": 5,
+ "ap": 9,
+ "timer": 7,
+ "concept": "저장형 XSS 와 eval",
+ "fs": {
+  "/home/student/welcome.txt": "블루랜턴 관제실에 온 걸 환영해!\n\n여기는 네 홈 폴더야. 이 컴퓨터는 한빛넷 서버를 지켜보는 관제실 PC다.\n모르는 명령은 help, 명령 하나의 사용법은 help 명령이름 으로 볼 수 있어.\n",
+  "/home/student/notes/todo.txt": "- 동아리 회의록 정리\n- 서버 점검표 업데이트\n- 부장한테 grep 물어보기\n",
+  "/etc/hostname": "hanbit\n",
+  "/etc/hanbitnet.conf": "# 한빛넷 설정\nsite_name = 한빛중학교 한빛넷\ndebug = false\nlog_dir = /var/log\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n학교 포털 서버 코드.\n- board/   공지 게시판\n- search/  검색\n- club/    동아리 소개\n- guestbook/ 방명록\n- admin/   관리자 도구\n",
+  "/srv/hanbitnet/lib/util.js": "// 공용 도구 함수\nexport function formatDate(d) {\n  return d.toISOString().slice(0, 10);\n}\n\nexport function clamp(v, lo, hi) {\n  return Math.max(lo, Math.min(hi, v));\n}\n",
+  "/var/log/syslog": "Dec  8 00:00:01 hanbit CRON[311]: (root) CMD (logrotate)\nDec  8 02:30:00 hanbit kernel: disk usage 71% on /srv\nDec  8 06:00:01 hanbit CRON[902]: (root) CMD (backup.sh)\n",
+  "/var/log/guestbook.log": "2026-12-08 00:00:11 POST /guestbook name=\"하린\" len=17 ip=10.12.5.9\n2026-12-08 00:01:33 POST /guestbook name=\"지호\" len=30 ip=10.12.4.52\n2026-12-08 00:03:12 POST /guestbook name=\"예준\" len=13 ip=172.16.0.8\n2026-12-08 00:03:14 POST /guestbook name=\"민준\" len=24 ip=10.12.3.21\n2026-12-08 00:03:22 POST /guestbook name=\"지우\" len=13 ip=10.12.4.52\n2026-12-08 00:07:17 POST /guestbook name=\"하린\" len=28 ip=10.12.3.21\n2026-12-08 00:07:55 POST /guestbook name=\"도윤\" len=32 ip=10.12.6.71\n2026-12-08 00:09:11 POST /guestbook name=\"민준\" len=6 ip=10.12.4.17\n2026-12-08 00:10:45 POST /guestbook name=\"지우\" len=37 ip=10.12.5.9\n2026-12-08 00:16:18 POST /guestbook name=\"시우\" len=16 ip=10.12.3.21\n2026-12-08 00:16:58 POST /guestbook name=\"지우\" len=33 ip=10.12.6.71\n2026-12-08 00:17:32 POST /guestbook name=\"도윤\" len=30 ip=10.12.3.44\n2026-12-08 00:18:53 POST /guestbook name=\"수아\" len=16 ip=10.12.5.33\n2026-12-08 00:19:06 POST /guestbook name=\"지우\" len=15 ip=10.12.4.52\n2026-12-08 00:20:16 POST /guestbook name=\"수아\" len=43 ip=10.12.4.52\n2026-12-08 00:22:22 POST /guestbook name=\"민준\" len=35 ip=10.12.5.33\n2026-12-08 00:22:38 POST /guestbook name=\"지호\" len=40 ip=10.12.5.33\n2026-12-08 00:23:46 POST /guestbook name=\"수아\" len=36 ip=10.12.4.17\n2026-12-08 00:24:59 POST /guestbook name=\"지호\" len=7 ip=10.12.6.71\n2026-12-08 00:25:00 POST /guestbook name=\"도윤\" len=33 ip=10.12.5.33\n2026-12-08 00:29:19 POST /guestbook name=\"도윤\" len=11 ip=10.12.5.9\n2026-12-08 00:29:54 POST /guestbook name=\"민준\" len=28 ip=10.12.6.71\n2026-12-08 00:30:20 POST /guestbook name=\"예준\" len=14 ip=172.16.0.8\n2026-12-08 00:30:26 POST /guestbook name=\"도윤\" len=16 ip=10.12.3.21\n2026-12-08 00:32:20 POST /guestbook name=\"서윤\" len=35 ip=10.12.3.44\n2026-12-08 00:33:03 POST /guestbook name=\"수아\" len=21 ip=10.12.5.33\n2026-12-08 00:33:23 POST /guestbook name=\"예준\" len=41 ip=10.12.6.71\n2026-12-08 00:34:09 POST /guestbook name=\"수아\" len=44 ip=10.12.3.21\n2026-12-08 00:34:17 POST /guestbook name=\"지호\" len=5 ip=10.12.4.52\n2026-12-08 00:34:59 POST /guestbook name=\"민준\" len=7 ip=10.12.5.33\n2026-12-08 00:38:32 POST /guestbook name=\"서윤\" len=14 ip=10.12.3.21\n2026-12-08 00:38:44 POST /guestbook name=\"예준\" len=30 ip=10.12.5.33\n2026-12-08 00:42:08 POST /guestbook name=\"하린\" len=27 ip=172.16.0.8\n2026-12-08 00:42:16 POST /guestbook name=\"하린\" len=17 ip=10.12.4.52\n2026-12-08 00:45:03 POST /guestbook name=\"도윤\" len=23 ip=10.12.5.9\n2026-12-08 00:47:52 POST /guestbook name=\"지호\" len=9 ip=10.12.6.71\n2026-12-08 00:49:35 POST /guestbook name=\"수아\" len=30 ip=10.12.4.52\n2026-12-08 00:51:13 POST /guestbook name=\"도윤\" len=42 ip=10.12.6.71\n2026-12-08 00:52:54 POST /guestbook name=\"지우\" len=13 ip=172.16.0.8\n2026-12-08 00:53:42 POST /guestbook name=\"도윤\" len=13 ip=10.12.5.33\n2026-12-08 00:54:06 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=172.16.0.8 sig=NULL\n2026-12-08 01:01:25 POST /guestbook name=\"시우\" len=22 ip=10.12.4.17\n2026-12-08 01:01:35 POST /guestbook name=\"하은\" len=41 ip=10.12.5.33\n2026-12-08 01:01:47 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.21 sig=NULL\n2026-12-08 01:02:06 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.44 sig=NULL\n2026-12-08 01:05:22 POST /guestbook name=\"지호\" len=16 ip=172.16.0.8\n2026-12-08 01:06:22 POST /guestbook name=\"하린\" len=28 ip=10.12.6.71\n2026-12-08 01:09:50 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 01:13:45 POST /guestbook name=\"시우\" len=11 ip=10.12.4.52\n2026-12-08 01:14:41 POST /guestbook name=\"수아\" len=42 ip=10.12.5.33\n2026-12-08 01:18:17 POST /guestbook name=\"지호\" len=33 ip=10.12.5.9\n2026-12-08 01:19:04 POST /guestbook name=\"민준\" len=11 ip=10.12.3.21\n2026-12-08 01:20:42 POST /guestbook name=\"하린\" len=9 ip=10.12.5.33\n2026-12-08 01:20:56 POST /guestbook name=\"지호\" len=37 ip=10.12.6.71\n2026-12-08 01:21:53 POST /guestbook name=\"도윤\" len=35 ip=10.12.4.17\n2026-12-08 01:23:15 POST /guestbook name=\"시우\" len=8 ip=10.12.5.9\n2026-12-08 01:23:54 POST /guestbook name=\"수아\" len=22 ip=10.12.4.17\n2026-12-08 01:24:26 POST /guestbook name=\"하린\" len=11 ip=10.12.4.52\n2026-12-08 01:27:12 POST /guestbook name=\"지호\" len=10 ip=10.12.3.21\n2026-12-08 01:27:30 POST /guestbook name=\"지호\" len=8 ip=10.12.5.33\n2026-12-08 01:27:53 POST /guestbook name=\"지호\" len=37 ip=10.12.6.71\n2026-12-08 01:28:27 POST /guestbook name=\"도윤\" len=28 ip=10.12.5.9\n2026-12-08 01:28:48 POST /guestbook name=\"민준\" len=30 ip=10.12.4.52\n2026-12-08 01:30:47 POST /guestbook name=\"서윤\" len=28 ip=10.12.3.21\n2026-12-08 01:33:46 POST /guestbook name=\"예준\" len=29 ip=10.12.5.9\n2026-12-08 01:34:40 POST /guestbook name=\"서윤\" len=42 ip=10.12.5.9\n2026-12-08 01:37:02 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 01:37:45 POST /guestbook name=\"지우\" len=20 ip=10.12.3.21\n2026-12-08 01:39:37 POST /guestbook name=\"지우\" len=26 ip=10.12.4.17\n2026-12-08 01:39:57 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.21 sig=NULL\n2026-12-08 01:40:30 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.9 sig=NULL\n2026-12-08 01:41:33 POST /guestbook name=\"예준\" len=35 ip=172.16.0.8\n2026-12-08 01:41:45 POST /guestbook name=\"하은\" len=38 ip=10.12.4.52\n2026-12-08 01:43:41 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 01:44:17 POST /guestbook name=\"하린\" len=8 ip=10.12.3.44\n2026-12-08 01:45:57 POST /guestbook name=\"하린\" len=6 ip=10.12.5.33\n2026-12-08 01:47:46 POST /guestbook name=\"수아\" len=24 ip=10.12.6.71\n2026-12-08 01:49:20 POST /guestbook name=\"수아\" len=44 ip=10.12.6.71\n2026-12-08 01:51:02 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 01:51:36 POST /guestbook name=\"수아\" len=10 ip=172.16.0.8\n2026-12-08 01:54:57 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.4.52 sig=NULL\n2026-12-08 01:56:27 POST /guestbook name=\"민준\" len=26 ip=10.12.6.71\n2026-12-08 01:57:16 POST /guestbook name=\"하린\" len=32 ip=172.16.0.8\n2026-12-08 02:00:20 POST /guestbook name=\"민준\" len=35 ip=10.12.5.33\n2026-12-08 02:02:47 POST /guestbook name=\"시우\" len=12 ip=10.12.6.71\n2026-12-08 02:03:13 POST /guestbook name=\"도윤\" len=20 ip=10.12.4.17\n2026-12-08 02:06:27 POST /guestbook name=\"지호\" len=40 ip=10.12.6.71\n2026-12-08 02:07:53 POST /guestbook name=\"하은\" len=29 ip=10.12.3.21\n2026-12-08 02:09:12 POST /guestbook name=\"도윤\" len=44 ip=10.12.5.33\n2026-12-08 02:10:08 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.44 sig=NULL\n2026-12-08 02:12:00 POST /guestbook name=\"지호\" len=41 ip=10.12.3.21\n2026-12-08 02:12:49 POST /guestbook name=\"민준\" len=5 ip=10.12.5.33\n2026-12-08 02:13:41 POST /guestbook name=\"하린\" len=8 ip=10.12.5.9\n2026-12-08 02:13:52 POST /guestbook name=\"지우\" len=17 ip=10.12.5.33\n2026-12-08 02:14:31 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 02:17:11 POST /guestbook name=\"하은\" len=44 ip=10.12.4.52\n2026-12-08 02:19:15 POST /guestbook name=\"지호\" len=7 ip=10.12.5.9\n2026-12-08 02:19:40 POST /guestbook name=\"서윤\" len=38 ip=10.12.5.9\n2026-12-08 02:22:24 POST /guestbook name=\"수아\" len=28 ip=10.12.4.52\n2026-12-08 02:24:32 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.21 sig=NULL\n2026-12-08 02:25:27 POST /guestbook name=\"하은\" len=21 ip=10.12.5.9\n2026-12-08 02:26:10 POST /guestbook name=\"도윤\" len=21 ip=10.12.5.33\n2026-12-08 02:27:05 POST /guestbook name=\"도윤\" len=40 ip=10.12.5.33\n2026-12-08 02:27:57 POST /guestbook name=\"도윤\" len=41 ip=10.12.4.17\n2026-12-08 02:30:43 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 02:30:45 POST /guestbook name=\"수아\" len=8 ip=10.12.5.9\n2026-12-08 02:34:55 POST /guestbook name=\"도윤\" len=18 ip=10.12.4.52\n2026-12-08 02:34:56 POST /guestbook name=\"지우\" len=20 ip=10.12.3.21\n2026-12-08 02:40:19 POST /guestbook name=\"수아\" len=38 ip=10.12.6.71\n2026-12-08 02:40:43 POST /guestbook name=\"하린\" len=38 ip=10.12.3.44\n2026-12-08 02:41:22 POST /guestbook name=\"수아\" len=29 ip=10.12.3.21\n2026-12-08 02:43:58 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=172.16.0.8 sig=NULL\n2026-12-08 02:45:17 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.4.52 sig=NULL\n2026-12-08 02:45:43 POST /guestbook name=\"민준\" len=17 ip=10.12.3.21\n2026-12-08 02:49:16 POST /guestbook name=\"수아\" len=38 ip=10.12.4.17\n2026-12-08 02:54:09 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 02:54:24 POST /guestbook name=\"도윤\" len=32 ip=10.12.3.44\n2026-12-08 02:54:30 POST /guestbook name=\"하린\" len=24 ip=10.12.4.17\n2026-12-08 02:55:02 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.4.17 sig=NULL\n2026-12-08 02:56:13 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.44 sig=NULL\n2026-12-08 02:57:02 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 02:57:31 POST /guestbook name=\"하린\" len=35 ip=10.12.5.33\n2026-12-08 02:57:36 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=172.16.0.8 sig=NULL\n2026-12-08 02:59:10 POST /guestbook name=\"도윤\" len=36 ip=10.12.5.9\n2026-12-08 02:59:47 POST /guestbook name=\"도윤\" len=13 ip=10.12.5.9\n2026-12-08 03:01:49 POST /guestbook name=\"지우\" len=24 ip=10.12.3.21\n2026-12-08 03:02:15 POST /guestbook name=\"서윤\" len=29 ip=10.12.4.17\n2026-12-08 03:02:51 POST /guestbook name=\"수아\" len=37 ip=10.12.5.9\n2026-12-08 03:07:57 POST /guestbook name=\"하은\" len=33 ip=10.12.4.17\n2026-12-08 03:09:45 POST /guestbook name=\"하은\" len=18 ip=10.12.3.44\n2026-12-08 03:10:12 POST /guestbook name=\"민준\" len=29 ip=172.16.0.8\n2026-12-08 03:11:33 POST /guestbook name=\"하린\" len=27 ip=10.12.3.21\n2026-12-08 03:12:17 POST /guestbook name=\"지호\" len=22 ip=10.12.3.44\n2026-12-08 03:13:24 POST /guestbook name=\"시우\" len=12 ip=10.12.4.17\n2026-12-08 03:13:36 POST /guestbook name=\"도윤\" len=6 ip=172.16.0.8\n2026-12-08 03:15:38 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 03:17:17 POST /guestbook name=\"민준\" len=16 ip=10.12.4.52\n2026-12-08 03:17:22 POST /guestbook name=\"예준\" len=40 ip=10.12.6.71\n2026-12-08 03:18:11 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 03:19:54 POST /guestbook name=\"서윤\" len=26 ip=10.12.3.21\n2026-12-08 03:20:31 POST /guestbook name=\"예준\" len=25 ip=10.12.5.33\n2026-12-08 03:22:54 POST /guestbook name=\"서윤\" len=12 ip=10.12.6.71\n2026-12-08 03:22:57 POST /guestbook name=\"예준\" len=33 ip=10.12.4.17\n2026-12-08 03:23:15 POST /guestbook name=\"도윤\" len=29 ip=10.12.5.33\n2026-12-08 03:23:37 POST /guestbook name=\"도윤\" len=43 ip=10.12.6.71\n2026-12-08 03:25:05 POST /guestbook name=\"서윤\" len=23 ip=10.12.6.71\n2026-12-08 03:25:35 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 03:25:36 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 03:26:04 POST /guestbook name=\"지호\" len=14 ip=172.16.0.8\n2026-12-08 03:28:32 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 03:28:53 POST /guestbook name=\"시우\" len=21 ip=10.12.3.21\n2026-12-08 03:30:55 POST /guestbook name=\"서윤\" len=5 ip=10.12.3.44\n2026-12-08 03:30:57 POST /guestbook name=\"수아\" len=23 ip=10.12.4.17\n2026-12-08 03:31:24 POST /guestbook name=\"예준\" len=44 ip=10.12.5.33\n2026-12-08 03:31:44 POST /guestbook name=\"지호\" len=35 ip=10.12.6.71\n2026-12-08 03:32:47 POST /guestbook name=\"하린\" len=25 ip=172.16.0.8\n2026-12-08 03:33:09 POST /guestbook name=\"예준\" len=34 ip=10.12.3.21\n2026-12-08 03:35:33 POST /guestbook name=\"하린\" len=24 ip=10.12.3.21\n2026-12-08 03:36:16 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 03:38:10 POST /guestbook name=\"지호\" len=30 ip=10.12.4.17\n2026-12-08 03:39:17 POST /guestbook name=\"하은\" len=18 ip=10.12.4.52\n2026-12-08 03:39:26 POST /guestbook name=\"서윤\" len=39 ip=10.12.6.71\n2026-12-08 03:39:48 POST /guestbook name=\"민준\" len=6 ip=10.12.3.44\n2026-12-08 03:40:10 POST /guestbook name=\"예준\" len=42 ip=172.16.0.8\n2026-12-08 03:41:03 POST /guestbook name=\"하은\" len=13 ip=172.16.0.8\n2026-12-08 03:41:27 POST /guestbook name=\"민준\" len=9 ip=10.12.5.33\n2026-12-08 03:41:43 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 03:42:41 POST /guestbook name=\"서윤\" len=8 ip=172.16.0.8\n2026-12-08 03:44:11 POST /guestbook name=\"수아\" len=11 ip=10.12.5.9\n2026-12-08 03:45:31 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 03:47:58 POST /guestbook name=\"서윤\" len=24 ip=10.12.6.71\n2026-12-08 03:49:05 POST /guestbook name=\"민준\" len=42 ip=10.12.5.9\n2026-12-08 03:49:48 POST /guestbook name=\"수아\" len=9 ip=172.16.0.8\n2026-12-08 03:49:53 POST /guestbook name=\"지호\" len=28 ip=10.12.3.44\n2026-12-08 03:55:54 POST /guestbook name=\"지우\" len=29 ip=10.12.3.21\n2026-12-08 03:56:05 POST /guestbook name=\"서윤\" len=28 ip=10.12.4.52\n2026-12-08 03:56:32 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 03:57:55 POST /guestbook name=\"민준\" len=8 ip=10.12.5.9\n2026-12-08 04:01:49 POST /guestbook name=\"수아\" len=30 ip=10.12.6.71\n2026-12-08 04:03:21 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.21 sig=NULL\n2026-12-08 04:05:16 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.9 sig=NULL\n2026-12-08 04:08:17 POST /guestbook name=\"민준\" len=32 ip=10.12.3.44\n2026-12-08 04:12:22 POST /guestbook name=\"민준\" len=33 ip=10.12.3.21\n2026-12-08 04:19:57 POST /guestbook name=\"서윤\" len=11 ip=10.12.4.52\n2026-12-08 04:22:16 POST /guestbook name=\"서윤\" len=20 ip=10.12.4.52\n2026-12-08 04:23:59 POST /guestbook name=\"지우\" len=10 ip=10.12.5.9\n2026-12-08 04:24:21 POST /guestbook name=\"시우\" len=37 ip=10.12.6.71\n2026-12-08 04:24:42 POST /guestbook name=\"예준\" len=8 ip=10.12.3.44\n2026-12-08 04:27:28 POST /guestbook name=\"예준\" len=5 ip=10.12.5.33\n2026-12-08 04:28:09 POST /guestbook name=\"민준\" len=26 ip=10.12.4.17\n2026-12-08 04:29:28 POST /guestbook name=\"서윤\" len=42 ip=10.12.3.44\n2026-12-08 04:30:58 POST /guestbook name=\"수아\" len=30 ip=172.16.0.8\n2026-12-08 04:32:01 POST /guestbook name=\"시우\" len=23 ip=10.12.5.9\n2026-12-08 04:34:36 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=172.16.0.8 sig=NULL\n2026-12-08 04:36:03 POST /guestbook name=\"하린\" len=29 ip=10.12.5.33\n2026-12-08 04:40:53 POST /guestbook name=\"지우\" len=43 ip=10.12.5.9\n2026-12-08 04:41:12 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.9 sig=NULL\n2026-12-08 04:41:55 POST /guestbook name=\"지호\" len=26 ip=10.12.4.52\n2026-12-08 04:42:45 POST /guestbook name=\"예준\" len=32 ip=10.12.3.21\n2026-12-08 04:43:38 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.5.33 sig=NULL\n2026-12-08 04:43:38 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.6.71 sig=NULL\n2026-12-08 04:43:45 POST /guestbook name=\"[가려짐: 태그가 섞인 입력]\" text=\"[가려짐: 태그가 섞인 입력]\" ip=10.12.3.44 sig=NULL\n2026-12-08 04:44:12 POST /guestbook name=\"서윤\" len=29 ip=10.12.4.52\n2026-12-08 04:45:47 POST /guestbook name=\"지우\" len=24 ip=10.12.5.9\n2026-12-08 04:48:25 POST /guestbook name=\"예준\" len=21 ip=10.12.5.33\n2026-12-08 04:48:49 POST /guestbook name=\"수아\" len=17 ip=10.12.4.17\n2026-12-08 04:50:17 POST /guestbook name=\"민준\" len=28 ip=10.12.3.21\n2026-12-08 04:50:57 POST /guestbook name=\"하린\" len=8 ip=10.12.4.52\n2026-12-08 04:51:15 POST /guestbook name=\"도윤\" len=42 ip=10.12.4.52\n2026-12-08 04:51:17 POST /guestbook name=\"서윤\" len=31 ip=172.16.0.8\n2026-12-08 04:54:36 POST /guestbook name=\"지호\" len=15 ip=10.12.4.17\n2026-12-08 04:54:41 POST /guestbook name=\"하린\" len=22 ip=10.12.4.17\n2026-12-08 04:54:49 POST /guestbook name=\"예준\" len=31 ip=10.12.5.33\n2026-12-08 04:56:03 POST /guestbook name=\"예준\" len=29 ip=10.12.6.71\n",
+  "/var/log/guestbook.log.1": "2026-12-07 08:43:08 POST /guestbook name=\"하린\" len=35 ip=10.12.5.9\n2026-12-07 08:54:53 POST /guestbook name=\"예준\" len=23 ip=172.16.0.8\n2026-12-07 09:06:00 POST /guestbook name=\"도윤\" len=25 ip=10.12.3.44\n2026-12-07 10:04:38 POST /guestbook name=\"서윤\" len=36 ip=10.12.3.44\n2026-12-07 10:15:45 POST /guestbook name=\"도윤\" len=44 ip=10.12.3.44\n2026-12-07 11:05:28 POST /guestbook name=\"지호\" len=16 ip=10.12.4.52\n2026-12-07 11:19:55 POST /guestbook name=\"서윤\" len=40 ip=10.12.5.9\n2026-12-07 11:24:10 POST /guestbook name=\"하린\" len=28 ip=10.12.3.21\n2026-12-07 13:02:42 POST /guestbook name=\"민준\" len=8 ip=10.12.3.44\n2026-12-07 13:25:38 POST /guestbook name=\"시우\" len=16 ip=10.12.3.21\n2026-12-07 14:37:44 POST /guestbook name=\"도윤\" len=11 ip=10.12.4.17\n2026-12-07 14:58:26 POST /guestbook name=\"지우\" len=31 ip=10.12.3.44\n2026-12-07 14:59:05 POST /guestbook name=\"하린\" len=27 ip=10.12.5.33\n2026-12-07 17:01:07 POST /guestbook name=\"하린\" len=30 ip=10.12.3.44\n2026-12-07 18:01:46 POST /guestbook name=\"서윤\" len=8 ip=10.12.5.9\n2026-12-07 18:14:57 POST /guestbook name=\"하은\" len=42 ip=10.12.3.21\n2026-12-07 19:49:59 POST /guestbook name=\"도윤\" len=11 ip=10.12.4.52\n2026-12-07 19:56:28 POST /guestbook name=\"지우\" len=30 ip=10.12.6.71\n2026-12-07 20:09:59 POST /guestbook name=\"시우\" len=16 ip=10.12.5.9\n2026-12-07 20:16:37 POST /guestbook name=\"하은\" len=7 ip=10.12.5.33\n2026-12-07 21:43:26 POST /guestbook name=\"지호\" len=6 ip=10.12.5.9\n",
+  "/var/log/cron.log": "2026-12-08 06:00:01 backup.sh start\n2026-12-08 06:00:09 backup.sh FAILED: disk quota exceeded\n",
+  "/var/log/auth.log": "2026-12-08 01:00:02 admin login ok\n2026-12-08 01:00:30 admin password changed\n",
+  "/srv/hanbitnet/guestbook/guestbook.js": "// 방명록: 저장된 글 목록을 화면에 그린다\nimport { loadEntries } from './store.js';\n\nexport async function renderEntries() {\n  const entries = await loadEntries();\n  const book = document.getElementById('book');\n  book.innerHTML = entries\n    .map((e) => `<li><b>${e.name}</b>: ${e.text}</li>`)\n    .join('');\n}\n",
+  "/srv/hanbitnet/guestbook/store.js": "// 방명록 글을 서버에서 가져온다\nexport async function loadEntries() {\n  const res = await fetch('/api/guestbook');\n  return res.json();\n}\n",
+  "/srv/hanbitnet/admin/settings.js": "// 관리자 설정: 서버에 저장된 설정 글자를 객체로 읽는다\nexport async function loadSettings() {\n  const res = await fetch('/admin/settings.txt');\n  const text = await res.text();\n  return eval('(' + text + ')');\n}\n",
+  "/srv/hanbitnet/admin/backup.sh": {
+   "content": "#!/bin/bash\n# 매일 6시 서버 코드 백업\ntar czf /backup/hanbitnet-$(date +%F).tgz /srv/hanbitnet\n",
+   "mode": "-rwxr-xr-x"
+  }
+ },
+ "brief": [
+  {
+   "from": "NULL",
+   "text": "마지막 시험. 방명록에 선물을 잔뜩 남겨뒀어. 열어보는 사람마다 받게 될 거야."
+  },
+  {
+   "from": "서하은",
+   "text": "방명록은 글이 서버에 저장되고, 방문하는 모든 사람의 화면에 그려져. 그래서 한 번 들어간 위험한 입력이 모두에게 퍼지지. 먼저 오늘 기록이 어제보다 얼마나 많은지 세어 보자. wc -l 에 파일 두 개를 같이 줘도 돼."
+  }
+ ],
+ "steps": [
+  {
+   "id": "f1",
+   "kind": "cmd",
+   "text": "wc -l 로 오늘(guestbook.log)과 어제(guestbook.log.1) 기록 줄 수 비교하기",
+   "cmdHint": "wc -l",
+   "reveal": [
+    "F1"
+   ],
+   "hints": [
+    "wc -l 파일1 파일2 처럼 한 번에 셀 수 있어.",
+    "파일은 /var/log/guestbook.log 와 /var/log/guestbook.log.1",
+    "wc -l /var/log/guestbook.log /var/log/guestbook.log.1"
+   ]
+  },
+  {
+   "id": "f2",
+   "kind": "cmd",
+   "text": "grep -c 로 NULL 서명이 붙은 글이 몇 개인지 세기",
+   "cmdHint": "grep -c",
+   "reveal": [
+    "F2"
+   ],
+   "hints": [
+    "-c 를 붙이면 줄 대신 개수만 나와.",
+    "grep -c NULL /var/log/guestbook.log"
+   ]
+  },
+  {
+   "id": "f3",
+   "kind": "cmd",
+   "text": "서버 코드에서 eval 이 쓰인 곳을 grep -rn 으로 찾기",
+   "cmdHint": "grep -rn",
+   "reveal": [
+    "F3"
+   ],
+   "hints": [
+    "2주차 5일차에 배운 위험한 함수야.",
+    "grep -rn eval /srv/hanbitnet"
+   ]
+  },
+  {
+   "id": "f4",
+   "kind": "cmd",
+   "text": "방명록 출력 코드(guestbook.js) 읽기",
+   "cmdHint": "open code",
+   "reveal": [
+    "F4"
+   ],
+   "hints": [
+    "open code /srv/hanbitnet/guestbook/guestbook.js"
+   ]
+  },
+  {
+   "id": "f5",
+   "kind": "mark",
+   "text": "두 파일에서 sink 를 하나씩 표시하기 (guestbook.js, settings.js)",
+   "cmdHint": "mark 파일 줄 sink",
+   "hints": [
+    "지금 열린 코드가 아닌 파일은 mark 경로 줄 sink 로 표시할 수 있어.",
+    "방명록: 이름과 글이 HTML 로 들어가는 곳. 설정: 글자가 코드로 실행되는 곳.",
+    "guestbook.js 의 book.innerHTML 줄, settings.js 의 eval 줄"
+   ]
+  },
+  {
+   "id": "f6",
+   "kind": "link",
+   "text": "증거 보드에서 \"저장된 입력\" 과 \"출력 방식\" 단서 잇기",
+   "cmdHint": "link 카드 카드",
+   "hints": [
+    "open evidence",
+    "NULL 이 남긴 글(저장된 입력)이 어떻게 그려지는지(출력)를 이어.",
+    "link F2 F4"
+   ]
+  },
+  {
+   "id": "f7",
+   "kind": "patch",
+   "patch": "guestbook",
+   "text": "방명록 출력 패치 테스트 통과하기",
+   "cmdHint": "patch show",
+   "hints": [
+    "이름 칸과 글 칸, 둘 다 사용자 입력이야.",
+    "첫 번째 < 만 바꾸는 replace 는 두 번째 태그를 못 막아."
+   ]
+  },
+  {
+   "id": "f8",
+   "kind": "patch",
+   "patch": "settings",
+   "text": "관리자 설정 패치 테스트 통과하기",
+   "cmdHint": "patch show",
+   "hints": [
+    "try/catch 로 감싸도 eval 은 여전히 글자를 실행해.",
+    "데이터 형식만 읽는 함수가 따로 있어 (4주차 2일차)."
+   ]
+  },
+  {
+   "id": "f9",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)"
+  }
+ ],
+ "clues": {
+  "F1": {
+   "title": "방명록 폭증",
+   "text": "오늘 방명록 기록 214줄, 어제 21줄. 평소의 10배."
+  },
+  "F2": {
+   "title": "NULL 의 글 37개",
+   "text": "이름 칸과 글 칸 모두 태그가 섞인 입력. 서버에 저장되어 방문자마다 보게 된다."
+  },
+  "F3": {
+   "title": "설정 읽기에 eval",
+   "text": "admin/settings.js 가 서버의 설정 글자를 eval 로 실행해서 읽는다."
+  },
+  "F4": {
+   "title": "방명록 출력 방식",
+   "text": "guestbook.js 가 이름과 글을 템플릿 문자열로 이어 innerHTML 에 넣는다."
+  },
+  "D6": {
+   "title": "백업 실패",
+   "text": "06:00 backup.sh 실패, 디스크 용량 부족. (따로 처리할 일)"
+  },
+  "D7": {
+   "title": "관리자 로그인",
+   "text": "01:00 관리자 로그인 후 비밀번호 변경. (예정된 작업)"
+  },
+  "D8": {
+   "title": "방명록 저장소",
+   "text": "store.js 는 글을 가져오기만 한다. 출력은 하지 않는다."
+  }
+ },
+ "fileClues": {
+  "/var/log/cron.log": "D6",
+  "/var/log/auth.log": "D7",
+  "/srv/hanbitnet/guestbook/store.js": "D8"
+ },
+ "patches": {
+  "guestbook": {
+   "title": "방명록 출력 고치기",
+   "harness": "<ul id=\"book\"></ul>",
+   "options": [
+    {
+     "label": "글 내용의 첫 번째 < 를 &lt; 로 바꾼 뒤 innerHTML",
+     "code": "function renderEntries(entries) {\n  const book = document.getElementById('book');\n  book.innerHTML = entries\n    .map((e) => `<li><b>${e.name}</b>: ${e.text.replace('<', '&lt;')}</li>`)\n    .join('');\n}\n"
+    },
+    {
+     "label": "이름과 글을 모두 글자로만 넣는다 (createElement + textContent)",
+     "code": "function renderEntries(entries) {\n  const book = document.getElementById('book');\n  book.textContent = '';\n  for (const e of entries) {\n    const li = document.createElement('li');\n    const b = document.createElement('b');\n    b.textContent = e.name;\n    li.append(b, ': ' + e.text);\n    book.appendChild(li);\n  }\n}\n"
+    },
+    {
+     "label": "글 내용만 escapeHTML 한 뒤 innerHTML",
+     "code": "function escapeHTML(s) {\n  return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');\n}\nfunction renderEntries(entries) {\n  const book = document.getElementById('book');\n  book.innerHTML = entries\n    .map((e) => `<li><b>${e.name}</b>: ${escapeHTML(e.text)}</li>`)\n    .join('');\n}\n"
+    }
+   ],
+   "tests": [
+    "평범한 글이 이름과 함께 보인다",
+    "글에 태그가 두 번 섞여도 글자로 보인다",
+    "이름 칸에 태그가 섞여도 글자로 보인다",
+    "이벤트 속성이 섞인 글이 실행되지 않는다"
+   ]
+  },
+  "settings": {
+   "title": "관리자 설정 읽기 고치기",
+   "harness": "",
+   "options": [
+    {
+     "label": "JSON.parse 로 읽고, 실패하면 기본값",
+     "code": "function loadSettings(text) {\n  try {\n    return JSON.parse(text);\n  } catch (e) {\n    return { theme: 'light' };\n  }\n}\n"
+    },
+    {
+     "label": "eval 을 try/catch 로 감싼다",
+     "code": "function loadSettings(text) {\n  try {\n    return eval('(' + text + ')');\n  } catch (e) {\n    return { theme: 'light' };\n  }\n}\n"
+    },
+    {
+     "label": "eval 대신 new Function 으로 읽는다",
+     "code": "function loadSettings(text) {\n  try {\n    return new Function('return ' + text)();\n  } catch (e) {\n    return { theme: 'light' };\n  }\n}\n"
+    }
+   ],
+   "tests": [
+    "정상 설정 글자를 객체로 읽는다",
+    "설정 모양이 아닌 글자는 기본값이 된다",
+    "글자를 코드로 실행하는 함수(eval·new Function)를 쓰지 않는다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "방명록 사건이 검색창 사건보다 더 위험한 이유는?",
+   "o": [
+    "방명록은 글자 수가 더 많아서",
+    "위험한 입력이 서버에 저장돼서 링크를 누르지 않아도 방문하는 모든 사람에게 그려지기 때문에",
+    "방명록은 관리자만 보기 때문에",
+    "방명록은 HTTPS 를 안 써서"
+   ]
+  },
+  {
+   "q": "eval 을 try/catch 로 감싸는 패치가 실패한 이유는?",
+   "o": [
+    "try/catch 문법이 틀려서",
+    "try/catch 는 에러만 잡을 뿐, 글자 안의 코드는 여전히 실행되기 때문에",
+    "eval 이 너무 느려서",
+    "JSON 이 아니라서"
+   ]
+  },
+  {
+   "q": "오늘 기록과 어제 기록의 줄 수를 한 번에 세는 명령은?",
+   "o": [
+    "grep -n guestbook.log",
+    "wc -l guestbook.log guestbook.log.1",
+    "diff -l guestbook.log",
+    "find -c guestbook.log"
+   ]
+  }
+ ],
+ "codex": [
+  "cmd-count",
+  "stored-xss",
+  "no-eval",
+  "defense-depth"
+ ],
+ "cipher": "GE",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "VHH BRX DW WKH GE. 다섯 조각 다 모았지? 풀 수 있으면 풀어봐."
+  },
+  {
+   "from": "서하은",
+   "text": "1장 끝! 진짜 수고했어. 근데 이제부터가 진짜야. 게임 밖 실습장에서 오늘 배운 걸 직접 해봐야 2장이 열려."
+  }
+ ]
+}

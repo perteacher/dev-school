@@ -1,0 +1,183 @@
+{
+ "id": "c01",
+ "no": 1,
+ "title": "굵어진 공지",
+ "subtitle": "게시판이 글자를 HTML로 그린다",
+ "time": "day",
+ "difficulty": 2,
+ "ap": 13,
+ "timer": 0,
+ "concept": "innerHTML 과 textContent",
+ "fs": {
+  "/home/student/welcome.txt": "블루랜턴 관제실에 온 걸 환영해!\n\n여기는 네 홈 폴더야. 이 컴퓨터는 한빛넷 서버를 지켜보는 관제실 PC다.\n모르는 명령은 help, 명령 하나의 사용법은 help 명령이름 으로 볼 수 있어.\n",
+  "/home/student/notes/todo.txt": "- 동아리 회의록 정리\n- 서버 점검표 업데이트\n- 부장한테 grep 물어보기\n",
+  "/etc/hostname": "hanbit\n",
+  "/etc/hanbitnet.conf": "# 한빛넷 설정\nsite_name = 한빛중학교 한빛넷\ndebug = false\nlog_dir = /var/log\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n학교 포털 서버 코드.\n- board/   공지 게시판\n- search/  검색\n- club/    동아리 소개\n- guestbook/ 방명록\n- admin/   관리자 도구\n",
+  "/srv/hanbitnet/lib/util.js": "// 공용 도구 함수\nexport function formatDate(d) {\n  return d.toISOString().slice(0, 10);\n}\n\nexport function clamp(v, lo, hi) {\n  return Math.max(lo, Math.min(hi, v));\n}\n",
+  "/var/log/syslog": "Dec  8 00:00:01 hanbit CRON[311]: (root) CMD (logrotate)\nDec  8 02:30:00 hanbit kernel: disk usage 71% on /srv\nDec  8 06:00:01 hanbit CRON[902]: (root) CMD (backup.sh)\n",
+  "/home/student/.handover.txt": "[인수인계 메모] — 이미 읽음\n",
+  "/var/log/board.log": "2026-12-08 00:21:56 GET  /board/view post=228 user=s20103 status=200\n2026-12-08 00:42:19 GET  /board/list page=2 user=s30224 status=200\n2026-12-08 00:43:02 POST /board/write post=204 user=s20311 title_len=17 status=200\n2026-12-08 00:44:05 GET  /board/list page=2 user=s30112 status=200\n2026-12-08 01:10:38 POST /board/write post=201 user=s20609 title_len=13 status=200\n2026-12-08 01:52:26 GET  /board/list page=2 user=s20609 status=200\n2026-12-08 02:04:21 GET  /board/list page=1 user=s20103 status=200\n2026-12-08 02:05:30 GET  /board/view post=204 user=s20103 status=200\n2026-12-08 02:06:52 POST /board/write post=212 user=s10307 title_len=9 status=200\n2026-12-08 02:12:17 GET  /board/list page=2 user=s20402 status=200\n2026-12-08 02:15:47 GET  /board/view post=212 user=s30224 status=200\n2026-12-08 02:17:40 GET  /board/view post=228 user=s30224 status=200\n2026-12-08 02:19:05 POST /board/write post=202 user=s10307 title_len=16 status=200\n2026-12-08 02:19:27 GET  /board/list page=1 user=s10221 status=200\n2026-12-08 03:11:58 POST /board/write post=231 user=guest title=\"[가려짐: 태그가 섞인 입력]\" sig=NULL status=200\n2026-12-08 02:47:48 POST /board/write post=208 user=s30330 title_len=18 status=200\n2026-12-08 02:54:53 GET  /board/list page=1 user=s30112 status=200\n2026-12-08 02:59:09 POST /board/write post=201 user=s10307 title_len=18 status=200\n2026-12-08 03:16:58 GET  /board/view post=215 user=s30224 status=200\n2026-12-08 03:46:43 GET  /board/list page=3 user=s20217 status=200\n2026-12-08 03:50:37 GET  /board/view post=201 user=s20609 status=200\n2026-12-08 04:22:51 GET  /board/view post=218 user=s20518 status=200\n2026-12-08 04:05:10 WARN /board/list slow_query 1840ms\n2026-12-08 04:23:39 GET  /board/view post=204 user=s20311 status=200\n2026-12-08 04:40:23 GET  /board/list page=1 user=s30112 status=200\n2026-12-08 04:44:35 GET  /board/view post=227 user=s30224 status=200\n2026-12-08 05:06:37 GET  /board/view post=221 user=s20103 status=200\n2026-12-08 05:18:34 POST /board/write post=212 user=s20609 title_len=24 status=200\n2026-12-08 05:57:05 GET  /board/list page=2 user=s30224 status=200\n2026-12-08 06:24:14 GET  /board/list page=3 user=s10115 status=200\n2026-12-08 06:24:47 POST /board/write post=225 user=s30112 title_len=21 status=200\n2026-12-08 06:24:54 POST /board/write post=214 user=s20518 title_len=16 status=200\n2026-12-08 06:54:45 GET  /board/list page=3 user=s10115 status=200\n2026-12-08 06:59:32 GET  /board/view post=216 user=s20103 status=200\n2026-12-08 07:20:27 GET  /board/list page=2 user=s20402 status=200\n2026-12-08 07:22:20 GET  /board/list page=1 user=s20103 status=200\n2026-12-08 07:38:12 GET  /board/view post=201 user=s20402 status=200\n2026-12-08 07:43:18 GET  /board/view post=223 user=s30224 status=200\n2026-12-08 08:04:06 GET  /board/list page=3 user=s10221 status=200\n2026-12-08 08:07:40 GET  /board/list page=1 user=s30224 status=200\n",
+  "/var/log/access.log": "08:01:12 GET /board 200\n08:01:40 GET /board/list 200\n",
+  "/srv/hanbitnet/board/render.js": "// 공지 게시판 목록을 화면에 그린다\nimport { fetchPosts } from './api.js';\n\nexport async function renderBoard() {\n  const posts = await fetchPosts();\n  const list = document.getElementById('list');\n  list.innerHTML = '';\n  for (const post of posts) {\n    // 제목을 목록에 붙인다\n    list.innerHTML += `<li class=\"post\">${post.title}</li>`;\n  }\n}\n",
+  "/srv/hanbitnet/board/api.js": "// 게시판 데이터를 서버에서 가져온다\nexport async function fetchPosts() {\n  const res = await fetch('/api/posts');\n  if (!res.ok) throw new Error('게시판을 불러오지 못했어요');\n  return res.json();\n}\n",
+  "/srv/hanbitnet/board/style.css": ".post { padding: 6px 0; border-bottom: 1px solid #ddd; }\n.post:hover { background: #f6f6f6; }\n"
+ },
+ "brief": [
+  {
+   "from": "강도윤 선생님",
+   "text": "아침부터 민원이다. 공지 게시판 목록이 이상하게 보인대. 231번 글 아래로 글자가 전부 굵게 나온다는구나."
+  },
+  {
+   "from": "서하은",
+   "text": "231번이면 어제 NULL 서명이 찍힌 글이야. 게시판 기록은 /var/log/board.log 에 있어. 이번엔 grep 을 배워보자. 파일에서 원하는 말이 든 줄만 골라주는 명령이야."
+  }
+ ],
+ "steps": [
+  {
+   "id": "b1",
+   "kind": "cmd",
+   "text": "board.log 에서 NULL 이 남긴 줄을 grep -n 으로 찾기",
+   "cmdHint": "grep -n",
+   "reveal": [
+    "B1"
+   ],
+   "hints": [
+    "grep 찾을말 파일 순서로 써. -n 을 붙이면 몇 번째 줄인지도 나와.",
+    "찾을말은 NULL, 파일은 /var/log/board.log",
+    "grep -n NULL /var/log/board.log"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "제목이 \"태그가 섞인 입력\" 으로 가려져 있지? 관제실 로그는 위험한 입력을 그대로 보여주지 않게 가려서 기록해. 이제 게시판 목록을 그리는 코드를 보자: /srv/hanbitnet/board/render.js"
+   }
+  },
+  {
+   "id": "b2",
+   "kind": "cmd",
+   "text": "게시판 목록을 그리는 코드(render.js) 읽기",
+   "cmdHint": "open code",
+   "reveal": [
+    "B2"
+   ],
+   "hints": [
+    "cat 으로 읽어도 되지만, open code 경로 로 열면 줄 번호가 붙은 코드 화면이 열려.",
+    "open code /srv/hanbitnet/board/render.js"
+   ]
+  },
+  {
+   "id": "b3",
+   "kind": "mark",
+   "text": "위험한 출력 줄을 sink 로 표시하기",
+   "cmdHint": "mark 줄 sink",
+   "hints": [
+    "사용자가 쓴 제목(post.title)이 어디에 들어가는지 따라가 봐.",
+    "글자를 HTML 로 해석해서 넣는 속성이 뭐였지? (3주차 2일차)",
+    "innerHTML 에 post.title 이 들어가는 줄 번호를 찾아서: mark 그줄번호 sink"
+   ]
+  },
+  {
+   "id": "b4",
+   "kind": "patch",
+   "patch": "board",
+   "text": "안전한 패치를 골라 테스트 통과하기",
+   "cmdHint": "patch show",
+   "hints": [
+    "patch show 로 후보를 보고, patch apply 번호 → patch test 순서야.",
+    "특정 태그만 지우는 건 다른 태그에 뚫려. 글자로만 넣는 방법을 골라."
+   ]
+  },
+  {
+   "id": "b5",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)"
+  }
+ ],
+ "clues": {
+  "B1": {
+   "title": "231번 글",
+   "text": "새벽 3시 11분, guest 계정이 쓴 글. 제목에 태그가 섞인 입력, 서명 NULL."
+  },
+  "B2": {
+   "title": "목록 출력 코드",
+   "text": "render.js 가 글 제목(post.title)을 innerHTML 로 이어 붙인다."
+  },
+  "D1": {
+   "title": "느린 목록 조회",
+   "text": "04:05 게시판 목록 조회가 1.8초 걸림. (이번 사건과는 관계없어 보인다)"
+  }
+ },
+ "fileClues": {
+  "/srv/hanbitnet/board/api.js": "D1"
+ },
+ "patches": {
+  "board": {
+   "title": "공지 게시판 목록 출력 고치기",
+   "harness": "<ul id=\"list\"></ul>",
+   "options": [
+    {
+     "label": "글 제목을 글자로만 넣는다 (createElement + textContent)",
+     "code": "function renderPosts(posts) {\n  const list = document.getElementById('list');\n  list.textContent = '';\n  for (const post of posts) {\n    const li = document.createElement('li');\n    li.textContent = post.title;\n    list.appendChild(li);\n  }\n}\n"
+    },
+    {
+     "label": "<b> 태그만 지우고 그대로 innerHTML",
+     "code": "function renderPosts(posts) {\n  const list = document.getElementById('list');\n  list.innerHTML = '';\n  for (const post of posts) {\n    const title = post.title.replaceAll('<b>', '').replaceAll('</b>', '');\n    list.innerHTML += `<li>${title}</li>`;\n  }\n}\n"
+    },
+    {
+     "label": "앞뒤 공백만 정리해서 한 번에 innerHTML",
+     "code": "function renderPosts(posts) {\n  const list = document.getElementById('list');\n  list.innerHTML = posts\n    .map((p) => `<li>${p.title.trim()}</li>`)\n    .join('');\n}\n"
+    }
+   ],
+   "tests": [
+    "평범한 제목이 그대로 보인다",
+    "태그가 섞인 제목이 글자로 보인다",
+    "이벤트 속성이 섞인 제목이 실행되지 않는다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "231번 글 아래가 전부 굵게 보인 직접적인 이유는?",
+   "o": [
+    "서버가 느려서",
+    "제목에 섞인 태그가 innerHTML 때문에 진짜 HTML 로 해석돼서",
+    "CSS 파일이 깨져서",
+    "글 제목이 너무 길어서"
+   ]
+  },
+  {
+   "q": "grep -n NULL board.log 에서 -n 은 무엇을 더 보여줄까?",
+   "o": [
+    "찾은 개수",
+    "줄 번호",
+    "파일 크기",
+    "찾은 말의 뜻"
+   ]
+  },
+  {
+   "q": "<b> 태그만 지우는 패치가 실패한 이유로 가장 알맞은 것은?",
+   "o": [
+    "너무 느려서",
+    "<i>, <img> 같은 다른 태그는 그대로 통과하기 때문에",
+    "<b> 는 원래 안전한 태그라서",
+    "replaceAll 은 브라우저에서 동작하지 않아서"
+   ]
+  }
+ ],
+ "codex": [
+  "cmd-grep",
+  "html-sink",
+  "escape"
+ ],
+ "cipher": "BRX",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "굵은 글씨쯤은 장난이었어. 다음은 너희가 매일 쓰는 검색창이야."
+  },
+  {
+   "from": "서하은",
+   "text": "…예고까지 하네. 오늘 밤엔 관제실 불 켜두자."
+  }
+ ]
+}

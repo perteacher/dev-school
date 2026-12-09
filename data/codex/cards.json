@@ -1,0 +1,192 @@
+[
+ {
+  "id": "cmd-nav",
+  "kind": "명령어",
+  "title": "pwd · ls · cd",
+  "line": "지금 위치를 알고, 목록을 보고, 이동한다.",
+  "body": "pwd 는 지금 폴더의 전체 경로, ls 는 목록(-a 숨김 파일, -l 자세히), cd 는 이동(~ 홈, .. 위로). 리눅스 작업의 80%는 이 셋으로 시작한다.",
+  "links": [
+   {
+    "label": "OverTheWire Bandit (실전 과제)",
+    "url": "https://overthewire.org/wargames/bandit/"
+   }
+  ]
+ },
+ {
+  "id": "cmd-read",
+  "kind": "명령어",
+  "title": "cat · head · tail",
+  "line": "파일을 통째로, 앞부분만, 끝부분만 읽는다.",
+  "body": "로그는 최신 기록이 맨 아래에 쌓이므로 tail 을 가장 많이 쓴다. -n 숫자 로 줄 수를 정한다.",
+  "links": []
+ },
+ {
+  "id": "hidden-files",
+  "kind": "개념",
+  "title": "숨김 파일",
+  "line": "이름이 점(.)으로 시작하면 ls 에 안 보인다.",
+  "body": "설정 파일(.bashrc, .git 등)이 대부분 숨김 파일이다. 숨김일 뿐 보호된 건 아니다. ls -a 한 번이면 다 보인다. 비밀을 숨김 파일에 두는 건 보안이 아니다.",
+  "links": []
+ },
+ {
+  "id": "cmd-grep",
+  "kind": "명령어",
+  "title": "grep",
+  "line": "파일에서 원하는 말이 든 줄만 골라낸다.",
+  "body": "grep 찾을말 파일. -n 줄 번호, -i 대소문자 무시, -c 개수. 수천 줄 로그에서 단서를 찾는 관제 요원의 기본기.",
+  "links": []
+ },
+ {
+  "id": "html-sink",
+  "kind": "개념",
+  "title": "innerHTML 과 textContent",
+  "line": "글자를 HTML 로 해석해 넣느냐, 글자로만 넣느냐.",
+  "body": "innerHTML 은 문자열을 HTML 로 해석한다. 사용자 입력이 들어가면 태그가 진짜 요소가 되고 이벤트 속성까지 살아난다. 사용자 입력은 textContent 로.",
+  "links": [
+   {
+    "label": "1주차 5일차 · XSS로 가는 다리",
+    "url": "https://claude.ai/artifact/XEKd7RE68opAxra9ZqmMbo#day5"
+   },
+   {
+    "label": "3주차 2일차 · 화면 바꾸기",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day2"
+   }
+  ]
+ },
+ {
+  "id": "escape",
+  "kind": "개념",
+  "title": "이스케이프",
+  "line": "< 를 &lt; 로 바꿔 명령이 아닌 글자로 만든다.",
+  "body": "& 를 가장 먼저 바꾼다. 태그 몇 개만 지우는 블랙리스트는 다른 태그에 뚫린다.",
+  "links": [
+   {
+    "label": "3주차 5일차 · 이스케이프 함수 만들기",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day5"
+   }
+  ]
+ },
+ {
+  "id": "cmd-grep-r",
+  "kind": "명령어",
+  "title": "grep -r",
+  "line": "폴더 전체를 한 번에 뒤진다.",
+  "body": "grep -rn 찾을말 폴더. 코드 리뷰의 첫걸음은 innerHTML, eval 같은 sink 를 폴더 전체에서 찾는 것이다.",
+  "links": [
+   {
+    "label": "4주차 4일차 · 코드 리뷰",
+    "url": "https://claude.ai/artifact/SYqzp1STzfdKQzx4KNeSMh#day4"
+   }
+  ]
+ },
+ {
+  "id": "source-sink",
+  "kind": "개념",
+  "title": "source 와 sink",
+  "line": "값이 들어오는 곳과 위험하게 쓰이는 곳.",
+  "body": "source 에서 온 값이 걸러지지 않고 sink 에 닿으면 취약점이다. 진단은 sink 부터 찾아 거꾸로 따라가는 게 빠르다.",
+  "links": [
+   {
+    "label": "3주차 5일차 · DOM XSS 만들고 고치기",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day5"
+   }
+  ]
+ },
+ {
+  "id": "url-source",
+  "kind": "개념",
+  "title": "주소는 남이 정하는 값",
+  "line": "?q= 와 # 뒤는 링크를 만든 사람 마음대로다.",
+  "body": "공격자는 값을 넣은 링크를 메신저로 퍼뜨린다. # 뒤는 서버로 전송되지 않아 서버 기록에도 남지 않는다.",
+  "links": [
+   {
+    "label": "3주차 4일차 · URL 읽기",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day4"
+   }
+  ]
+ },
+ {
+  "id": "cmd-find",
+  "kind": "명령어",
+  "title": "find",
+  "line": "조건에 맞는 파일을 폴더 아래에서 찾는다.",
+  "body": "find 시작경로 -name \"*.js\" -type f. 패턴은 따옴표로 감싸는 습관을 들이자.",
+  "links": []
+ },
+ {
+  "id": "cmd-diff",
+  "kind": "명령어",
+  "title": "diff",
+  "line": "두 파일에서 달라진 줄을 보여준다.",
+  "body": "< 는 첫 파일에만, > 는 둘째 파일에만 있는 줄. 무엇이 언제 바뀌었는지는 사고 조사의 핵심 단서다.",
+  "links": []
+ },
+ {
+  "id": "url-allowlist",
+  "kind": "개념",
+  "title": "주소 허용 목록",
+  "line": "http/https 만 통과시킨다.",
+  "body": "new URL(주소).protocol 로 해석해서 판단한다. \"javascript 라는 글자 막기\" 는 대소문자·공백으로 우회되고 정상 주소까지 막는다.",
+  "links": [
+   {
+    "label": "3주차 5일차 · 안전한 링크 함수",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day5"
+   },
+   {
+    "label": "4주차 2일차 · 자리별 인코딩",
+    "url": "https://claude.ai/artifact/SYqzp1STzfdKQzx4KNeSMh#day2"
+   }
+  ]
+ },
+ {
+  "id": "cmd-count",
+  "kind": "명령어",
+  "title": "wc -l · grep -c",
+  "line": "줄 수와 개수를 센다.",
+  "body": "평소와 비교한 숫자는 이상 징후를 가장 빨리 보여준다. wc -l 파일1 파일2 로 한 번에 비교할 수 있다.",
+  "links": []
+ },
+ {
+  "id": "stored-xss",
+  "kind": "개념",
+  "title": "저장형 XSS",
+  "line": "저장된 입력이 모든 방문자의 화면에 그려진다.",
+  "body": "링크를 누를 필요도 없다. 방명록·댓글·프로필처럼 저장되는 모든 칸, 그리고 이름까지 모든 필드를 출력할 때 지켜야 한다.",
+  "links": [
+   {
+    "label": "3주차 4일차 · 두 가지 그리기 방식",
+    "url": "https://claude.ai/artifact/JU5AsKqwCkLfUfvTZQco6o#day4"
+   }
+  ]
+ },
+ {
+  "id": "no-eval",
+  "kind": "개념",
+  "title": "eval 금지",
+  "line": "글자를 코드로 실행하는 함수는 인젝션 통로다.",
+  "body": "eval, new Function, setTimeout(문자열) 모두 같다. try/catch 는 실행을 막지 못한다. 데이터는 JSON.parse 로.",
+  "links": [
+   {
+    "label": "2주차 5일차 · eval 의 위험",
+    "url": "https://claude.ai/artifact/7WPYRGnEXnicVYRniF6APx#day5"
+   },
+   {
+    "label": "4주차 2일차 · JSON.parse",
+    "url": "https://claude.ai/artifact/SYqzp1STzfdKQzx4KNeSMh#day2"
+   }
+  ]
+ },
+ {
+  "id": "defense-depth",
+  "kind": "개념",
+  "title": "심층 방어",
+  "line": "한 겹이 뚫려도 다음 겹이 막는다.",
+  "body": "CSP 는 인라인 스크립트 실행을 막고, HttpOnly 쿠키는 스크립트가 세션을 못 읽게 한다. 코드를 고치는 게 먼저, 안전장치는 그 위에.",
+  "links": [
+   {
+    "label": "4주차 3일차 · 브라우저가 돕는 방어",
+    "url": "https://claude.ai/artifact/SYqzp1STzfdKQzx4KNeSMh#day3"
+   }
+  ]
+ }
+]

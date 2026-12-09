@@ -1,0 +1,39 @@
+{
+ "id": "s1",
+ "title": "시즌 1 · 한빛넷의 첫 경고",
+ "chapter": "1장",
+ "cases": [
+  "case-00.json",
+  "case-01.json",
+  "case-02.json",
+  "case-03.json",
+  "case-04.json"
+ ],
+ "cipher": {
+  "parts": 5,
+  "shift": 3,
+  "reveal": "NULL 의 다음 목표는 데이터베이스(DB). 시즌 2 · 급식 게시판의 비밀에서 계속된다."
+ },
+ "gate": {
+  "title": "1장 실전 과제",
+  "lead": "게임 밖 합법 실습장에서 직접 해보고, 블로그에 풀이를 한 편 남겨야 2장이 열린다.",
+  "tasks": [
+   {
+    "id": "bandit",
+    "label": "OverTheWire Bandit 레벨 0 → 5 를 힌트 없이 통과",
+    "url": "https://overthewire.org/wargames/bandit/"
+   },
+   {
+    "id": "portswigger",
+    "label": "PortSwigger Academy XSS 입문(Apprentice) 랩 2개 풀기",
+    "url": "https://portswigger.net/web-security/cross-site-scripting"
+   },
+   {
+    "id": "week4",
+    "label": "4주차 방어편 5일차 종합 과제(안전한 방명록 v2) 통과",
+    "url": "https://claude.ai/artifact/SYqzp1STzfdKQzx4KNeSMh#day5"
+   }
+  ],
+  "blog": "위 과제 중 하나의 풀이를 블로그에 쓰고 주소를 적어줘 (실습장의 풀이 공개 규칙을 확인하고)."
+ }
+}

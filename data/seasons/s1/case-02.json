@@ -1,0 +1,189 @@
+{
+ "id": "c02",
+ "no": 2,
+ "title": "검색창의 메아리",
+ "subtitle": "주소에서 온 값이 화면에 그대로",
+ "time": "night",
+ "difficulty": 3,
+ "ap": 12,
+ "timer": 6,
+ "concept": "source 와 sink",
+ "fs": {
+  "/home/student/welcome.txt": "블루랜턴 관제실에 온 걸 환영해!\n\n여기는 네 홈 폴더야. 이 컴퓨터는 한빛넷 서버를 지켜보는 관제실 PC다.\n모르는 명령은 help, 명령 하나의 사용법은 help 명령이름 으로 볼 수 있어.\n",
+  "/home/student/notes/todo.txt": "- 동아리 회의록 정리\n- 서버 점검표 업데이트\n- 부장한테 grep 물어보기\n",
+  "/etc/hostname": "hanbit\n",
+  "/etc/hanbitnet.conf": "# 한빛넷 설정\nsite_name = 한빛중학교 한빛넷\ndebug = false\nlog_dir = /var/log\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n학교 포털 서버 코드.\n- board/   공지 게시판\n- search/  검색\n- club/    동아리 소개\n- guestbook/ 방명록\n- admin/   관리자 도구\n",
+  "/srv/hanbitnet/lib/util.js": "// 공용 도구 함수\nexport function formatDate(d) {\n  return d.toISOString().slice(0, 10);\n}\n\nexport function clamp(v, lo, hi) {\n  return Math.max(lo, Math.min(hi, v));\n}\n",
+  "/var/log/syslog": "Dec  8 00:00:01 hanbit CRON[311]: (root) CMD (logrotate)\nDec  8 02:30:00 hanbit kernel: disk usage 71% on /srv\nDec  8 06:00:01 hanbit CRON[902]: (root) CMD (backup.sh)\n",
+  "/var/log/access.log": "00:00:29 10.12.4.17 GET / 200 ref=- ua=Edge\n00:04:01 10.12.6.71 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n00:11:14 10.12.4.17 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n00:12:59 10.12.5.9 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n00:22:41 10.12.4.52 GET /search?q=exam 200 ref=- ua=Chrome\n00:25:19 10.12.4.17 GET /search?q=%EB%B0%A9%ED%95%99 200 ref=- ua=Chrome\n00:28:31 10.12.5.33 GET / 200 ref=- ua=Edge\n00:30:42 10.12.4.17 GET / 200 ref=- ua=Edge\n00:39:26 10.12.4.17 GET / 200 ref=- ua=Edge\n00:46:07 10.12.3.44 GET / 200 ref=- ua=Edge\n00:47:35 10.12.3.44 GET / 200 ref=- ua=Edge\n00:59:40 10.12.3.21 GET /board 200 ref=- ua=Chrome\n02:10:33 172.16.0.8 POST /admin/login 401 user=admin\n01:05:44 10.12.3.21 GET /board 200 ref=- ua=Chrome\n01:15:07 10.12.4.52 GET /board 200 ref=- ua=Chrome\n01:16:15 10.12.4.17 GET /board 200 ref=- ua=Chrome\n01:26:07 10.12.5.9 GET / 200 ref=- ua=Edge\n01:27:37 10.12.5.9 GET /board 200 ref=- ua=Chrome\n01:30:00 10.12.3.21 GET /board 200 ref=- ua=Chrome\n01:30:50 10.12.4.17 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n01:34:35 10.12.6.71 GET /search?q=%EB%B0%A9%ED%95%99 200 ref=- ua=Chrome\n01:38:20 10.12.4.52 GET /board 200 ref=- ua=Chrome\n01:39:04 10.12.6.71 GET / 200 ref=- ua=Edge\n01:46:50 10.12.6.71 GET / 200 ref=- ua=Edge\n01:49:54 172.16.0.8 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n01:52:19 10.12.5.9 GET /search?q=%EB%B0%A9%ED%95%99 200 ref=- ua=Chrome\n02:02:37 10.12.4.52 GET / 200 ref=- ua=Edge\n02:05:17 172.16.0.8 GET /search?q=%EB%B0%A9%ED%95%99 200 ref=- ua=Chrome\n02:08:18 10.12.4.17 GET /board 200 ref=- ua=Chrome\n02:09:29 172.16.0.8 GET /search?q=exam 200 ref=- ua=Chrome\n02:16:27 10.12.3.44 GET /board 200 ref=- ua=Chrome\n03:41:00 10.12.3.21 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n03:42:01 10.12.3.44 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n03:43:02 10.12.4.17 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n03:44:03 10.12.4.52 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n03:45:04 10.12.5.9 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n03:46:05 10.12.5.33 GET /search?q=[가려짐: 태그가 섞인 입력] 200 ref=messenger ua=Chrome note=NULL-link\n02:16:40 10.12.5.33 GET / 200 ref=- ua=Edge\n02:41:18 10.12.4.52 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n02:55:22 10.12.3.21 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n02:55:55 10.12.6.71 GET / 200 ref=- ua=Edge\n03:03:44 10.12.4.52 GET / 200 ref=- ua=Edge\n03:05:41 10.12.5.33 GET /board 200 ref=- ua=Chrome\n03:10:22 10.12.3.21 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n03:28:12 10.12.5.33 GET /board 200 ref=- ua=Chrome\n03:32:13 10.12.3.21 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n03:47:18 172.16.0.8 GET /board 200 ref=- ua=Chrome\n03:48:04 10.12.3.21 GET /board 200 ref=- ua=Chrome\n03:48:30 10.12.6.71 GET / 200 ref=- ua=Edge\n03:50:06 10.12.5.9 GET /board 200 ref=- ua=Chrome\n03:55:08 10.12.3.21 GET /board 200 ref=- ua=Chrome\n04:04:00 10.12.6.71 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n04:22:13 172.16.0.8 GET /search?q=%EA%B8%89%EC%8B%9D 200 ref=- ua=Chrome\n04:25:11 10.12.4.52 GET /board 200 ref=- ua=Chrome\n04:30:07 172.16.0.8 GET / 200 ref=- ua=Edge\n04:51:52 10.12.3.21 GET / 200 ref=- ua=Edge\n04:52:14 10.12.6.71 GET /board 200 ref=- ua=Chrome\n04:55:48 10.12.3.21 GET /board 200 ref=- ua=Chrome\n04:58:12 10.12.6.71 GET /search?q=%EC%8B%9C%EA%B0%84%ED%91%9C 200 ref=- ua=Chrome\n",
+  "/var/log/auth.log": "02:10:33 admin login failed (wrong password) from 172.16.0.8\n02:10:41 admin login failed (wrong password) from 172.16.0.8\n02:11:02 admin login ok from 172.16.0.8\n",
+  "/srv/hanbitnet/search/search.js": "// 검색 결과 페이지: 주소의 ?q= 값을 읽어서 보여준다\nconst params = new URLSearchParams(location.search);\nconst q = params.get('q') || '';\n\nfunction showResult() {\n  const box = document.getElementById('result');\n  box.innerHTML = q + ' 검색 결과';\n}\n\nshowResult();\n",
+  "/srv/hanbitnet/search/index.html": "<!doctype html>\n<p>검색 결과: <span id=\"result\"></span></p>\n<script src=\"search.js\"></script>\n",
+  "/srv/hanbitnet/board/render.js": "// 공지 게시판 목록 (어제 고친 버전)\nexport function renderPosts(posts) {\n  const list = document.getElementById('list');\n  list.textContent = '';\n  for (const post of posts) {\n    const li = document.createElement('li');\n    li.textContent = post.title;\n    list.appendChild(li);\n  }\n}\n",
+  "/srv/hanbitnet/notice/banner.js": "// 화면 위 공지 배너 (문구는 관리자가 직접 쓴 고정 글)\nexport function showBanner() {\n  document.getElementById('banner').innerHTML = '<b>공지</b> 기말고사 기간에는 한빛넷 점검이 없습니다.';\n}\n"
+ },
+ "brief": [
+  {
+   "from": "NULL",
+   "text": "좋은 밤. 오늘은 링크 하나만 뿌렸어. 누르는 건 너희 학생들이야."
+  },
+  {
+   "from": "문 주무관",
+   "text": "야간 당직 중인데, 학생 몇 명이 메신저로 받은 검색 링크를 눌렀더니 검색 결과 화면이 이상하다고 연락이 왔어요. 서버 기록은 그대로 두었습니다."
+  },
+  {
+   "from": "서하은",
+   "text": "이번엔 확산 타이머가 돌아. 조사할 때마다 피해가 한 칸씩 번져. 원인(sink)을 표시하면 멈춰. 서버 코드에서 위험한 출력부터 한꺼번에 찾자. grep 에 -r 을 붙이면 폴더 안을 전부 뒤져."
+  }
+ ],
+ "steps": [
+  {
+   "id": "c1",
+   "kind": "cmd",
+   "text": "서버 코드 전체에서 innerHTML 이 쓰인 곳을 grep -rn 으로 찾기",
+   "cmdHint": "grep -rn",
+   "reveal": [
+    "C1"
+   ],
+   "hints": [
+    "-r 은 폴더 안을 전부, -n 은 줄 번호. 둘을 붙여 -rn.",
+    "찾을 폴더는 /srv/hanbitnet",
+    "grep -rn innerHTML /srv/hanbitnet"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "두 군데가 나왔지? banner.js 는 관리자가 쓴 고정 문구라 사용자 입력이 안 들어가. search.js 를 의심해보자. 그 전에 실제로 그 링크가 퍼졌는지 접속 기록도 확인하자."
+   }
+  },
+  {
+   "id": "c2",
+   "kind": "cmd",
+   "text": "access.log 에서 NULL 이 퍼뜨린 검색 링크 기록 찾기",
+   "cmdHint": "grep",
+   "reveal": [
+    "C2"
+   ],
+   "hints": [
+    "접속 기록은 /var/log/access.log",
+    "NULL 이라는 말이 기록 어딘가에 남아 있어.",
+    "grep NULL /var/log/access.log"
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "mark",
+   "text": "search.js 에서 source 와 sink 를 하나씩 표시하기",
+   "cmdHint": "mark 줄 source / mark 줄 sink",
+   "hints": [
+    "open code /srv/hanbitnet/search/search.js 로 줄 번호를 보자.",
+    "source 는 남이 정할 수 있는 값이 들어오는 곳: 주소(location)를 읽는 줄.",
+    "sink 는 그 값이 HTML 로 들어가는 줄. mark 줄번호 source, mark 줄번호 sink"
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "patch",
+   "patch": "search",
+   "text": "안전한 패치를 골라 테스트 통과하기",
+   "cmdHint": "patch show",
+   "hints": [
+    "테스트 이름을 잘 읽어. 한글 검색어도 제대로 보여야 해.",
+    "단어 하나 지우기(블랙리스트)는 다른 모양에 뚫려."
+   ]
+  },
+  {
+   "id": "c5",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)"
+  }
+ ],
+ "clues": {
+  "C1": {
+   "title": "검색 결과 출력",
+   "text": "search.js 가 주소의 q 값을 innerHTML 로 넣는다. banner.js 도 innerHTML 이지만 고정 문구."
+  },
+  "C2": {
+   "title": "메신저로 퍼진 링크",
+   "text": "03:41~03:46, 서로 다른 학생 6명이 메신저로 받은 같은 검색 링크를 열었다."
+  },
+  "D2": {
+   "title": "관리자 로그인 실패",
+   "text": "02:10 관리자 비밀번호 두 번 틀림, 세 번째 성공. 같은 주소. (오타였을까?)"
+  },
+  "D3": {
+   "title": "공지 배너",
+   "text": "배너 문구는 관리자가 쓴 고정 글. 사용자 입력이 들어가지 않는다."
+  }
+ },
+ "fileClues": {
+  "/var/log/auth.log": "D2",
+  "/srv/hanbitnet/notice/banner.js": "D3"
+ },
+ "patches": {
+  "search": {
+   "title": "검색 결과 출력 고치기",
+   "harness": "<p>검색 결과: <span id=\"result\"></span></p>",
+   "options": [
+    {
+     "label": "검색어를 encodeURIComponent 로 바꾼 뒤 innerHTML",
+     "code": "function showResult(address) {\n  const q = new URL(address).searchParams.get('q') || '';\n  document.getElementById('result').innerHTML = encodeURIComponent(q) + ' 검색 결과';\n}\n"
+    },
+    {
+     "label": "\"<script\" 라는 글자를 지운 뒤 innerHTML",
+     "code": "function showResult(address) {\n  const q = new URL(address).searchParams.get('q') || '';\n  const clean = q.replace(/<script/gi, '');\n  document.getElementById('result').innerHTML = clean + ' 검색 결과';\n}\n"
+    },
+    {
+     "label": "검색어를 글자로만 넣는다 (textContent)",
+     "code": "function showResult(address) {\n  const q = new URL(address).searchParams.get('q') || '';\n  document.getElementById('result').textContent = q + ' 검색 결과';\n}\n"
+    }
+   ],
+   "tests": [
+    "한글 검색어가 그대로 보인다",
+    "태그가 섞인 검색어가 글자로 보인다",
+    "스크립트 태그 없이 이벤트 속성만 쓴 검색어도 실행되지 않는다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "이 사건에서 source(남이 정할 수 있는 값이 들어오는 곳)는?",
+   "o": [
+    "box.innerHTML",
+    "location.search (주소의 ?q= 값)",
+    "document.getElementById('result')",
+    "' 검색 결과' 라는 글자"
+   ]
+  },
+  {
+   "q": "접속 기록에 note=NULL-link 가 찍힌 요청이 서버로 들어왔다. 만약 공격 값이 주소의 # 뒤에 있었다면?",
+   "o": [
+    "서버 기록에 더 자세히 남는다",
+    "# 뒤는 서버로 전송되지 않아 서버 기록에 남지 않는다",
+    "브라우저가 자동으로 막아준다",
+    "아무 차이 없다"
+   ]
+  },
+  {
+   "q": "encodeURIComponent 패치가 실패한 테스트는?",
+   "o": [
+    "이벤트 속성 테스트",
+    "한글 검색어가 그대로 보이는 테스트",
+    "아무것도 실패하지 않았다",
+    "태그 테스트만 실패"
+   ]
+  }
+ ],
+ "codex": [
+  "cmd-grep-r",
+  "source-sink",
+  "url-source"
+ ],
+ "cipher": "DW",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "검색창은 닫았네. 그럼 너희 동아리 소개 페이지는 어때? 누가 어제 코드를 \"정리\" 했던데."
+  }
+ ]
+}

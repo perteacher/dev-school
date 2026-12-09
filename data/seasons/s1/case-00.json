@@ -1,0 +1,187 @@
+{
+ "id": "c00",
+ "no": 0,
+ "title": "첫 출근",
+ "subtitle": "숨겨진 인수인계 메모",
+ "time": "day",
+ "difficulty": 1,
+ "ap": 14,
+ "timer": 0,
+ "concept": "리눅스 기본 이동과 읽기",
+ "fs": {
+  "/home/student/welcome.txt": "블루랜턴 관제실에 온 걸 환영해!\n\n여기는 네 홈 폴더야. 이 컴퓨터는 한빛넷 서버를 지켜보는 관제실 PC다.\n모르는 명령은 help, 명령 하나의 사용법은 help 명령이름 으로 볼 수 있어.\n",
+  "/home/student/notes/todo.txt": "- 동아리 회의록 정리\n- 서버 점검표 업데이트\n- 부장한테 grep 물어보기\n",
+  "/etc/hostname": "hanbit\n",
+  "/etc/hanbitnet.conf": "# 한빛넷 설정\nsite_name = 한빛중학교 한빛넷\ndebug = false\nlog_dir = /var/log\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n학교 포털 서버 코드.\n- board/   공지 게시판\n- search/  검색\n- club/    동아리 소개\n- guestbook/ 방명록\n- admin/   관리자 도구\n",
+  "/srv/hanbitnet/lib/util.js": "// 공용 도구 함수\nexport function formatDate(d) {\n  return d.toISOString().slice(0, 10);\n}\n\nexport function clamp(v, lo, hi) {\n  return Math.max(lo, Math.min(hi, v));\n}\n",
+  "/var/log/syslog": "Dec  8 00:00:01 hanbit CRON[311]: (root) CMD (logrotate)\nDec  8 02:30:00 hanbit kernel: disk usage 71% on /srv\nDec  8 06:00:01 hanbit CRON[902]: (root) CMD (backup.sh)\n",
+  "/home/student/.handover.txt": "[인수인계 메모] — 전 부원 윤서\n\n1. 한빛넷 서버 코드는 /srv/hanbitnet 에 있어.\n2. 서버 기록(로그)은 /var/log 에 쌓여. 최신 기록은 파일 맨 아래야.\n3. 요즘 security.log 에 이상한 서명이 찍혀. 졸업 전에 못 잡았어.\n   마지막 몇 줄만 보면 바로 보일 거야. 부탁해.\n",
+  "/var/log/security.log": "[2026-12-08 00:06:28] INFO  auth   연결 확인 ok\n[2026-12-08 00:13:30] NOTICE cron   로그인 성공 user=s10307\n[2026-12-08 00:15:19] INFO  net    정기 점검 완료\n[2026-12-08 00:18:39] NOTICE auth   연결 확인 ok\n[2026-12-08 00:22:33] NOTICE net    로그인 성공 user=s30330\n[2026-12-08 00:22:49] INFO  cron   세션 만료 정리 12건\n[2026-12-08 00:38:28] INFO  cron   로그인 성공 user=s20609\n[2026-12-08 00:43:15] NOTICE auth   게시판 캐시 갱신\n[2026-12-08 00:48:41] INFO  cron   연결 확인 ok\n[2026-12-08 00:49:44] INFO  auth   백업 파일 확인\n[2026-12-08 00:54:40] INFO  board  백업 파일 확인\n[2026-12-08 01:03:14] INFO  cron   백업 파일 확인\n[2026-12-08 01:03:55] INFO  auth   게시판 캐시 갱신\n[2026-12-08 01:04:40] NOTICE auth   세션 만료 정리 12건\n[2026-12-08 01:10:38] NOTICE board  연결 확인 ok\n[2026-12-08 01:11:52] INFO  cron   로그인 성공 user=s10221\n[2026-12-08 01:26:11] INFO  board  세션 만료 정리 12건\n[2026-12-08 01:33:18] NOTICE board  백업 파일 확인\n[2026-12-08 01:55:31] NOTICE auth   세션 만료 정리 12건\n[2026-12-08 02:00:19] INFO  cron   정기 점검 완료\n[2026-12-08 02:08:44] INFO  cron   백업 파일 확인\n[2026-12-08 02:09:11] NOTICE cron   로그인 성공 user=s30112\n[2026-12-08 02:11:54] NOTICE cron   정기 점검 완료\n[2026-12-08 02:19:07] INFO  board  로그인 성공 user=s20103\n[2026-12-08 02:21:47] INFO  auth   연결 확인 ok\n[2026-12-08 02:32:23] INFO  board  세션 만료 정리 12건\n[2026-12-08 03:11:58] INFO   board  새 글 등록 post=231 user=guest\n[2026-12-08 03:12:44] WARN   board  알 수 없는 서명 \"NULL\" 이 붙은 글 감지 (post=231)\n[2026-12-08 03:13:02] INFO   cron   게시판 캐시 갱신\n[2026-12-08 03:20:00] INFO   cron   백업 완료\n",
+  "/var/log/board.log": "2026-12-08 03:11:58 POST /board/write post=231 user=guest status=200\n",
+  "/var/log/access.log": "03:00:12 GET / 200\n03:00:40 GET /board 200\n"
+ },
+ "brief": [
+  {
+   "from": "서하은",
+   "text": "왔구나! 블루랜턴 부장 서하은이야. 여기가 우리 관제실. 오늘부터 너도 한빛넷 지킴이야."
+  },
+  {
+   "from": "서하은",
+   "text": "가운데 모니터가 터미널이야. 마우스보다 명령어로 일하는 곳이지. 먼저 pwd 를 쳐서 네가 지금 어디 있는지 확인해봐."
+  },
+  {
+   "from": "서하은",
+   "text": "졸업한 윤서 선배가 인수인계 메모를 네 홈 폴더 어딘가에 숨겨놨대. 같이 찾아보자."
+  }
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "kind": "cmd",
+   "text": "지금 있는 위치 확인하기",
+   "cmdHint": "pwd",
+   "hints": [
+    "print working directory 의 줄임말인 명령이야.",
+    "pwd 라고 쳐봐."
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "/home/student 가 네 홈 폴더야. 줄여서 ~ 라고도 불러. 이제 ls 로 안에 뭐가 있는지 보자."
+   }
+  },
+  {
+   "id": "p2",
+   "kind": "cmd",
+   "text": "홈 폴더에 뭐가 있는지 목록 보기",
+   "cmdHint": "ls",
+   "hints": [
+    "list 의 줄임말이야.",
+    "ls 라고 쳐봐."
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "메모가 안 보이지? 리눅스에선 이름이 점(.)으로 시작하는 파일은 숨김 파일이라 그냥 ls 로는 안 보여."
+   }
+  },
+  {
+   "id": "p3",
+   "kind": "cmd",
+   "text": "숨김 파일까지 보이게 목록 보기",
+   "cmdHint": "ls -a",
+   "hints": [
+    "ls 에 옵션을 붙이면 돼. all 의 a.",
+    "ls -a"
+   ]
+  },
+  {
+   "id": "p4",
+   "kind": "cmd",
+   "text": "인수인계 메모 읽기",
+   "cmdHint": "cat",
+   "reveal": [
+    "A1"
+   ],
+   "hints": [
+    "파일 내용을 출력하는 명령은 cat 이야.",
+    "숨김 파일도 이름 그대로 쓰면 돼. Tab 키로 자동완성해봐.",
+    "cat .handover.txt"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "로그는 /var/log 에 있대. cd 로 이동하거나, ls 뒤에 경로를 바로 붙여도 돼."
+   }
+  },
+  {
+   "id": "p5",
+   "kind": "cmd",
+   "text": "로그 폴더(/var/log) 목록 보기",
+   "cmdHint": "ls /var/log",
+   "hints": [
+    "ls 뒤에 경로를 붙이면 그 폴더 목록이 나와.",
+    "ls /var/log 또는 cd /var/log 한 다음 ls"
+   ]
+  },
+  {
+   "id": "p6",
+   "kind": "cmd",
+   "text": "security.log 의 마지막 5줄 보기",
+   "cmdHint": "tail -n 5",
+   "reveal": [
+    "A2"
+   ],
+   "hints": [
+    "파일 끝부분만 보는 명령이 있어. 꼬리(tail).",
+    "-n 뒤에 줄 수를 써.",
+    "tail -n 5 /var/log/security.log"
+   ],
+   "after": [
+    {
+     "from": "NULL",
+     "text": "반가워, 신입. 첫날부터 날 찾아냈네."
+    },
+    {
+     "from": "서하은",
+     "text": "…방금 그거 봤어? 관제실 메신저에 NULL 이 들어왔어. 일단 보고서부터 정리하자."
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)"
+  }
+ ],
+ "clues": {
+  "A1": {
+   "title": "인수인계 메모",
+   "text": "서버 코드는 /srv/hanbitnet, 로그는 /var/log. security.log 에 이상한 서명이 찍힌다."
+  },
+  "A2": {
+   "title": "NULL 의 첫 흔적",
+   "text": "03:12:44 게시판 231번 글에 \"NULL\" 서명. 새벽 3시, 손님(guest) 계정."
+  }
+ },
+ "fileClues": {},
+ "report": [
+  {
+   "q": "ls -a 의 -a 는 무슨 뜻일까?",
+   "o": [
+    "파일을 알파벳순으로 정렬",
+    "점(.)으로 시작하는 숨김 파일까지 모두 보기",
+    "관리자(admin) 권한으로 보기",
+    "자세한 정보(권한·크기)까지 보기"
+   ]
+  },
+  {
+   "q": "로그 파일에서 최신 기록 몇 줄만 보고 싶을 때 쓰는 명령은?",
+   "o": [
+    "head -n 5 파일",
+    "cat -n 5 파일",
+    "tail -n 5 파일",
+    "ls -n 5 파일"
+   ]
+  },
+  {
+   "q": "지금 위치가 /var/log 일 때 cd ~ 를 치면 어디로 갈까?",
+   "o": [
+    "/",
+    "/var",
+    "/home/student",
+    "/var/log/~"
+   ]
+  }
+ ],
+ "codex": [
+  "cmd-nav",
+  "cmd-read",
+  "hidden-files"
+ ],
+ "cipher": "VHH",
+ "outro": [
+  {
+   "from": "강도윤 선생님",
+   "text": "첫날 수고 많았다. NULL 이라는 이름, 나도 기억해 둘게. 내일부턴 실제 사건이야."
+  }
+ ]
+}
