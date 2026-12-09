@@ -13,7 +13,7 @@ async function getJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error
 async function boot() {
   let state = load();
   const base = 'data/seasons/s1/';
-  const [season, codex, ansText] = await Promise.all([getJSON(base + 'season.json'), getJSON('data/codex/cards.json'), fetch(base + 'answers.dat').then((r) => r.text())]);
+  const [season, codex, help, ansText] = await Promise.all([getJSON(base + 'season.json'), getJSON('data/codex/cards.json'), getJSON('data/codex/help.json'), fetch(base + 'answers.dat').then((r) => r.text())]);
   const cases = await Promise.all(season.cases.map((f) => getJSON(base + f)));
   const answers = decode(ansText.trim());
 
@@ -37,7 +37,7 @@ async function boot() {
   function startGame(s) {
     state = s;
     save(state);
-    const game = new Game({ state, season, cases, answers, codex, room });
+    const game = new Game({ state, season, cases, answers, codex, help, room });
     window.__game = game;
     game.start();
     layout();

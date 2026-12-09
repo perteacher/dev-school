@@ -48,8 +48,12 @@ export class CaseRunner {
   }
 
   // ── 자원 ─────────────────────────────────────────
+  get easy() { return !!(this.s.settings && this.s.settings.easy); }
+
   spend(n = 1) {
     if (this.finished) return;
+    // 연습 모드: 행동력과 확산 타이머가 줄지 않는다
+    if (this.easy) { this.emit('ap', { ap: this.cur.ap, max: this.d.ap }); return; }
     this.cur.ap = Math.max(0, this.cur.ap - n);
     if (!this.cur.timerStopped && this.d.timer) {
       this.cur.timer = Math.min(this.d.timer, this.cur.timer + n);
@@ -242,12 +246,12 @@ export class CaseRunner {
 
   hint() {
     if (this.finished) return { ok: false, msg: '사건이 이미 끝났어.' };
-    if (this.s.hints <= 0) return { ok: false, msg: '힌트 토큰이 없어. 사건을 하나 해결하면 1개 생겨.' };
+    if (this.s.hints <= 0 && !this.easy) return { ok: false, msg: '힌트 토큰이 없어. 사건을 하나 해결하면 1개 생겨. (설정에서 연습 모드를 켜면 힌트가 무료야)' };
     const st = this.currentStep;
     const hs = st.hints || [];
     const lv = this.cur.hintLevel[st.id] || 0;
     if (lv >= hs.length) return { ok: false, msg: '이 단계 힌트는 다 봤어.' };
-    this.s.hints--;
+    if (!this.easy) this.s.hints--;
     this.cur.hintsUsed++;
     this.cur.hintLevel[st.id] = lv + 1;
     this.emit('msg', { from: '서하은', text: `힌트 ${lv + 1}/${hs.length}: ${hs[lv]}` });
@@ -260,7 +264,7 @@ export class CaseRunner {
     const reportFull = c.reportTotal && c.report === c.reportTotal;
     const before = level(this.s.xp);
     const replay = !!this.s.done[this.d.id];
-    const gain = replay ? 0 : 100 + (noHint ? 50 : 0) + c.ap * 5 + (reportFull ? 30 : 0);
+    const gain = replay ? 0 : 100 + (noHint ? 50 : 0) + (this.easy ? 0 : c.ap * 5) + (reportFull ? 30 : 0);
     this.s.xp += gain;
     if (!replay) {
       this.s.trust = clamp(this.s.trust + (noHint ? 10 : 5), 0, 100);

@@ -54,7 +54,8 @@
    "after": {
     "from": "서하은",
     "text": "두 군데가 나왔지? banner.js 는 관리자가 쓴 고정 문구라 사용자 입력이 안 들어가. search.js 를 의심해보자. 그 전에 실제로 그 링크가 퍼졌는지 접속 기록도 확인하자."
-   }
+   },
+   "explain": "-r 은 폴더 안의 모든 파일을 한꺼번에 뒤지는 옵션이야. -rn 처럼 옵션 두 개를 붙여 쓸 수 있어. 모양: grep -rn 찾을말 폴더경로. 결과는 \"파일경로:줄번호:그 줄\" 모양이라 위험한 출력이 어느 파일 몇째 줄에 있는지 한눈에 보여. 서버 코드는 /srv/hanbitnet."
   },
   {
    "id": "c2",
@@ -68,7 +69,8 @@
     "접속 기록은 /var/log/access.log",
     "NULL 이라는 말이 기록 어딘가에 남아 있어.",
     "grep NULL /var/log/access.log"
-   ]
+   ],
+   "explain": "검색창 공격은 값이 든 링크를 퍼뜨리는 방식이라, 접속 기록에 그 링크를 연 흔적이 남아. 접속 기록은 /var/log/access.log. 관제실은 NULL 관련 기록에 표시를 남겨뒀어. 모양: grep 찾을말 파일"
   },
   {
    "id": "c3",
@@ -79,7 +81,8 @@
     "open code /srv/hanbitnet/search/search.js 로 줄 번호를 보자.",
     "source 는 남이 정할 수 있는 값이 들어오는 곳: 주소(location)를 읽는 줄.",
     "sink 는 그 값이 HTML 로 들어가는 줄. mark 줄번호 source, mark 줄번호 sink"
-   ]
+   ],
+   "explain": "source 는 \"남이 정할 수 있는 값이 처음 들어오는 곳\", sink 는 \"그 값이 위험하게 쓰이는 곳\". open code 로 search.js 를 열고 위에서부터 읽어: 주소(location)를 읽는 줄이 source, 그 값이 흘러가 innerHTML 에 들어가는 줄이 sink. 두 줄을 각각 mark 해. 첫 표시를 끝내면 확산 타이머가 멈춰."
   },
   {
    "id": "c4",
@@ -90,12 +93,14 @@
    "hints": [
     "테스트 이름을 잘 읽어. 한글 검색어도 제대로 보여야 해.",
     "단어 하나 지우기(블랙리스트)는 다른 모양에 뚫려."
-   ]
+   ],
+   "explain": "순서는 지난번과 같아: patch show → patch apply 번호 → patch test. 테스트 이름이 무엇을 확인하는지 먼저 읽어. 한글이 제대로 보여야 한다는 조건도 있어. 나쁜 단어 하나만 지우는 방식은 다른 모양으로 우회돼."
   },
   {
    "id": "c5",
    "kind": "report",
-   "text": "보고서 쓰기 (report)"
+   "text": "보고서 쓰기 (report)",
+   "explain": "배운 걸 확인하는 퀴즈야. report 를 치거나 \"보고서 쓰기\" 버튼."
   }
  ],
  "clues": {
@@ -185,5 +190,25 @@
    "from": "NULL",
    "text": "검색창은 닫았네. 그럼 너희 동아리 소개 페이지는 어때? 누가 어제 코드를 \"정리\" 했던데."
   }
- ]
+ ],
+ "lesson": {
+  "title": "source 와 sink",
+  "paras": [
+   "취약점은 \"남이 정한 값\"이 \"위험한 곳\"에 걸러지지 않고 도착할 때 생겨. 값이 들어오는 곳을 source(소스), 위험하게 쓰이는 곳을 sink(싱크)라고 불러.",
+   "웹 주소의 ? 뒤(쿼리)와 # 뒤는 링크를 만든 사람이 마음대로 정할 수 있어. 공격자는 값을 넣은 링크를 만들어 메신저로 퍼뜨리고, 그 링크를 누른 사람의 화면에서만 문제가 터지게 해. 이런 걸 반사형·DOM XSS 라고 해.",
+   "진단 요령: 위험한 sink(innerHTML 같은 것)를 폴더 전체에서 먼저 찾고(grep -rn), 거기 들어가는 값이 어디서 왔는지 거꾸로 따라 올라가.",
+   "이번엔 확산 타이머가 돌아. 조사 명령을 쓸 때마다 한 칸씩 차고, 가득 차면 피해가 번져 신뢰도 −20. 원인(source·sink)을 표시하면 멈춰. 헤매지 말고 sink 부터!"
+  ],
+  "code": {
+   "bad": "const q = new URLSearchParams(location.search).get('q');   // source\nbox.innerHTML = q;   // sink: 남이 정한 값이 HTML 로",
+   "good": "box.textContent = q;   // 같은 값이라도 글자로만"
+  },
+  "flow": [
+   "코드 전체에서 sink 찾기 (grep -rn)",
+   "퍼진 링크 기록 확인 (grep)",
+   "source·sink 표시 (mark)",
+   "고치기 (patch)",
+   "보고서"
+  ]
+ }
 }

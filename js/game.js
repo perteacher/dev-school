@@ -18,18 +18,20 @@ Object.assign(GAME_HELP, {
   report: ['report', '사건 보고서를 쓴다. 마지막 목표.', ['report']],
   hint: ['hint', '지금 목표의 힌트를 한 단계 본다. 힌트 토큰 1개를 쓰고, 사건 보상이 줄어든다.', ['hint']],
   status: ['status', '지금 사건, 목표, 행동력, 신뢰도를 보여준다.', ['status']],
+  lesson: ['lesson', '이번 사건의 브리핑(오늘 배울 것)을 다시 연다.', ['lesson']],
   clues: ['clues', '지금까지 찾은 단서 카드 목록을 보여준다.', ['clues']],
 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Game {
-  constructor({ state, season, cases, answers, codex, room }) {
+  constructor({ state, season, cases, answers, codex, help, room }) {
     this.s = state;
     this.season = season;
     this.cases = cases;
     this.ans = answers;
     this.codex = codex;
+    this.help = help || { glossary: [], tips: {} };
     this.room = room;
     this.codePath = null;
     this.patchSel = null;
@@ -59,6 +61,7 @@ export class Game {
     ['#hud', '#casefile', '#messenger', '#term', '#viewer'].forEach((s) => { $(s).hidden = false; });
     $('#title').classList.add('gone');
     this.applySettings();
+    this.starting = true;
     const cur = this.s.cur;
     const curData = cur && this.cases.find((c) => c.id === cur.id);
     if (curData && cur.step < curData.steps.length) this.openCase(curData.id, { resume: true });
@@ -67,7 +70,63 @@ export class Game {
       if (next) this.openCase(next.id);
       else { this.openCase(this.cases[this.cases.length - 1].id, { resume: true }); setTimeout(() => this.openMap(), 400); }
     }
+    this.starting = false;
     this.term.focus();
+    if (!this.s.seen.__tour) setTimeout(() => this.tour(() => this.maybeLesson()), 700);
+    else setTimeout(() => this.maybeLesson(), 500);
+  }
+
+  maybeLesson() {
+    if (this.data && this.data.lesson && !this.runner.finished && !this.s.seen['lesson:' + this.data.id] && !modalOpen()) this.openLesson();
+  }
+
+  // ── 사건 브리핑: 오늘 배울 것 ──────────────────
+  openLesson() {
+    const L = this.data.lesson;
+    if (!L) return;
+    this.s.seen['lesson:' + this.data.id] = 1;
+    this.saveSoon();
+    const body = h('div', { class: 'lesson' },
+      L.paras.map((t) => h('p', { text: t })),
+      L.figure ? h('pre', { class: 'lfig', text: L.figure.join('\n') }) : null,
+      L.code ? h('div', { class: 'lcode' },
+        h('div', { class: 'bad' }, h('b', { text: '✗ 위험한 모양' }), h('pre', { text: L.code.bad })),
+        h('div', { class: 'good' }, h('b', { text: '✓ 안전한 모양' }), h('pre', { text: L.code.good }))) : null,
+      h('div', { class: 'cf-h', text: '이번 사건 순서' }),
+      h('ol', { class: 'lflow' }, L.flow.map((f) => h('li', { text: f }))),
+      h('p', { class: 'lnote', text: '막히면: 왼쪽 목표 아래 설명 상자를 먼저 읽고 → 그래도 모르겠으면 "힌트 보기". 용어는 위쪽 창의 "용어" 탭에 모아뒀어. 너무 빡빡하면 설정에서 연습 모드(행동력·타이머 없음)를 켜.' }));
+    openModal({ k: `CASE ${String(this.data.no).padStart(2, '0')} · 오늘 배울 것`, title: L.title, body, foot: [h('button', { class: 'btn primary', text: '조사 시작', onclick: () => closeModal() })], onClose: () => this.term.focus() });
+  }
+
+  // ── 첫 화면 안내 ──────────────────────────────
+  tour(done) {
+    const steps = [
+      ['#casefile', '사건 파일', '지금 할 일(목표)이 여기 있어. ▶ 표시가 지금 목표고, 그 아래 설명 상자에 명령 모양과 이유를 적어놨어. 행동력 칸은 조사 명령을 쓸 때마다 하나씩 줄어.'],
+      ['#term', '터미널', '여기에 명령을 치고 Enter. Tab 은 자동완성, ↑ 는 이전 명령. 모르는 건 help, 명령 하나의 사용법은 help 명령이름.'],
+      ['#messenger', '관제실 메신저', '부장 서하은이 길을 알려주고, 가끔 NULL 이 끼어들어. 목표를 끝낼 때마다 다음 할 일을 말해줘.'],
+      ['#hud', '상단 표시줄', '신뢰도·경험치·힌트 토큰. 오른쪽 버튼으로 사건 지도, 도감, 설정. 설정에서 연습 모드를 켜면 행동력·확산 타이머 걱정 없이 연습할 수 있어.'],
+    ];
+    let i = 0;
+    const veil = h('div', { class: 'tour-veil' });
+    const card = h('div', { class: 'tour-card' });
+    document.body.append(veil, card);
+    const show = () => {
+      document.querySelectorAll('.tour-spot').forEach((e) => e.classList.remove('tour-spot'));
+      if (i >= steps.length) { veil.remove(); card.remove(); this.s.seen.__tour = 1; this.saveSoon(); this.term.focus(); done && done(); return; }
+      const [sel, t, txt] = steps[i];
+      const el = $(sel);
+      el.classList.add('tour-spot');
+      card.textContent = '';
+      card.append(h('div', { class: 'k', text: `안내 ${i + 1}/${steps.length}` }), h('h3', { text: t }), h('p', { text: txt }),
+        h('div', { class: 'row' }, h('button', { class: 'btn ghost small', text: '건너뛰기', onclick: () => { i = steps.length; show(); } }), h('button', { class: 'btn primary small', text: i === steps.length - 1 ? '시작하기' : '다음', onclick: () => { i++; show(); } })));
+      const r = el.getBoundingClientRect(), cw = 340;
+      let x = r.right + 14, y = r.top + 20;
+      if (x + cw > innerWidth - 10) x = r.left - cw - 14;
+      if (x < 10) { x = Math.max(10, r.left + r.width / 2 - cw / 2); y = r.bottom + 14; }
+      if (sel === '#term') { x = r.left + 30; y = r.top - 190; }
+      card.style.left = x + 'px'; card.style.top = Math.max(10, Math.min(innerHeight - 220, y)) + 'px';
+    };
+    show();
   }
 
   nextCase() { return this.cases.find((c) => !this.s.done[c.id]) || null; }
@@ -111,6 +170,7 @@ export class Game {
     this.room.setPins(this.runner.cur.clues.length, this.runner.cur.links.length);
     this.syncScreens();
     this.saveSoon();
+    if (!this.starting) setTimeout(() => this.maybeLesson(), 400);
   }
 
   // ── 명령 입력 ────────────────────────────────
@@ -122,6 +182,12 @@ export class Game {
     if (rec && rec.ok && HELP[rec.name] && !this.s.seen[rec.name] && !['help', 'clear', 'history'].includes(rec.name)) {
       this.s.seen[rec.name] = 1;
       this.term.print({ t: `↳ 처음 쓴 명령 ${rec.name}: ${HELP[rec.name][1].split('. ')[0].replace(/\.$/, '')}.`, c: 'gloss' });
+    }
+    if (rec && rec.ok && HELP[rec.name]) {
+      const f = rec.flags || [];
+      const key = rec.name === 'ls' && f.includes('l') ? 'ls-l' : rec.name === 'grep' && f.includes('c') ? 'grep-c' : rec.name === 'grep' && (f.includes('n') || f.includes('r')) ? 'grep-n' : rec.name;
+      const tip = this.help.tips[key];
+      if (tip && (this.s.seen['tip:' + key] || 0) < 2) { this.s.seen['tip:' + key] = (this.s.seen['tip:' + key] || 0) + 1; this.term.print({ t: tip, c: 'tip' }); }
     }
     if (rec) this.runner.onCommand(rec);
     if (r.cost && !this.runner.finished) {
@@ -205,6 +271,7 @@ export class Game {
         ];
         return { lines, ok: true, cost: 0 };
       },
+      lesson: () => { setTimeout(() => this.openLesson(), 0); return { lines: [{ t: '이번 사건 브리핑을 열었어.', c: 'dim' }], ok: true, cost: 0 }; },
       clues: () => {
         const list = this.runner.cur.clues;
         if (!list.length) return { lines: [{ t: '아직 찾은 단서가 없어.', c: 'dim' }], ok: true, cost: 0 };
@@ -254,9 +321,12 @@ export class Game {
     this.term.print(results.map((r, i) => ({ seg: [{ t: r.ok ? '  PASS  ' : '  FAIL  ', c: r.ok ? 'ok' : 'err' }, { t: names[i] || `테스트 ${i + 1}` }] })));
     const ok = results.every((r) => r.ok);
     this.term.print(ok ? { t: '모든 테스트 통과. 패치를 서버에 반영했어.', c: 'ok' } : { t: '실패한 테스트가 있어. 다른 패치를 골라봐. (행동력 −1)', c: 'err' });
+    const why = ((this.ans[this.data.id].patches[p.id] || {}).why || [])[sel];
+    if (why) this.term.print({ t: '↳ 해설: ' + why, c: 'gloss' });
+    this.patchWhy = why ? { sel, ok, text: why } : null;
     this.runner.onPatchResult(sel, results);
     this.updatePatchUI();
-    if (ok) { this.patchSel = null; setTimeout(() => { if (this.ui.patch) closeModal(); }, 1100); }
+    if (ok) { this.patchSel = null; setTimeout(() => { if (this.ui.patch) closeModal(); }, 4500); }
     this.renderAll();
     this.saveSoon();
   }
@@ -271,7 +341,9 @@ export class Game {
     const body = h('div', {},
       h('p', { style: 'margin-top:0;color:var(--dim)', text: '패치 후보 하나를 골라 격리된 시험 화면(sandbox)에서 확인해. 시험에 쓰는 위험한 입력은 화면에 보여주지 않고 결과만 알려줘. 공격 예시가 퍼지지 않게 하려는 거야.' }),
       opts, h('div', { class: 'cf-h', text: '테스트' }), tests,
+      h('div', { class: 'pwhy' }),
       h('div', { class: 'sandbox-note', text: '시험 화면은 이 페이지와 분리된 iframe 안에서 돌아가고, 저장소·쿠키·실제 서버에 닿지 않는다.' }));
+    this.patchWhy = null;
     const testBtn = h('button', { class: 'btn primary', text: '테스트 실행 (patch test)', onclick: () => this.term.run('patch test') });
     const m = openModal({ k: `PATCH · ${p.id}`, title: p.def.title, body, foot: [h('span', { class: 'note', text: '명령으로도 돼: patch apply 번호 → patch test' }), h('button', { class: 'btn ghost', text: '닫기', onclick: () => closeModal() }), testBtn], onClose: () => { this.ui.patch = null; this.term.focus(); }, dock: true });
     this.ui.patch = { m, opts, tests, testBtn };
@@ -284,6 +356,12 @@ export class Game {
     if (!u) return;
     u.opts.querySelectorAll('.opt').forEach((el, i) => el.classList.toggle('on', i === this.patchSel));
     u.testBtn.disabled = this.patchSel == null || this.testing;
+    const pw = u.m.el.querySelector('.pwhy');
+    if (pw) {
+      pw.textContent = '';
+      pw.className = 'pwhy';
+      if (this.patchWhy) { pw.classList.add('on', this.patchWhy.ok ? 'ok' : 'bad'); pw.append(h('b', { text: `패치 ${this.patchWhy.sel + 1} 해설 — ${this.patchWhy.ok ? '통과한 이유' : '실패한 이유'}` }), h('div', { text: this.patchWhy.text })); pw.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
     u.tests.querySelectorAll('li').forEach((li, i) => {
       const st = li.querySelector('.st');
       li.className = '';
@@ -439,6 +517,7 @@ export class Game {
       h('div', { class: 'set-row' }, h('span', { text: '그래픽 품질' }), seg([[null, '자동'], ['high', '높음'], ['mid', '보통'], ['low', '낮음']], st.quality, (v) => { st.quality = v; this.room.setQuality(v); this.saveSoon(); })),
       h('div', { class: 'set-row' }, h('span', { text: '화면 주사선(CRT) 효과' }), seg([[true, '켜기'], [false, '끄기']], st.crt, (v) => { st.crt = v; this.applySettings(); this.saveSoon(); })),
       h('div', { class: 'set-row' }, h('span', { text: '메시지 속도' }), seg([[0.6, '느리게'], [1, '보통'], [0, '바로']], st.speed ?? 1, (v) => { st.speed = v; this.msgr.speed = v; this.saveSoon(); })),
+      h('div', { class: 'set-row' }, h('span', {}, '연습 모드', h('small', { style: 'display:block;color:var(--dim);font-size:12px', text: '행동력·확산 타이머가 줄지 않고 힌트가 무료. 대신 남은 행동력 보너스 경험치는 없어.' })), seg([[true, '켜기'], [false, '끄기']], !!st.easy, (v) => { st.easy = v; this.renderAll(); this.saveSoon(); })),
       h('div', { class: 'set-row' }, h('span', { text: '효과음' }), seg([[true, '켜기'], [false, '끄기']], st.sound, (v) => { st.sound = v; this.saveSoon(); })),
       h('div', { class: 'field' }, h('label', { text: '백업 코드 (다른 컴퓨터로 옮길 때)' }), code, h('div', {}, h('button', { class: 'btn small', text: '복사', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(code.value).then(() => toast('복사했어', 'good'), () => { code.select(); }); } }))),
       h('div', { class: 'field' }, h('label', { text: '백업 코드 불러오기' }), imp, h('div', {}, h('button', { class: 'btn small', text: '불러오기', onclick: () => {
@@ -547,6 +626,22 @@ export class Game {
     document.querySelectorAll('.vpane').forEach((p) => p.classList.toggle('on', p.id === 'pane-' + name));
     if (name === 'evidence') this.renderBoard();
     if (name === 'codex') renderCodex($('#pane-codex'), this.codex, this.s.codex);
+    if (name === 'glossary') this.renderGlossary();
+  }
+
+  renderGlossary() {
+    const root = $('#pane-glossary');
+    root.textContent = '';
+    const q = h('input', { class: 'gsearch', placeholder: '용어 찾기 (예: sink, 경로, eval)' });
+    const list = h('dl', { class: 'gloss' });
+    const draw = () => {
+      list.textContent = '';
+      const k = q.value.trim().toLowerCase();
+      for (const [t, d] of this.help.glossary) if (!k || (t + d).toLowerCase().includes(k)) list.append(h('dt', { text: t }), h('dd', { text: d }));
+    };
+    q.addEventListener('input', draw);
+    root.append(h('div', { class: 'gwrap' }, q, list));
+    draw();
   }
 
   // ── 그리기 ───────────────────────────────────
@@ -583,7 +678,10 @@ export class Game {
       const done = c.doneSteps.includes(i), now = elig.includes(i);
       const li = h('li', { class: (done ? 'done' : now ? 'now' : 'lock') + (i === justIdx ? ' just' : '') },
         h('span', { class: 'ic', text: done ? '✓' : now ? '▶' : '·' }),
-        h('div', {}, h('div', { text: st.text }), i === first && st.cmdHint ? h('span', { class: 'need', text: '명령: ' + st.cmdHint }) : null));
+        h('div', {}, h('div', { text: st.text }), i === first && st.cmdHint ? h('span', { class: 'need', text: '명령: ' + st.cmdHint }) : null,
+          i === first && st.explain ? h('details', { class: 'explain', open: !this.s.seen.__explainClosed },
+            h('summary', { text: '설명', onclick: (e) => { setTimeout(() => { this.s.seen.__explainClosed = !e.target.parentElement.open; this.saveSoon(); }, 0); } }),
+            h('div', { text: st.explain })) : null));
       steps.appendChild(li);
     });
     const locked = d.steps.length - 1 - lastShown;
@@ -592,9 +690,10 @@ export class Game {
       h('div', { class: 'cf-no', text: `CASE ${String(d.no).padStart(2, '0')}` + (d.no === 0 ? ' · 프롤로그' : '') }),
       h('div', { class: 'cf-title', text: d.title }),
       h('div', { class: 'cf-sub', text: d.subtitle }),
-      h('div', { class: 'cf-tags' }, h('span', { class: 'tag', text: d.concept }), h('span', { class: 'tag time-' + d.time, text: d.time === 'night' ? '야간 관제' : '주간' }), h('span', { class: 'tag', text: '난이도 ' + '★'.repeat(d.difficulty) })),
+      h('div', { class: 'cf-tags' }, h('span', { class: 'tag', text: d.concept }), h('span', { class: 'tag time-' + d.time, text: d.time === 'night' ? '야간 관제' : '주간' }), h('span', { class: 'tag', text: '난이도 ' + '★'.repeat(d.difficulty) }), this.s.settings.easy ? h('span', { class: 'tag easy', text: '연습 모드' }) : null),
+      d.lesson ? h('button', { class: 'btn small lesson-btn', text: '📘 오늘 배울 것 다시 보기', onclick: () => this.openLesson() }) : null,
       h('div', { class: 'res' },
-        h('div', { class: 'res-row' }, h('span', { text: '행동력 (조사 명령마다 −1)' }), h('b', { text: `${c.ap}/${d.ap}` })),
+        h('div', { class: 'res-row' }, h('span', { text: this.s.settings.easy ? '행동력 (연습 모드: 줄지 않음)' : '행동력 (조사 명령마다 −1)' }), h('b', { text: `${c.ap}/${d.ap}` })),
         cells(d.ap, c.ap, 'ap' + (c.ap <= 3 ? ' low' : '')),
         d.timer ? h('div', { class: 'res-row' }, h('span', { text: c.timerStopped ? '확산 타이머 (멈춤)' : '확산 타이머 (원인을 표시하면 멈춤)' }), h('b', { text: `${c.timer}/${d.timer}` })) : null,
         d.timer ? cells(d.timer, c.timer, 'timer' + (c.timerStopped ? ' stopped' : '')) : null),

@@ -321,3 +321,42 @@ input[type=range] { width: 100%; accent-color: var(--lantern); }
 #narrow { display: none; position: fixed; inset: 0; z-index: 100; background: var(--ink); place-items: center; text-align: center; padding: 30px; line-height: 1.8; color: var(--dim); }
 @media (max-width: 1099px), (max-height: 619px) { #narrow { display: grid; } }
 @media (max-width: 1439px) { :root { --left: 260px; --right: 290px; } }
+
+/* ── 설명 보강 ── */
+.t-tip { color: #8fd3ff; font-family: var(--sans); font-size: 12.5px; }
+.steps details.explain { margin-top: 7px; background: rgba(76,195,255,.06); border: 1px solid rgba(76,195,255,.22); border-radius: 8px; padding: 6px 10px 8px; font-size: 12.8px; line-height: 1.65; color: #cfdcf2; }
+.steps details.explain summary { cursor: pointer; color: var(--lantern); font-size: 12px; font-weight: 700; list-style: none; }
+.steps details.explain summary::before { content: '▸ '; }
+.steps details.explain[open] summary::before { content: '▾ '; }
+.steps details.explain[open] summary { margin-bottom: 4px; }
+.lesson-btn { margin: -4px 0 12px; width: 100%; }
+.tag.easy { border-color: rgba(70,227,160,.5); color: var(--ok); }
+.lesson p { margin: 0 0 12px; line-height: 1.75; font-size: 14.5px; }
+.lfig { font-family: var(--mono); font-size: 13px; line-height: 1.6; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; color: #bfe6ff; margin: 4px 0 14px; }
+.lcode { display: grid; gap: 8px; margin: 4px 0 6px; }
+.lcode > div { border-radius: 8px; padding: 8px 12px; border: 1px solid; }
+.lcode .bad { border-color: rgba(255,59,107,.4); background: rgba(255,59,107,.06); }
+.lcode .good { border-color: rgba(70,227,160,.4); background: rgba(70,227,160,.06); }
+.lcode b { font-size: 12px; }
+.lcode .bad b { color: #ff8aa5; } .lcode .good b { color: var(--ok); }
+.lcode pre { margin: 4px 0 0; font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; }
+.lflow { margin: 0 0 12px; padding-left: 22px; line-height: 1.9; }
+.lnote { color: var(--dim); font-size: 13px !important; border-left: 2px solid var(--lantern); padding-left: 10px; }
+.pwhy { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.65; }
+.pwhy.on { display: block; }
+.pwhy.ok { border: 1px solid rgba(70,227,160,.5); background: rgba(70,227,160,.07); }
+.pwhy.bad { border: 1px solid rgba(255,59,107,.5); background: rgba(255,59,107,.07); }
+.pwhy b { display: block; margin-bottom: 3px; font-size: 12.5px; }
+.gwrap { padding: 16px 18px; }
+.gsearch { width: 100%; max-width: 420px; background: rgba(0,0,0,.35); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 11px; outline: none; margin-bottom: 12px; }
+.gsearch:focus { border-color: var(--lantern); }
+dl.gloss { margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 0; }
+dl.gloss dt { font-weight: 700; color: #bfe6ff; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+dl.gloss dd { margin: 0; padding: 8px 0; color: #cfdcf2; line-height: 1.6; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.tour-veil { position: fixed; inset: 0; z-index: 34; background: rgba(2,5,12,.55); }
+.tour-spot { z-index: 35 !important; box-shadow: 0 0 0 2px var(--lantern), 0 0 40px rgba(76,195,255,.35) !important; }
+.tour-card { position: fixed; z-index: 36; width: 340px; background: var(--panel-solid); border: 1px solid var(--lantern); border-radius: 12px; padding: 14px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.6); animation: rise .25s ease-out; }
+.tour-card .k { font-family: var(--mono); font-size: 11.5px; color: var(--lantern); }
+.tour-card h3 { margin: 3px 0 6px; font-size: 17px; }
+.tour-card p { margin: 0 0 12px; line-height: 1.65; font-size: 13.5px; color: #cfdcf2; }
+.tour-card .row { display: flex; justify-content: flex-end; gap: 8px; }
