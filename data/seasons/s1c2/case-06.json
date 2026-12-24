@@ -1,0 +1,233 @@
+{
+ "id": "c06",
+ "no": 6,
+ "title": "새벽의 검색 폭주",
+ "subtitle": "명령을 이어서 범인 주소를 세다",
+ "time": "night",
+ "difficulty": 3,
+ "ap": 16,
+ "timer": 0,
+ "concept": "파이프와 로그 집계",
+ "fs": {
+  "/home/student/memo.txt": "[2장 관제 메모]\n서버 코드: /srv/hanbitnet\n기록(로그): /var/log\n급식 DB: /srv/hanbitnet/meal/meal.db\n내가 저장하는 파일은 홈 폴더(/home/student)에만 쓸 수 있음\n",
+  "/etc/hostname": "hanbit\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n- meal/  급식 게시판 (DB: meal.db)\n- auth/  로그인 (DB: members.db)\n",
+  "/var/log/search.log": "2026-12-11T00:03:16 10.12.6.71 GET /meal/search status=200\n2026-12-11T00:03:44 10.12.5.9 GET /meal/search status=200\n2026-12-11T00:13:02 10.12.5.9 GET /meal/search status=200\n2026-12-11T00:13:52 10.12.3.21 GET /meal/search status=200\n2026-12-11T00:18:03 10.12.3.21 GET /meal/search status=200\n2026-12-11T00:18:40 10.12.6.71 GET /meal/search status=200\n2026-12-11T00:21:30 10.12.4.52 GET /meal/search status=200\n2026-12-11T00:31:00 10.12.3.21 GET /meal/search status=200\n2026-12-11T00:39:37 10.12.4.17 GET /meal/search status=200\n2026-12-11T00:42:08 10.12.6.71 GET /meal/search status=200\n2026-12-11T00:46:28 10.12.4.52 GET /meal/search status=200\n2026-12-11T00:47:43 10.12.3.44 GET /meal/search status=200\n2026-12-11T00:57:20 10.12.5.9 GET /meal/search status=200\n2026-12-11T00:58:51 10.12.4.52 GET /meal/search status=200\n2026-12-11T01:02:31 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:06:14 10.12.5.9 GET /meal/search status=200\n2026-12-11T01:07:17 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:09:41 10.12.6.71 GET /meal/search status=200\n2026-12-11T01:12:51 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:17:43 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:20:38 10.12.5.33 GET /meal/search status=200\n2026-12-11T01:23:34 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:23:44 10.12.5.33 GET /meal/search status=200\n2026-12-11T01:26:00 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:33:29 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:41:21 10.12.6.71 GET /meal/search status=200\n2026-12-11T01:42:25 10.12.3.21 GET /meal/search status=200\n2026-12-11T01:46:23 10.12.5.33 GET /meal/search status=200\n2026-12-11T01:53:11 10.12.5.33 GET /meal/search status=200\n2026-12-11T01:54:23 10.12.5.9 GET /meal/search status=200\n2026-12-11T01:54:25 10.12.3.44 GET /meal/search status=200\n2026-12-11T02:04:16 10.12.5.9 GET /meal/search status=200\n2026-12-11T02:06:08 10.12.6.71 GET /meal/search status=200\n2026-12-11T02:06:58 10.12.5.33 GET /meal/search status=200\n2026-12-11T02:09:19 10.12.4.17 GET /meal/search status=200\n2026-12-11T02:12:02 10.12.4.17 GET /meal/search status=200\n2026-12-11T02:25:22 10.12.3.21 GET /meal/search status=200\n2026-12-11T02:28:29 10.12.5.9 GET /meal/search status=200\n2026-12-11T02:33:20 10.12.4.52 GET /meal/search status=200\n2026-12-11T02:34:09 10.12.5.9 GET /meal/search status=200\n2026-12-11T02:34:24 10.12.4.52 GET /meal/search status=200\n2026-12-11T02:43:14 10.12.4.17 GET /meal/search status=200\n2026-12-11T02:45:07 10.12.4.52 GET /meal/search status=200\n2026-12-11T02:49:33 10.12.5.33 GET /meal/search status=200\n2026-12-11T02:50:38 10.12.3.21 GET /meal/search status=200\n2026-12-11T02:51:37 10.12.4.52 GET /meal/search status=200\n2026-12-11T02:54:27 10.12.3.44 GET /meal/search status=200\n2026-12-11T03:00:16 10.12.3.44 GET /meal/search status=200\n2026-12-11T03:00:52 10.12.6.71 GET /meal/search status=200\n2026-12-11T03:01:56 10.12.4.52 GET /meal/search status=200\n2026-12-11T03:02:01 10.12.5.33 GET /meal/search status=200\n2026-12-11T03:03:59 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:09:07 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:13:09 10.12.4.17 GET /meal/search status=200\n2026-12-11T03:14:11 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:15:18 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:16:29 10.12.4.17 GET /meal/search status=200\n2026-12-11T03:18:27 10.12.5.33 GET /meal/search status=200\n2026-12-11T03:20:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:20:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:36 10.12.5.9 GET /meal/search status=200\n2026-12-11T03:21:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:21:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:22:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:23:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:24:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:25:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:26:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:27:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:28:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:22 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:24 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:26 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:28 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:30 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:32 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:34 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:36 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:38 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:40 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:42 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:44 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:46 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:48 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:50 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:52 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:54 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:56 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:29:58 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:00 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:02 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:04 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:06 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:08 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:10 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:11 10.12.5.33 GET /meal/search status=200\n2026-12-11T03:30:12 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:14 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:16 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:18 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:20 10.12.9.77 GET /meal/search status=200\n2026-12-11T03:30:22 10.12.9.77 GET /meal/search status=200 sig=NULL\n2026-12-11T03:31:13 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:35:09 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:39:09 10.12.6.71 GET /meal/search status=200\n2026-12-11T03:43:43 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:49:18 10.12.3.21 GET /meal/search status=200\n2026-12-11T03:58:45 10.12.5.33 GET /meal/search status=200\n2026-12-11T04:02:26 10.12.4.17 GET /meal/search status=200\n2026-12-11T04:04:39 10.12.3.44 GET /meal/search status=200\n2026-12-11T04:05:13 10.12.3.21 GET /meal/search status=200\n2026-12-11T04:08:35 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:08:39 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:10:04 10.12.4.17 GET /meal/search status=200\n2026-12-11T04:15:48 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:25:25 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:25:47 10.12.3.21 GET /meal/search status=200\n2026-12-11T04:35:54 10.12.6.71 GET /meal/search status=200\n2026-12-11T04:44:16 10.12.3.21 GET /meal/search status=200\n2026-12-11T04:44:16 10.12.5.33 GET /meal/search status=200\n2026-12-11T04:44:22 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:44:25 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:50:18 10.12.6.71 GET /meal/search status=200\n2026-12-11T04:51:01 10.12.4.52 GET /meal/search status=200\n2026-12-11T04:52:08 10.12.3.21 GET /meal/search status=200\n2026-12-11T04:56:31 10.12.4.17 GET /meal/search status=200\n2026-12-11T04:59:03 10.12.4.17 GET /meal/search status=200\n2026-12-11T05:00:50 10.12.5.9 GET /meal/search status=200\n2026-12-11T05:02:28 10.12.5.9 GET /meal/search status=200\n2026-12-11T05:04:58 10.12.4.52 GET /meal/search status=200\n2026-12-11T05:07:29 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:13:28 10.12.4.52 GET /meal/search status=200\n2026-12-11T05:14:44 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:18:29 10.12.5.9 GET /meal/search status=200\n2026-12-11T05:20:43 10.12.6.71 GET /meal/search status=200\n2026-12-11T05:26:53 10.12.4.52 GET /meal/search status=200\n2026-12-11T05:27:02 10.12.4.17 GET /meal/search status=200\n2026-12-11T05:28:40 10.12.6.71 GET /meal/search status=200\n2026-12-11T05:30:47 10.12.5.33 GET /meal/search status=200\n2026-12-11T05:31:33 10.12.5.9 GET /meal/search status=200\n2026-12-11T05:33:18 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:33:52 10.12.5.9 GET /meal/search status=200\n2026-12-11T05:34:37 10.12.3.44 GET /meal/search status=200\n2026-12-11T05:35:19 10.12.4.17 GET /meal/search status=200\n2026-12-11T05:36:29 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:40:15 10.12.4.17 GET /meal/search status=200\n2026-12-11T05:40:33 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:40:45 10.12.3.21 GET /meal/search status=200\n2026-12-11T05:54:02 10.12.6.71 GET /meal/search status=200\n2026-12-11T05:55:04 10.12.4.52 GET /meal/search status=200\n",
+  "/var/log/search.log.1": "2026-12-10T00:00:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T00:03:40 10.12.6.71 GET /meal/search status=200\n2026-12-10T00:07:20 10.12.4.52 GET /meal/search status=200\n2026-12-10T00:11:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T00:14:40 10.12.3.44 GET /meal/search status=200\n2026-12-10T00:18:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T00:22:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T00:25:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T00:29:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T00:33:00 10.12.6.71 GET /meal/search status=200\n2026-12-10T00:36:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T00:40:20 10.12.5.33 GET /meal/search status=200\n2026-12-10T00:44:00 10.12.5.33 GET /meal/search status=200\n2026-12-10T00:47:40 10.12.6.71 GET /meal/search status=200\n2026-12-10T00:51:20 10.12.4.52 GET /meal/search status=200\n2026-12-10T00:55:00 10.12.4.52 GET /meal/search status=200\n2026-12-10T00:58:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T01:02:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T01:06:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T01:09:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T01:13:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T01:17:00 10.12.3.21 GET /meal/search status=200\n2026-12-10T01:20:40 10.12.5.9 GET /meal/search status=200\n2026-12-10T01:24:20 10.12.4.17 GET /meal/search status=200\n2026-12-10T01:28:00 10.12.6.71 GET /meal/search status=200\n2026-12-10T01:31:40 10.12.4.17 GET /meal/search status=200\n2026-12-10T01:35:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T01:39:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T01:42:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T01:46:20 10.12.4.17 GET /meal/search status=200\n2026-12-10T01:50:00 10.12.6.71 GET /meal/search status=200\n2026-12-10T01:53:40 10.12.4.17 GET /meal/search status=200\n2026-12-10T01:57:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T02:01:00 10.12.6.71 GET /meal/search status=200\n2026-12-10T02:04:40 10.12.4.17 GET /meal/search status=200\n2026-12-10T02:08:20 10.12.3.21 GET /meal/search status=200\n2026-12-10T02:12:00 10.12.5.9 GET /meal/search status=200\n2026-12-10T02:15:40 10.12.5.9 GET /meal/search status=200\n2026-12-10T02:19:20 10.12.4.17 GET /meal/search status=200\n2026-12-10T02:23:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T02:26:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T02:30:20 10.12.6.71 GET /meal/search status=200\n2026-12-10T02:34:00 10.12.5.9 GET /meal/search status=200\n2026-12-10T02:37:40 10.12.6.71 GET /meal/search status=200\n2026-12-10T02:41:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T02:45:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T02:48:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T02:52:20 10.12.6.71 GET /meal/search status=200\n2026-12-10T02:56:00 10.12.5.33 GET /meal/search status=200\n2026-12-10T02:59:40 10.12.4.17 GET /meal/search status=200\n2026-12-10T03:03:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T03:07:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T03:10:40 10.12.3.21 GET /meal/search status=200\n2026-12-10T03:14:20 10.12.4.17 GET /meal/search status=200\n2026-12-10T03:18:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T03:21:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T03:25:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T03:29:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T03:32:40 10.12.4.17 GET /meal/search status=200\n2026-12-10T03:36:20 10.12.5.33 GET /meal/search status=200\n2026-12-10T03:40:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T03:43:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T03:47:20 10.12.5.33 GET /meal/search status=200\n2026-12-10T03:51:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T03:54:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T03:58:20 10.12.6.71 GET /meal/search status=200\n2026-12-10T04:02:00 10.12.4.17 GET /meal/search status=200\n2026-12-10T04:05:40 10.12.3.21 GET /meal/search status=200\n2026-12-10T04:09:20 10.12.5.33 GET /meal/search status=200\n2026-12-10T04:13:00 10.12.6.71 GET /meal/search status=200\n2026-12-10T04:16:40 10.12.6.71 GET /meal/search status=200\n2026-12-10T04:20:20 10.12.5.33 GET /meal/search status=200\n2026-12-10T04:24:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T04:27:40 10.12.5.33 GET /meal/search status=200\n2026-12-10T04:31:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T04:35:00 10.12.3.21 GET /meal/search status=200\n2026-12-10T04:38:40 10.12.3.44 GET /meal/search status=200\n2026-12-10T04:42:20 10.12.4.52 GET /meal/search status=200\n2026-12-10T04:46:00 10.12.5.9 GET /meal/search status=200\n2026-12-10T04:49:40 10.12.5.9 GET /meal/search status=200\n2026-12-10T04:53:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T04:57:00 10.12.3.21 GET /meal/search status=200\n2026-12-10T05:00:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T05:04:20 10.12.3.21 GET /meal/search status=200\n2026-12-10T05:08:00 10.12.3.21 GET /meal/search status=200\n2026-12-10T05:11:40 10.12.6.71 GET /meal/search status=200\n2026-12-10T05:15:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T05:19:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T05:22:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T05:26:20 10.12.3.44 GET /meal/search status=200\n2026-12-10T05:30:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T05:33:40 10.12.4.52 GET /meal/search status=200\n2026-12-10T05:37:20 10.12.5.9 GET /meal/search status=200\n2026-12-10T05:41:00 10.12.3.44 GET /meal/search status=200\n2026-12-10T05:44:40 10.12.3.44 GET /meal/search status=200\n2026-12-10T05:48:20 10.12.6.71 GET /meal/search status=200\n",
+  "/etc/hanbitnet/devices.txt": "# 학교 기기 주소\n10.12.3.21  도서관 검색대 (하루 종일 켜져 있음)\n10.12.4.17  컴퓨터실 7번\n10.12.9.77  등록되지 않음\n"
+ },
+ "lesson": {
+  "title": "파이프로 명령 잇기",
+  "paras": [
+   "파이프(|)는 앞 명령의 결과를 화면에 찍는 대신 다음 명령에 넘겨줘. 공장 컨베이어 벨트를 떠올려봐. 작은 도구 여러 개를 이어 붙이면 큰일을 할 수 있어.",
+   "오늘 만들 줄은 이거야: 주소만 잘라내고(cut) → 같은 것끼리 모으고(sort) → 개수를 세고(uniq -c) → 많은 순서로(sort -nr). \"누가 가장 많이 접속했나\"를 알아내는, 실제 관제 요원이 매일 쓰는 조합이야.",
+   "한꺼번에 외울 필요 없어. ↑ 키로 방금 친 명령을 불러와서 뒤에 한 칸씩 붙이면 돼. 칸을 붙일 때마다 결과가 어떻게 달라지는지만 봐.",
+   "왜 sort 를 먼저 할까? uniq 는 바로 붙어 있는 같은 줄만 합치거든. 카드를 색깔별로 모은 다음에야 몇 장씩인지 쉽게 셀 수 있는 것과 같아."
+  ],
+  "figure": [
+   "02:14:03 A …        A        A          2 A        3 B",
+   "02:14:09 B …  cut   B  sort  A  uniq -c 3 B  sort   2 A",
+   "02:15:00 B …  ───▶  B  ───▶  B  ─────▶       -nr ▶",
+   "02:15:41 A …        A        B",
+   "02:16:20 B …        B        B"
+  ],
+  "flow": [
+   "평소보다 얼마나 많은지 (wc -l)",
+   "주소 칸만 자르기 (cut)",
+   "모으기 (| sort)",
+   "세기 (| uniq -c)",
+   "많은 순 (| sort -nr)",
+   "범인 기록 확인 (grep | tail)",
+   "단서 잇기"
+  ]
+ },
+ "brief": [
+  {
+   "from": "문 주무관",
+   "text": "새벽에 급식 검색이 너무 느렸다는 경보가 왔습니다. 기록은 /var/log/search.log, 어제 것은 /var/log/search.log.1 입니다."
+  },
+  {
+   "from": "서하은",
+   "text": "이번엔 타이머 없어. 대신 새 도구인 파이프를 배울 거야. 한 칸씩 붙여가면서 천천히 하자."
+  }
+ ],
+ "steps": [
+  {
+   "id": "h1",
+   "kind": "cmd",
+   "text": "오늘(/var/log/search.log)과 어제(/var/log/search.log.1) 기록 줄 수 비교하기",
+   "cmdHint": "wc -l",
+   "explain": "1장 마지막 사건에서 쓴 명령이야. 파일 두 개를 한 번에 줘. 평소와 비교하면 얼마나 이상한지 바로 보여.",
+   "hints": [
+    "wc -l 파일1 파일2",
+    "wc -l /var/log/search.log /var/log/search.log.1"
+   ],
+   "where": [
+    "/var/log/search.log",
+    "/var/log/search.log.1"
+   ],
+   "reveal": [
+    "H1"
+   ]
+  },
+  {
+   "id": "h2",
+   "kind": "cmd",
+   "text": "/var/log/search.log 에서 주소(2번째 칸)만 잘라내기",
+   "cmdHint": "cut -d\" \" -f2",
+   "explain": "기록 한 줄은 \"시간 주소 GET 페이지 상태\"처럼 띄어쓰기로 나뉘어 있어. cut 의 -d\" \" 는 \"띄어쓰기로 자른다\", -f2 는 \"2번째 칸\". 모양: cut -d\" \" -f2 파일. 결과가 길게 쏟아지는 게 정상이야.",
+   "hints": [
+    "-d 뒤의 따옴표 안에는 띄어쓰기 한 칸.",
+    "cut -d\" \" -f2 /var/log/search.log"
+   ],
+   "where": [
+    "/var/log/search.log"
+   ]
+  },
+  {
+   "id": "h3",
+   "kind": "cmd",
+   "text": "방금 명령 뒤에 | sort 를 붙여서 같은 주소끼리 모으기",
+   "cmdHint": "… | sort",
+   "explain": "↑ 키를 누르면 방금 친 명령이 다시 나와. 그 뒤에 | sort 만 붙여. | 는 보통 Enter 위 \\ 키를 Shift 와 함께 누르면 나와.",
+   "hints": [
+    "cut 명령 | sort 모양이야.",
+    "cut -d\" \" -f2 /var/log/search.log | sort"
+   ],
+   "where": [
+    "/var/log/search.log"
+   ]
+  },
+  {
+   "id": "h4",
+   "kind": "cmd",
+   "text": "그 뒤에 | uniq -c 를 붙여서 주소마다 몇 번인지 세기",
+   "cmdHint": "… | sort | uniq -c",
+   "explain": "또 ↑ 를 누르고 | uniq -c 를 붙여. 420줄이 몇 줄로 확 줄어들 거야. 앞의 숫자가 그 주소가 나온 횟수.",
+   "hints": [
+    "… | sort | uniq -c",
+    "cut -d\" \" -f2 /var/log/search.log | sort | uniq -c"
+   ],
+   "where": [
+    "/var/log/search.log"
+   ]
+  },
+  {
+   "id": "h5",
+   "kind": "cmd",
+   "text": "마지막으로 | sort -nr 을 붙여서 많은 순서로 줄 세우기",
+   "cmdHint": "… | uniq -c | sort -nr",
+   "explain": "-n 은 숫자 크기로, -r 은 거꾸로(큰 것부터). 맨 윗줄이 가장 많이 접속한 주소야. 이 한 줄이 로그 분석의 기본 무기!",
+   "hints": [
+    "… | sort | uniq -c | sort -nr",
+    "cut -d\" \" -f2 /var/log/search.log | sort | uniq -c | sort -nr"
+   ],
+   "where": [
+    "/var/log/search.log"
+   ],
+   "reveal": [
+    "H2"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "한 주소가 312번이나! 2등은 31번인데 그건 도서관 검색대일 거야. /etc/hanbitnet/devices.txt 에 학교 기기 주소가 적혀 있어. 이제 1등 주소가 뭘 했는지 끝부분만 보자."
+   }
+  },
+  {
+   "id": "h6",
+   "kind": "cmd",
+   "text": "가장 많이 나온 주소의 기록만 골라 마지막 3줄 보기",
+   "cmdHint": "grep 주소 파일 | tail -n 3",
+   "explain": "파이프는 어떤 명령이든 이을 수 있어. grep 으로 그 주소가 든 줄만 고르고, tail 로 끝 3줄만 봐. 주소는 방금 결과 맨 윗줄에서 복사해.",
+   "hints": [
+    "grep 주소 파일 | tail -n 3",
+    "grep 10.12.9.77 /var/log/search.log | tail -n 3"
+   ],
+   "where": [
+    "/var/log/search.log"
+   ],
+   "reveal": [
+    "H3"
+   ]
+  },
+  {
+   "id": "h7",
+   "kind": "link",
+   "text": "증거 보드에서 \"기록 급증\" 과 그 원인이 된 단서 잇기",
+   "cmdHint": "link 카드 카드",
+   "explain": "결과는 \"검색 기록이 평소의 4배\"야. 그걸 만든 원인 카드를 찾아 이어. open evidence 로 보드를 열고 카드 두 장을 차례로 눌러도 돼.",
+   "hints": [
+    "한 주소가 312번 검색한 것이 원인이야.",
+    "link H1 H2"
+   ]
+  },
+  {
+   "id": "h8",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)",
+   "explain": "배운 걸 확인하는 퀴즈야. report 를 치거나 \"보고서 쓰기\" 버튼."
+  }
+ ],
+ "clues": {
+  "H1": {
+   "title": "검색 기록 급증",
+   "text": "오늘 420줄, 어제 96줄. 평소의 4배가 넘는다."
+  },
+  "H2": {
+   "title": "한 주소가 312번",
+   "text": "10.12.9.77 가 전체의 약 4분의 3을 차지한다."
+  },
+  "H3": {
+   "title": "2초마다 한 번",
+   "text": "정확히 2초 간격. 사람이 아니라 프로그램이 보낸 요청이다. 마지막 줄에 NULL 서명."
+  },
+  "HX": {
+   "title": "도서관 검색대",
+   "text": "10.12.3.21 은 하루 종일 켜져 있는 학교 기기. 31번은 정상 범위다."
+  }
+ },
+ "fileClues": {
+  "/etc/hanbitnet/devices.txt": "HX"
+ },
+ "report": [
+  {
+   "q": "uniq -c 앞에 꼭 sort 를 넣는 이유는?",
+   "o": [
+    "더 빨라서",
+    "줄 번호를 붙이려고",
+    "uniq 는 바로 붙어 있는 같은 줄만 합쳐서",
+    "중복을 지우지 않으려고"
+   ]
+  },
+  {
+   "q": "파이프( | )가 하는 일은?",
+   "o": [
+    "앞 명령의 결과를 다음 명령의 입력으로 넘긴다",
+    "두 명령을 동시에 멈춘다",
+    "결과를 파일로 저장한다",
+    "명령을 한국어로 바꾼다"
+   ]
+  },
+  {
+   "q": "312번의 요청이 사람이 아니라 프로그램의 짓이라고 볼 가장 좋은 근거는?",
+   "o": [
+    "새벽이라서",
+    "주소가 숫자라서",
+    "검색 페이지라서",
+    "2초마다 자로 잰 듯 일정하게 왔기 때문에"
+   ]
+  }
+ ],
+ "codex": [
+  "cmd-pipe",
+  "cmd-tally"
+ ],
+ "cipher": "CBTVE",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "세는 법은 배웠네. 312번 동안 내가 뭘 찾고 있었는지도 알아냈어?"
+  }
+ ],
+ "pipes": true
+}

@@ -12,10 +12,15 @@ async function getJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error
 
 async function boot() {
   let state = load();
-  const base = 'data/seasons/s1/';
-  const [season, codex, help, ansText] = await Promise.all([getJSON(base + 'season.json'), getJSON('data/codex/cards.json'), getJSON('data/codex/help.json'), fetch(base + 'answers.dat').then((r) => r.text())]);
-  const cases = await Promise.all(season.cases.map((f) => getJSON(base + f)));
-  const answers = decode(ansText.trim());
+  const chapter = async (dir) => {
+    const [season, ans] = await Promise.all([getJSON(dir + 'season.json'), fetch(dir + 'answers.dat').then((r) => r.text())]);
+    season.list = await Promise.all(season.cases.map((f) => getJSON(dir + f)));
+    season.answers = decode(ans.trim());
+    return season;
+  };
+  const [codex, help, ...chapters] = await Promise.all([getJSON('data/codex/cards.json'), getJSON('data/codex/help.json'), chapter('data/seasons/s1/'), chapter('data/seasons/s1c2/')]);
+  const cases = chapters.flatMap((ch) => ch.list);
+  const answers = Object.assign({}, ...chapters.map((ch) => ch.answers));
 
   let room = STUB;
   try {
@@ -37,7 +42,7 @@ async function boot() {
   function startGame(s) {
     state = s;
     save(state);
-    const game = new Game({ state, season, cases, answers, codex, help, room });
+    const game = new Game({ state, chapters, cases, answers, codex, help, room });
     window.__game = game;
     game.start();
     layout();

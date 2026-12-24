@@ -1,0 +1,237 @@
+{
+ "id": "c08",
+ "no": 8,
+ "title": "너무 친절한 에러",
+ "subtitle": "에러 메시지가 새어 나간다",
+ "time": "night",
+ "difficulty": 4,
+ "ap": 15,
+ "timer": 9,
+ "concept": "정보 노출과 증거 저장",
+ "fs": {
+  "/home/student/memo.txt": "[2장 관제 메모]\n서버 코드: /srv/hanbitnet\n기록(로그): /var/log\n급식 DB: /srv/hanbitnet/meal/meal.db\n내가 저장하는 파일은 홈 폴더(/home/student)에만 쓸 수 있음\n",
+  "/etc/hostname": "hanbit\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n- meal/  급식 게시판 (DB: meal.db)\n- auth/  로그인 (DB: members.db)\n",
+  "/var/log/meal-api.log": "2026-12-13T00:04:23 10.12.3.44 /meal/search status=200\n2026-12-13T00:05:09 10.12.6.71 /meal/search status=200\n2026-12-13T00:06:51 10.12.6.71 /meal/search status=200\n2026-12-13T00:08:53 10.12.3.44 /meal/search status=200\n2026-12-13T00:12:16 10.12.3.21 /meal/search status=200\n2026-12-13T00:13:35 10.12.3.21 /meal/search status=200\n2026-12-13T00:26:07 10.12.4.17 /meal/search status=200\n2026-12-13T00:27:47 10.12.5.9 /meal/search status=200\n2026-12-13T00:29:51 10.12.4.17 /meal/search status=200\n2026-12-13T00:30:16 10.12.4.52 /meal/search status=200\n2026-12-13T00:33:25 10.12.4.17 /meal/search status=200\n2026-12-13T00:34:15 10.12.6.71 /meal/search status=200\n2026-12-13T00:35:33 10.12.4.52 /meal/search status=200\n2026-12-13T00:35:56 10.12.5.9 /meal/search status=200\n2026-12-13T00:38:12 10.12.3.21 /meal/search status=200\n2026-12-13T00:40:04 10.12.5.33 /meal/search status=200\n2026-12-13T00:49:18 10.12.4.52 /meal/search status=200\n2026-12-13T00:49:57 10.12.3.44 /meal/search status=200\n2026-12-13T00:50:55 10.12.4.17 /meal/search status=200\n2026-12-13T01:02:34 10.12.3.21 /meal/search status=200\n2026-12-13T01:06:40 10.12.4.52 /meal/search status=500\n2026-12-13T01:10:35 10.12.5.33 /meal/search status=200\n2026-12-13T01:19:18 10.12.5.33 /meal/search status=200\n2026-12-13T01:20:28 10.12.5.33 /meal/search status=200\n2026-12-13T01:21:40 10.12.4.52 /meal/search status=500\n2026-12-13T01:26:12 10.12.3.21 /meal/search status=200\n2026-12-13T01:28:31 10.12.5.33 /meal/search status=200\n2026-12-13T01:31:51 10.12.5.33 /meal/search status=200\n2026-12-13T01:36:40 10.12.5.9 /meal/search status=500\n2026-12-13T01:37:43 10.12.5.9 /meal/search status=200\n2026-12-13T01:51:15 10.12.4.52 /meal/search status=200\n2026-12-13T01:54:33 10.12.5.33 /meal/search status=200\n2026-12-13T01:59:07 10.12.3.21 /meal/search status=200\n2026-12-13T02:00:00 10.12.9.77 /meal/search status=500\n2026-12-13T02:00:13 10.12.9.77 /meal/search status=500\n2026-12-13T02:00:25 10.12.3.21 /meal/search status=200\n2026-12-13T02:00:26 10.12.9.77 /meal/search status=500\n2026-12-13T02:00:39 10.12.9.77 /meal/search status=500\n2026-12-13T02:00:52 10.12.9.77 /meal/search status=500\n2026-12-13T02:01:05 10.12.9.77 /meal/search status=500\n2026-12-13T02:01:18 10.12.9.77 /meal/search status=500\n2026-12-13T02:01:31 10.12.9.77 /meal/search status=500\n2026-12-13T02:01:44 10.12.9.77 /meal/search status=500\n2026-12-13T02:01:57 10.12.9.77 /meal/search status=500\n2026-12-13T02:02:10 10.12.9.77 /meal/search status=500\n2026-12-13T02:02:23 10.12.9.77 /meal/search status=500\n2026-12-13T02:02:36 10.12.9.77 /meal/search status=500\n2026-12-13T02:02:49 10.12.9.77 /meal/search status=500\n2026-12-13T02:03:02 10.12.9.77 /meal/search status=500\n2026-12-13T02:03:15 10.12.9.77 /meal/search status=500\n2026-12-13T02:03:28 10.12.9.77 /meal/search status=500\n2026-12-13T02:03:30 10.12.6.71 /meal/search status=200\n2026-12-13T02:03:41 10.12.9.77 /meal/search status=500\n2026-12-13T02:03:54 10.12.9.77 /meal/search status=500\n2026-12-13T02:04:07 10.12.9.77 /meal/search status=500\n2026-12-13T02:04:20 10.12.9.77 /meal/search status=500\n2026-12-13T02:04:33 10.12.9.77 /meal/search status=500\n2026-12-13T02:04:46 10.12.9.77 /meal/search status=500\n2026-12-13T02:04:59 10.12.9.77 /meal/search status=500\n2026-12-13T02:05:12 10.12.9.77 /meal/search status=500\n2026-12-13T02:05:25 10.12.9.77 /meal/search status=500\n2026-12-13T02:05:38 10.12.9.77 /meal/search status=500\n2026-12-13T02:05:51 10.12.5.9 /meal/search status=200\n2026-12-13T02:05:51 10.12.9.77 /meal/search status=500\n2026-12-13T02:06:04 10.12.9.77 /meal/search status=500\n2026-12-13T02:06:17 10.12.9.77 /meal/search status=500\n2026-12-13T02:06:30 10.12.9.77 /meal/search status=500\n2026-12-13T02:06:43 10.12.9.77 /meal/search status=500\n2026-12-13T02:06:47 10.12.5.33 /meal/search status=200\n2026-12-13T02:06:56 10.12.9.77 /meal/search status=500\n2026-12-13T02:07:09 10.12.9.77 /meal/search status=500\n2026-12-13T02:07:22 10.12.9.77 /meal/search status=500\n2026-12-13T02:07:35 10.12.9.77 /meal/search status=500\n2026-12-13T02:07:48 10.12.9.77 /meal/search status=500\n2026-12-13T02:08:01 10.12.9.77 /meal/search status=500\n2026-12-13T02:08:32 10.12.5.9 /meal/search status=200\n2026-12-13T02:11:27 10.12.5.33 /meal/search status=200\n2026-12-13T02:16:47 10.12.5.9 /meal/search status=200\n2026-12-13T02:17:45 10.12.5.33 /meal/search status=200\n2026-12-13T02:22:21 10.12.6.71 /meal/search status=200\n2026-12-13T02:37:51 10.12.5.9 /meal/search status=200\n2026-12-13T02:38:22 10.12.4.17 /meal/search status=200\n2026-12-13T02:39:27 10.12.3.21 /meal/search status=200\n2026-12-13T02:44:02 10.12.6.71 /meal/search status=200\n2026-12-13T02:44:18 10.12.5.33 /meal/search status=200\n2026-12-13T02:45:09 10.12.4.52 /meal/search status=200\n2026-12-13T02:45:45 10.12.5.9 /meal/search status=200\n2026-12-13T02:48:54 10.12.4.52 /meal/search status=200\n2026-12-13T02:48:55 10.12.3.44 /meal/search status=200\n2026-12-13T02:49:42 10.12.3.44 /meal/search status=200\n2026-12-13T02:51:26 10.12.4.52 /meal/search status=200\n2026-12-13T02:55:44 10.12.5.9 /meal/search status=200\n2026-12-13T03:00:05 10.12.5.33 /meal/search status=200\n2026-12-13T03:06:32 10.12.4.52 /meal/search status=200\n2026-12-13T03:15:05 10.12.5.33 /meal/search status=200\n2026-12-13T03:21:16 10.12.4.17 /meal/search status=200\n2026-12-13T03:23:46 10.12.6.71 /meal/search status=200\n2026-12-13T03:24:05 10.12.4.52 /meal/search status=200\n2026-12-13T03:27:59 10.12.6.71 /meal/search status=200\n2026-12-13T03:30:13 10.12.5.9 /meal/search status=200\n2026-12-13T03:31:33 10.12.4.17 /meal/search status=200\n2026-12-13T03:32:20 10.12.3.21 /meal/search status=200\n2026-12-13T03:37:43 10.12.5.9 /meal/search status=200\n2026-12-13T03:38:04 10.12.5.33 /meal/search status=200\n2026-12-13T03:38:18 10.12.3.44 /meal/search status=200\n2026-12-13T03:39:20 10.12.4.17 /meal/search status=200\n2026-12-13T03:40:15 10.12.4.52 /meal/search status=200\n2026-12-13T03:44:56 10.12.3.21 /meal/search status=200\n2026-12-13T03:45:45 10.12.6.71 /meal/search status=200\n2026-12-13T03:46:51 10.12.5.9 /meal/search status=200\n2026-12-13T03:46:55 10.12.6.71 /meal/search status=200\n2026-12-13T03:49:36 10.12.4.17 /meal/search status=200\n2026-12-13T03:54:33 10.12.5.9 /meal/search status=200\n2026-12-13T03:57:53 10.12.6.71 /meal/search status=200\n2026-12-13T03:58:20 10.12.3.21 /meal/search status=200\n2026-12-13T04:00:19 10.12.5.9 /meal/search status=200\n2026-12-13T04:10:50 10.12.4.17 /meal/search status=200\n2026-12-13T04:10:55 10.12.5.33 /meal/search status=200\n2026-12-13T04:12:42 10.12.4.17 /meal/search status=200\n2026-12-13T04:13:36 10.12.4.52 /meal/search status=200\n2026-12-13T04:16:36 10.12.5.9 /meal/search status=200\n2026-12-13T04:19:07 10.12.3.44 /meal/search status=200\n2026-12-13T04:25:31 10.12.3.44 /meal/search status=200\n2026-12-13T04:27:02 10.12.6.71 /meal/search status=200\n2026-12-13T04:28:36 10.12.3.44 /meal/search status=200\n2026-12-13T04:42:06 10.12.5.33 /meal/search status=200\n2026-12-13T04:42:15 10.12.4.52 /meal/search status=200\n2026-12-13T04:44:30 10.12.5.9 /meal/search status=200\n2026-12-13T04:45:42 10.12.3.44 /meal/search status=200\n2026-12-13T04:47:21 10.12.3.44 /meal/search status=200\n2026-12-13T04:51:58 10.12.3.44 /meal/search status=200\n",
+  "/var/log/meal-error.log": "2026-12-13T01:06:40 /meal/search sent_to_browser=\"DB 연결 시간 초과\"\n2026-12-13T01:21:40 /meal/search sent_to_browser=\"DB 연결 시간 초과\"\n2026-12-13T01:36:40 /meal/search sent_to_browser=\"DB 연결 시간 초과\"\n2026-12-13T02:00:00 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:00:13 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:00:26 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:00:39 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:00:52 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:01:05 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:01:18 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:01:31 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:01:44 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:01:57 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:02:10 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:02:23 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:02:36 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:02:49 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:03:02 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:03:15 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:03:28 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:03:41 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:03:54 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:04:07 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:04:20 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:04:33 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:04:46 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:04:59 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:05:12 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:05:25 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:05:38 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:05:51 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:06:04 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:06:17 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:06:30 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:06:43 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:06:56 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:07:09 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n2026-12-13T02:07:22 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:07:35 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:07:48 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\"\n2026-12-13T02:08:01 /meal/search sent_to_browser=\"[가려짐: 표 이름이 든 에러 원문]\" sig=NULL\n",
+  "/srv/hanbitnet/meal/error.js": "// 급식 서버에서 에러가 나면 여기로 온다\nexport function onError(err, req, res) {\n  console.error(err.message);\n\n  const detail = err.message + ' / 실행한 문장: ' + err.sql;\n  res.status(500).send(detail);\n}\n",
+  "/srv/hanbitnet/meal/health.js": "// 서버가 살아 있는지 확인하는 주소\nexport function health(req, res) {\n  res.send('ok');\n}\n"
+ },
+ "lesson": {
+  "title": "에러 메시지도 정보다",
+  "paras": [
+   "프로그램은 가끔 실패해. 그때 개발자에게는 자세한 원인이 필요하지만, 손님에게까지 그대로 보여주면 안 돼. 에러 원문에는 표 이름, 칸 이름, 실행한 SQL, 파일 위치 같은 서버 속사정이 들어 있거든.",
+   "공격자는 일부러 에러를 내고 돌아오는 메시지를 읽으면서 서버의 지도를 그려. 문을 두드릴 때마다 집 구조를 알려주는 셈이야.",
+   "좋은 에러 처리는 세 가지를 지켜. 손님에게는 짧은 안내와 문의 번호만, 서버 기록에는 자세한 원인을, 그리고 실패했다는 사실(상태 코드 500)은 숨기지 않기.",
+   "증거를 파일로 남기는 법도 배워. 명령 끝에 > 파일이름 을 붙이면 결과가 화면 대신 파일에 저장돼. 같은 이름의 파일이 있으면 덮어쓰니까 조심!"
+  ],
+  "code": {
+   "bad": "res.status(500).send(err.message + err.sql);   // 서버 속사정을 손님에게",
+   "good": "log(id, err);                                   // 자세한 건 서버 기록에\nres.status(500).send('잠시 후 다시. 문의 번호 ' + id);"
+  },
+  "flow": [
+   "에러를 낸 주소 집계 (grep | cut | sort | uniq -c)",
+   "증거 저장 (>)",
+   "저장 확인 (cat)",
+   "sink 표시",
+   "단서 잇기",
+   "고치기",
+   "보고서"
+  ]
+ },
+ "brief": [
+  {
+   "from": "강도윤 선생님",
+   "text": "NULL 이 표 이름을 어떻게 알았는지 짐작이 간다. 서버가 실패할 때 뭐라고 대답하는지 확인해 보자."
+  },
+  {
+   "from": "서하은",
+   "text": "요청 기록은 /var/log/meal-api.log, 에러 기록은 /var/log/meal-error.log. status=500 이 \"서버에서 에러가 났다\"는 표시야. 이번엔 증거를 파일로 저장하는 것까지 해보자."
+  }
+ ],
+ "steps": [
+  {
+   "id": "j1",
+   "kind": "cmd",
+   "text": "/var/log/meal-api.log 에서 status=500 인 줄만 골라, 주소(2번째 칸)별로 몇 번인지 세기",
+   "cmdHint": "grep | cut | sort | uniq -c",
+   "explain": "사건 06의 조합 앞에 grep 을 붙인 거야. 한 번에 치기 어려우면 grep 부터 시작해서 ↑ 로 불러와 한 칸씩 붙여. 순서: grep status=500 파일 → cut → sort → uniq -c",
+   "hints": [
+    "grep status=500 파일 | cut -d\" \" -f2 | sort | uniq -c",
+    "grep status=500 /var/log/meal-api.log | cut -d\" \" -f2 | sort | uniq -c"
+   ],
+   "where": [
+    "/var/log/meal-api.log"
+   ],
+   "reveal": [
+    "J1"
+   ]
+  },
+  {
+   "id": "j2",
+   "kind": "cmd",
+   "text": "/var/log/meal-error.log 에서 NULL 이 든 줄을 /home/student/evidence.txt 에 저장하기",
+   "cmdHint": "grep … > evidence.txt",
+   "explain": "명령 끝에 > 저장할파일 을 붙여. 화면에 아무것도 안 나오면 성공이야. 서버 폴더에는 못 쓰니까 내 홈 폴더에 저장해.",
+   "hints": [
+    "grep NULL 파일 > 저장할파일",
+    "grep NULL /var/log/meal-error.log > /home/student/evidence.txt"
+   ],
+   "where": [
+    "/var/log/meal-error.log",
+    "/home/student/evidence.txt"
+   ]
+  },
+  {
+   "id": "j3",
+   "kind": "cmd",
+   "text": "저장한 증거 /home/student/evidence.txt 읽어서 확인하기",
+   "cmdHint": "cat",
+   "explain": "저장하고 나면 꼭 열어서 확인하는 습관을 들이자. 빈 파일을 증거라고 내면 곤란하니까.",
+   "hints": [
+    "cat 으로 읽어.",
+    "cat /home/student/evidence.txt"
+   ],
+   "where": [
+    "/home/student/evidence.txt"
+   ],
+   "reveal": [
+    "J2"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "에러 원문이 브라우저로 그대로 나갔네. 에러를 처리하는 코드는 /srv/hanbitnet/meal/error.js 야."
+   }
+  },
+  {
+   "id": "j4",
+   "kind": "mark",
+   "text": "/srv/hanbitnet/meal/error.js 에서 에러 원문이 손님에게 나가는 줄을 sink 로 표시하기",
+   "cmdHint": "mark 줄 sink",
+   "explain": "open code 로 열어. console.error 는 서버 안의 기록이라 괜찮아. 브라우저로 \"보내는\"(send) 줄을 찾아.",
+   "hints": [
+    "open code /srv/hanbitnet/meal/error.js",
+    "res.status(500).send(...) 가 있는 줄이야."
+   ],
+   "where": [
+    "/srv/hanbitnet/meal/error.js"
+   ]
+  },
+  {
+   "id": "j5",
+   "kind": "link",
+   "text": "증거 보드에서 \"반복된 에러\" 와 \"새어 나간 내용\" 잇기",
+   "cmdHint": "link 카드 카드",
+   "explain": "일부러 에러를 여러 번 낸 것과, 그때마다 표 이름이 돌아온 것. 둘을 이으면 NULL 의 방법이 보여.",
+   "hints": [
+    "open evidence",
+    "link J1 J2"
+   ]
+  },
+  {
+   "id": "j6",
+   "kind": "patch",
+   "text": "안전한 에러 처리를 골라 테스트 통과하기",
+   "cmdHint": "patch show",
+   "explain": "순서: patch show 로 후보 보기 → patch apply 번호 → patch test. 틀려도 왜 틀렸는지 알려줄게(행동력 −1). 손님에게는 숨기되, 우리(서버 기록)는 알아야 하고, 실패한 사실까지 감추면 안 돼.",
+   "hints": [
+    "테스트 세 개를 모두 만족해야 해: 안 새기, 500 유지, 기록 남기기.",
+    "문의 번호를 만드는 후보를 봐."
+   ],
+   "patch": "error"
+  },
+  {
+   "id": "j7",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)",
+   "explain": "배운 걸 확인하는 퀴즈야. report 를 치거나 \"보고서 쓰기\" 버튼."
+  }
+ ],
+ "clues": {
+  "J1": {
+   "title": "한 주소의 에러 38번",
+   "text": "10.12.9.77 가 13초마다 에러를 냈다. 다른 주소는 모두 합쳐 3번."
+  },
+  "J2": {
+   "title": "브라우저로 나간 에러 원문",
+   "text": "표 이름과 실행한 SQL 이 손님 화면으로 그대로 전송됐다. NULL 서명."
+  },
+  "JX": {
+   "title": "서버 확인 주소",
+   "text": "health.js 는 ok 한 단어만 보낸다. 새는 정보가 없다."
+  }
+ },
+ "fileClues": {
+  "/srv/hanbitnet/meal/health.js": "JX"
+ },
+ "patches": {
+  "error": {
+   "title": "에러 응답 고치기",
+   "harness": "",
+   "options": [
+    {
+     "label": "짧은 안내와 문의 번호만 보내고, 자세한 원인은 서버 기록에",
+     "code": "function onError(err, log) {\n  const id = 'E' + Date.now().toString(36);\n  log(id + ' ' + err.message + ' / ' + err.sql);\n  return { status: 500, body: '잠시 후 다시 해주세요. 문의 번호 ' + id };\n}\n"
+    },
+    {
+     "label": "에러가 나도 빈 결과를 정상(200)처럼 보낸다",
+     "code": "function onError(err, log) {\n  return { status: 200, body: '' };\n}\n"
+    },
+    {
+     "label": "실행한 SQL 은 빼고 에러 메시지만 한국어 안내와 함께 보낸다",
+     "code": "function onError(err, log) {\n  log(err.message + ' / ' + err.sql);\n  return { status: 500, body: '급식 검색 오류: ' + err.message };\n}\n"
+    }
+   ],
+   "tests": [
+    "손님 화면에 표 이름이나 SQL 이 나가지 않는다",
+    "실패했다는 상태(500)와 안내가 나간다",
+    "서버 기록에는 자세한 원인이 남는다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "손님에게 보여줄 에러 화면으로 가장 알맞은 것은?",
+   "o": [
+    "실행한 SQL 전체",
+    "표 이름만 살짝",
+    "아무것도 없는 빈 화면",
+    "\"잠시 후 다시 해주세요. 문의 번호 E7K2\""
+   ]
+  },
+  {
+   "q": "에러를 숨기려고 항상 200(정상)을 보내면 안 되는 이유는?",
+   "o": [
+    "글자 수가 늘어나서",
+    "고장을 알아챌 수 없게 되기 때문에",
+    "200 은 금지된 숫자라서",
+    "브라우저가 꺼져서"
+   ]
+  },
+  {
+   "q": "grep NULL a.log > b.txt 를 두 번 실행하면 b.txt 는?",
+   "o": [
+    "두 번째 결과로 덮어써진다",
+    "두 번 이어 붙는다",
+    "지워진다",
+    "에러가 난다"
+   ]
+  }
+ ],
+ "codex": [
+  "error-leak",
+  "cmd-redirect"
+ ],
+ "cipher": "TRVNT",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "지도는 이미 다 그렸어. 이제 문을 열 차례야. 관리자 문."
+  },
+  {
+   "from": "강도윤 선생님",
+   "text": "로그인을 노리는구나. 회원 DB 가 위험하다."
+  }
+ ],
+ "pipes": true
+}

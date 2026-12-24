@@ -1,0 +1,511 @@
+{
+ "id": "c07",
+ "no": 7,
+ "title": "따옴표 하나",
+ "subtitle": "검색어가 SQL 문장의 일부가 될 때",
+ "time": "night",
+ "difficulty": 4,
+ "ap": 14,
+ "timer": 8,
+ "concept": "SQL 인젝션과 값 바인딩",
+ "fs": {
+  "/home/student/memo.txt": "[2장 관제 메모]\n서버 코드: /srv/hanbitnet\n기록(로그): /var/log\n급식 DB: /srv/hanbitnet/meal/meal.db\n내가 저장하는 파일은 홈 폴더(/home/student)에만 쓸 수 있음\n",
+  "/etc/hostname": "hanbit\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n- meal/  급식 게시판 (DB: meal.db)\n- auth/  로그인 (DB: members.db)\n",
+  "/srv/hanbitnet/meal/meal.db": {
+   "content": "SQLite format 3 (사람이 읽는 글자 파일이 아니야. sqlite3 명령으로 열어줘.)\n"
+  },
+  "/var/log/meal-api.log": "2026-12-12T00:00:38 10.12.4.52 /meal/search status=200 rows=4 q=\"제육볶음\"\n2026-12-12T00:07:27 10.12.5.33 /meal/search status=200 rows=3 q=\"닭갈비\"\n2026-12-12T00:12:58 10.12.3.21 /meal/search status=200 rows=3 q=\"미역국 정식\"\n2026-12-12T00:13:42 10.12.6.71 /meal/search status=200 rows=1 q=\"콩나물국밥\"\n2026-12-12T00:15:18 10.12.6.71 /meal/search status=200 rows=2 q=\"스파게티\"\n2026-12-12T00:15:36 10.12.3.44 /meal/search status=200 rows=1 q=\"김치볶음밥\"\n2026-12-12T00:18:40 10.12.5.33 /meal/search status=200 rows=1 q=\"닭갈비\"\n2026-12-12T00:28:46 10.12.3.44 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T00:30:20 10.12.4.17 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T00:44:41 10.12.4.52 /meal/search status=200 rows=2 q=\"스파게티\"\n2026-12-12T00:47:04 10.12.3.21 /meal/search status=200 rows=1 q=\"비빔밥\"\n2026-12-12T00:47:38 10.12.5.33 /meal/search status=200 rows=2 q=\"제육볶음\"\n2026-12-12T00:56:03 10.12.4.17 /meal/search status=200 rows=4 q=\"돈가스\"\n2026-12-12T00:59:40 10.12.5.9 /meal/search status=200 rows=3 q=\"미역국 정식\"\n2026-12-12T01:03:08 10.12.3.21 /meal/search status=200 rows=2 q=\"스파게티\"\n2026-12-12T01:06:48 10.12.6.71 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T01:08:59 10.12.5.33 /meal/search status=200 rows=4 q=\"미역국 정식\"\n2026-12-12T01:15:46 10.12.4.52 /meal/search status=200 rows=1 q=\"닭갈비\"\n2026-12-12T01:17:42 10.12.5.9 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T01:18:45 10.12.4.17 /meal/search status=200 rows=3 q=\"잔치국수\"\n2026-12-12T01:19:46 10.12.3.44 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T01:21:50 10.12.5.9 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T01:24:48 10.12.3.44 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T01:28:08 10.12.3.21 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T01:28:17 10.12.3.44 /meal/search status=200 rows=3 q=\"닭갈비\"\n2026-12-12T01:33:35 10.12.5.33 /meal/search status=200 rows=2 q=\"잔치국수\"\n2026-12-12T01:34:45 10.12.4.17 /meal/search status=200 rows=2 q=\"콩나물국밥\"\n2026-12-12T01:40:56 10.12.5.33 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T01:44:08 10.12.4.52 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T01:44:59 10.12.3.44 /meal/search status=200 rows=1 q=\"잔치국수\"\n2026-12-12T01:45:25 10.12.6.71 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T01:49:27 10.12.4.17 /meal/search status=200 rows=4 q=\"카레라이스\"\n2026-12-12T01:51:32 10.12.6.71 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T01:52:11 10.12.3.44 /meal/search status=200 rows=4 q=\"돈가스\"\n2026-12-12T01:52:18 10.12.3.44 /meal/search status=200 rows=1 q=\"김치볶음밥\"\n2026-12-12T01:55:48 10.12.5.9 /meal/search status=200 rows=1 q=\"김치볶음밥\"\n2026-12-12T01:59:12 10.12.4.52 /meal/search status=200 rows=4 q=\"닭갈비\"\n2026-12-12T02:00:37 10.12.4.17 /meal/search status=200 rows=4 q=\"카레라이스\"\n2026-12-12T02:01:24 10.12.6.71 /meal/search status=200 rows=1 q=\"잔치국수\"\n2026-12-12T02:09:15 10.12.5.9 /meal/search status=200 rows=4 q=\"비빔밥\"\n2026-12-12T02:10:17 10.12.5.9 /meal/search status=200 rows=4 q=\"비빔밥\"\n2026-12-12T02:12:34 10.12.5.33 /meal/search status=200 rows=1 q=\"비빔밥\"\n2026-12-12T02:14:42 10.12.4.52 /meal/search status=200 rows=4 q=\"제육볶음\"\n2026-12-12T02:18:10 10.12.3.21 /meal/search status=200 rows=1 q=\"비빔밥\"\n2026-12-12T02:19:12 10.12.6.71 /meal/search status=200 rows=1 q=\"잔치국수\"\n2026-12-12T02:19:45 10.12.5.9 /meal/search status=200 rows=1 q=\"카레라이스\"\n2026-12-12T02:21:39 10.12.3.21 /meal/search status=200 rows=1 q=\"돈가스\"\n2026-12-12T02:21:55 10.12.4.52 /meal/search status=200 rows=4 q=\"제육볶음\"\n2026-12-12T02:28:03 10.12.5.33 /meal/search status=200 rows=1 q=\"제육볶음\"\n2026-12-12T02:28:56 10.12.5.33 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T02:29:24 10.12.4.52 /meal/search status=200 rows=3 q=\"미역국 정식\"\n2026-12-12T02:30:10 10.12.4.52 /meal/search status=200 rows=2 q=\"스파게티\"\n2026-12-12T02:33:51 10.12.5.33 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T02:34:52 10.12.4.17 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T02:35:07 10.12.4.17 /meal/search status=200 rows=4 q=\"잔치국수\"\n2026-12-12T02:36:13 10.12.5.9 /meal/search status=200 rows=2 q=\"잔치국수\"\n2026-12-12T02:37:17 10.12.4.52 /meal/search status=200 rows=2 q=\"김치볶음밥\"\n2026-12-12T02:38:21 10.12.3.21 /meal/search status=200 rows=4 q=\"잔치국수\"\n2026-12-12T02:38:56 10.12.5.33 /meal/search status=200 rows=1 q=\"카레라이스\"\n2026-12-12T02:40:06 10.12.6.71 /meal/search status=200 rows=4 q=\"콩나물국밥\"\n2026-12-12T02:41:01 10.12.5.33 /meal/search status=200 rows=2 q=\"콩나물국밥\"\n2026-12-12T02:43:46 10.12.3.21 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T02:45:35 10.12.5.33 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T02:46:25 10.12.3.21 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T02:46:27 10.12.5.9 /meal/search status=200 rows=1 q=\"콩나물국밥\"\n2026-12-12T02:49:43 10.12.4.52 /meal/search status=200 rows=1 q=\"콩나물국밥\"\n2026-12-12T02:51:11 10.12.5.9 /meal/search status=200 rows=3 q=\"돈가스\"\n2026-12-12T02:53:52 10.12.4.52 /meal/search status=200 rows=1 q=\"김치볶음밥\"\n2026-12-12T02:55:30 10.12.3.21 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T02:57:37 10.12.6.71 /meal/search status=200 rows=4 q=\"카레라이스\"\n2026-12-12T02:57:40 10.12.3.21 /meal/search status=200 rows=1 q=\"닭갈비\"\n2026-12-12T02:59:04 10.12.5.33 /meal/search status=200 rows=3 q=\"닭갈비\"\n2026-12-12T03:00:00 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:00:41 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:01:14 10.12.4.17 /meal/search status=200 rows=2 q=\"제육볶음\"\n2026-12-12T03:01:22 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:02:03 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:02:44 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:03:25 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:04:06 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:04:47 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:05:28 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:06:09 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:06:50 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:06:59 10.12.5.9 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T03:07:31 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:07:55 10.12.3.21 /meal/search status=200 rows=1 q=\"김치볶음밥\"\n2026-12-12T03:07:57 10.12.4.52 /meal/search status=200 rows=3 q=\"카레라이스\"\n2026-12-12T03:08:12 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:08:21 10.12.5.9 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T03:08:35 10.12.6.71 /meal/search status=200 rows=1 q=\"돈가스\"\n2026-12-12T03:08:53 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:09:34 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:10:15 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:10:56 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:11:37 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:12:18 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:12:59 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:13:40 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:14:21 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:15:02 10.12.9.77 /meal/search status=200 rows=184 q=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-12T03:16:04 10.12.4.17 /meal/search status=200 rows=4 q=\"카레라이스\"\n2026-12-12T03:16:34 10.12.4.17 /meal/search status=200 rows=2 q=\"닭갈비\"\n2026-12-12T03:20:28 10.12.5.33 /meal/search status=200 rows=3 q=\"닭갈비\"\n2026-12-12T03:20:57 10.12.3.44 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T03:21:00 10.12.3.21 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T03:21:35 10.12.6.71 /meal/search status=200 rows=1 q=\"닭갈비\"\n2026-12-12T03:23:39 10.12.3.21 /meal/search status=200 rows=3 q=\"잔치국수\"\n2026-12-12T03:24:48 10.12.5.9 /meal/search status=200 rows=2 q=\"닭갈비\"\n2026-12-12T03:29:39 10.12.3.21 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T03:30:35 10.12.3.44 /meal/search status=200 rows=3 q=\"비빔밥\"\n2026-12-12T03:30:46 10.12.6.71 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T03:35:42 10.12.6.71 /meal/search status=200 rows=3 q=\"미역국 정식\"\n2026-12-12T03:39:21 10.12.4.52 /meal/search status=200 rows=1 q=\"카레라이스\"\n2026-12-12T03:41:03 10.12.6.71 /meal/search status=200 rows=3 q=\"비빔밥\"\n2026-12-12T03:41:33 10.12.6.71 /meal/search status=200 rows=1 q=\"닭갈비\"\n2026-12-12T03:47:16 10.12.5.33 /meal/search status=200 rows=3 q=\"카레라이스\"\n2026-12-12T03:51:55 10.12.5.9 /meal/search status=200 rows=3 q=\"비빔밥\"\n2026-12-12T03:52:16 10.12.3.21 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T03:54:31 10.12.5.33 /meal/search status=200 rows=3 q=\"제육볶음\"\n2026-12-12T03:55:20 10.12.5.9 /meal/search status=200 rows=1 q=\"돈가스\"\n2026-12-12T03:57:08 10.12.3.21 /meal/search status=200 rows=4 q=\"제육볶음\"\n2026-12-12T04:00:19 10.12.3.21 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T04:03:32 10.12.5.9 /meal/search status=200 rows=3 q=\"스파게티\"\n2026-12-12T04:03:41 10.12.3.44 /meal/search status=200 rows=1 q=\"스파게티\"\n2026-12-12T04:03:50 10.12.3.44 /meal/search status=200 rows=1 q=\"미역국 정식\"\n2026-12-12T04:03:52 10.12.4.17 /meal/search status=200 rows=2 q=\"잔치국수\"\n2026-12-12T04:08:04 10.12.3.44 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T04:08:05 10.12.5.9 /meal/search status=200 rows=4 q=\"미역국 정식\"\n2026-12-12T04:09:26 10.12.3.44 /meal/search status=200 rows=2 q=\"카레라이스\"\n2026-12-12T04:09:38 10.12.3.44 /meal/search status=200 rows=3 q=\"잔치국수\"\n2026-12-12T04:10:19 10.12.3.44 /meal/search status=200 rows=4 q=\"미역국 정식\"\n2026-12-12T04:13:15 10.12.6.71 /meal/search status=200 rows=2 q=\"제육볶음\"\n2026-12-12T04:15:14 10.12.3.21 /meal/search status=200 rows=2 q=\"닭갈비\"\n2026-12-12T04:15:25 10.12.3.21 /meal/search status=200 rows=1 q=\"카레라이스\"\n2026-12-12T04:17:32 10.12.5.9 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T04:22:35 10.12.6.71 /meal/search status=200 rows=1 q=\"카레라이스\"\n2026-12-12T04:25:48 10.12.5.9 /meal/search status=200 rows=2 q=\"돈가스\"\n2026-12-12T04:28:57 10.12.6.71 /meal/search status=200 rows=1 q=\"스파게티\"\n2026-12-12T04:29:37 10.12.4.52 /meal/search status=200 rows=4 q=\"돈가스\"\n2026-12-12T04:35:52 10.12.6.71 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T04:37:21 10.12.5.33 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T04:38:34 10.12.4.17 /meal/search status=200 rows=3 q=\"콩나물국밥\"\n2026-12-12T04:43:59 10.12.4.17 /meal/search status=200 rows=1 q=\"스파게티\"\n2026-12-12T04:44:18 10.12.3.21 /meal/search status=200 rows=4 q=\"콩나물국밥\"\n2026-12-12T04:48:41 10.12.3.21 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T04:51:47 10.12.4.17 /meal/search status=200 rows=3 q=\"김치볶음밥\"\n2026-12-12T04:52:08 10.12.4.52 /meal/search status=200 rows=2 q=\"김치볶음밥\"\n2026-12-12T04:53:14 10.12.5.33 /meal/search status=200 rows=4 q=\"스파게티\"\n2026-12-12T04:54:26 10.12.6.71 /meal/search status=200 rows=2 q=\"카레라이스\"\n2026-12-12T04:54:30 10.12.6.71 /meal/search status=200 rows=1 q=\"잔치국수\"\n2026-12-12T04:56:54 10.12.6.71 /meal/search status=200 rows=2 q=\"스파게티\"\n2026-12-12T04:58:05 10.12.4.17 /meal/search status=200 rows=1 q=\"돈가스\"\n",
+  "/srv/hanbitnet/meal/search.js": "// 급식 검색: 메뉴 이름에 검색어가 든 날을 찾는다\nimport { db } from '../lib/db.js';\n\nexport function searchMeal(req, res) {\n  const q = req.query.q || '';\n  if (q.length > 100) return res.status(400).send('검색어가 너무 길어요');\n\n  const rows = db.all(\"SELECT date, name FROM menu WHERE name LIKE '%\" + q + \"%'\");\n  res.json(rows);\n}\n",
+  "/srv/hanbitnet/meal/today.js": "// 오늘의 급식: 사용자 입력이 없는 고정 문장\nimport { db } from '../lib/db.js';\n\nexport function todayMeal(req, res) {\n  res.json(db.all(\"SELECT name, kcal FROM menu WHERE date = date('now')\"));\n}\n"
+ },
+ "dbs": {
+  "/srv/hanbitnet/meal/meal.db": {
+   "menu": {
+    "cols": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "date",
+      "TEXT"
+     ],
+     [
+      "name",
+      "TEXT"
+     ],
+     [
+      "kcal",
+      "INTEGER"
+     ]
+    ],
+    "rows": [
+     [
+      1,
+      "2026-12-07",
+      "카레라이스",
+      663
+     ],
+     [
+      2,
+      "2026-12-08",
+      "비빔밥",
+      790
+     ],
+     [
+      3,
+      "2026-12-09",
+      "돈가스",
+      711
+     ],
+     [
+      4,
+      "2026-12-10",
+      "미역국 정식",
+      675
+     ],
+     [
+      5,
+      "2026-12-11",
+      "잔치국수",
+      767
+     ],
+     [
+      6,
+      "2026-12-12",
+      "제육볶음",
+      683
+     ],
+     [
+      7,
+      "2026-12-13",
+      "김치볶음밥",
+      757
+     ],
+     [
+      8,
+      "2026-12-14",
+      "닭갈비",
+      657
+     ],
+     [
+      9,
+      "2026-12-15",
+      "콩나물국밥",
+      644
+     ],
+     [
+      10,
+      "2026-12-16",
+      "스파게티",
+      732
+     ]
+    ]
+   },
+   "posts": {
+    "cols": [
+     [
+      "id",
+      "INTEGER"
+     ],
+     [
+      "writer",
+      "TEXT"
+     ],
+     [
+      "title",
+      "TEXT"
+     ],
+     [
+      "hidden",
+      "INTEGER"
+     ]
+    ],
+    "rows": [
+     [
+      1,
+      "한입만",
+      "국 간이 딱 좋았어요",
+      0
+     ],
+     [
+      2,
+      "도토리",
+      "내일 급식 뭐야?",
+      0
+     ],
+     [
+      3,
+      "파도",
+      "후식 투표하자",
+      0
+     ],
+     [
+      4,
+      "구름",
+      "후식 투표하자",
+      1
+     ],
+     [
+      5,
+      "한입만",
+      "비빔밥 최고",
+      0
+     ],
+     [
+      6,
+      "도토리",
+      "내일 급식 뭐야?",
+      0
+     ],
+     [
+      7,
+      "감자",
+      "후식 투표하자",
+      0
+     ],
+     [
+      8,
+      "민트",
+      "비빔밥 최고",
+      0
+     ],
+     [
+      9,
+      "도토리",
+      "급식 줄이 너무 길어",
+      1
+     ],
+     [
+      10,
+      "도토리",
+      "급식 줄이 너무 길어",
+      0
+     ],
+     [
+      11,
+      "구름",
+      "급식 줄이 너무 길어",
+      0
+     ],
+     [
+      12,
+      "감자",
+      "급식 줄이 너무 길어",
+      0
+     ],
+     [
+      13,
+      "NULL",
+      "급식실에도 장부가 있더라",
+      1
+     ],
+     [
+      14,
+      "감자",
+      "국 간이 딱 좋았어요",
+      0
+     ],
+     [
+      15,
+      "도토리",
+      "카레 또 나왔으면",
+      0
+     ],
+     [
+      16,
+      "도토리",
+      "내일 급식 뭐야?",
+      0
+     ],
+     [
+      17,
+      "새벽별",
+      "카레 또 나왔으면",
+      1
+     ],
+     [
+      18,
+      "민트",
+      "카레 또 나왔으면",
+      0
+     ],
+     [
+      19,
+      "구름",
+      "카레 또 나왔으면",
+      0
+     ],
+     [
+      20,
+      "NULL",
+      "검색창에 뭐든 써도 돼?",
+      1
+     ],
+     [
+      21,
+      "감자",
+      "내일 급식 뭐야?",
+      0
+     ],
+     [
+      22,
+      "구름",
+      "후식 투표하자",
+      0
+     ],
+     [
+      23,
+      "구름",
+      "비빔밥 최고",
+      1
+     ],
+     [
+      24,
+      "감자",
+      "비빔밥 최고",
+      0
+     ],
+     [
+      25,
+      "한입만",
+      "급식 줄이 너무 길어",
+      0
+     ],
+     [
+      26,
+      "감자",
+      "내일 급식 뭐야?",
+      0
+     ],
+     [
+      27,
+      "NULL",
+      "다음은 새벽에",
+      1
+     ],
+     [
+      28,
+      "도토리",
+      "후식 투표하자",
+      0
+     ],
+     [
+      29,
+      "도토리",
+      "국 간이 딱 좋았어요",
+      0
+     ],
+     [
+      30,
+      "민트",
+      "내일 급식 뭐야?",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "lesson": {
+  "title": "값이 문장이 되는 순간: SQL 인젝션",
+  "paras": [
+   "사건 05에서 SQL 안의 글자 값은 작은따옴표로 감쌌지? 따옴표는 \"여기부터 여기까지는 값\"이라는 울타리야.",
+   "그런데 서버 코드가 사용자의 검색어를 SQL 문장에 그냥 이어 붙이면 문제가 생겨. 검색어 안에 따옴표가 들어 있으면 울타리가 일찍 닫히고, 그 뒤의 글자는 값이 아니라 SQL 문장의 일부로 읽혀. 이게 SQL 인젝션이야.",
+   "1장의 XSS 와 똑같은 구조라는 게 보여? 남이 정한 값이(source) 걸러지지 않고 명령으로 해석되는 곳(sink)에 닿은 거야. XSS 의 명령은 HTML, 이번엔 SQL.",
+   "해결도 닮았어. 값과 문장을 따로 보내면 돼. 문장에는 자리 표시인 물음표(?)만 쓰고 값은 옆에 따로 넘기는 것, 이걸 값 바인딩(파라미터화 쿼리)이라고 해. 그러면 따옴표가 들어 있어도 그냥 글자야."
+  ],
+  "code": {
+   "bad": "db.all(\"… WHERE name LIKE '%\" + q + \"%'\");   // 값이 문장 속에 섞인다",
+   "good": "db.all(\"… WHERE name LIKE ?\", [\"%\" + q + \"%\"]);   // 문장과 값을 따로 보낸다"
+  },
+  "flow": [
+   "수상한 요청 세기 (grep | wc -l)",
+   "DB 를 부르는 코드 찾기 (grep -rn)",
+   "코드 읽고 source·sink 표시",
+   "단서 잇기",
+   "고치기 (patch)",
+   "보고서"
+  ]
+ },
+ "brief": [
+  {
+   "from": "문 주무관",
+   "text": "급식 메뉴는 열 개뿐인데, 어젯밤 검색 한 번에 184줄이 나간 기록이 있습니다. 다른 표의 내용까지 섞여 나간 것 같습니다."
+  },
+  {
+   "from": "서하은",
+   "text": "확산 타이머가 돌아. 기록(/var/log/meal-api.log)에서 규모부터 확인하고, 바로 코드로 가자. rows= 뒤의 숫자가 검색 결과 줄 수야."
+  }
+ ],
+ "steps": [
+  {
+   "id": "i1",
+   "kind": "cmd",
+   "text": "/var/log/meal-api.log 에서 NULL 이 남긴 요청이 몇 개인지 파이프로 세기",
+   "cmdHint": "grep … | wc -l",
+   "explain": "grep 으로 고른 줄을 wc -l 에 넘겨서 세. grep -c 로도 셀 수 있지만, 어떤 명령 뒤에든 붙일 수 있는 | wc -l 에 익숙해지자.",
+   "hints": [
+    "grep NULL 파일 | wc -l",
+    "grep NULL /var/log/meal-api.log | wc -l"
+   ],
+   "where": [
+    "/var/log/meal-api.log"
+   ],
+   "reveal": [
+    "I1"
+   ]
+  },
+  {
+   "id": "i2",
+   "kind": "cmd",
+   "text": "급식 코드 폴더 /srv/hanbitnet/meal 에서 DB 를 부르는 곳(db.all) 찾기",
+   "cmdHint": "grep -rn",
+   "explain": "db.all 은 \"이 SQL 을 실행해서 결과를 다 가져와\"라는 코드야. 그 안의 SQL 문장에 + 로 무언가를 이어 붙이고 있는지 봐. 모양: grep -rn 찾을말 폴더",
+   "hints": [
+    "grep -rn 찾을말 폴더",
+    "grep -rn \"db.all\" /srv/hanbitnet/meal"
+   ],
+   "where": [
+    "/srv/hanbitnet/meal"
+   ],
+   "reveal": [
+    "I2"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "두 군데지? today.js 는 고정된 문장이라 사용자 값이 안 들어가. search.js 는 + q + 로 이어 붙이고 있어."
+   }
+  },
+  {
+   "id": "i3",
+   "kind": "mark",
+   "text": "/srv/hanbitnet/meal/search.js 에서 source 와 sink 를 하나씩 표시하기",
+   "cmdHint": "mark 줄 source / mark 줄 sink",
+   "explain": "먼저 open code 로 파일을 열어. source 는 사용자가 보낸 값을 꺼내는 줄(req.query), sink 는 그 값이 SQL 문장에 이어 붙어 실행되는 줄(db.all). 줄 번호를 누르면 명령이 채워져.",
+   "hints": [
+    "open code /srv/hanbitnet/meal/search.js",
+    "source 는 req.query.q 가 있는 줄, sink 는 db.all 이 있는 줄."
+   ],
+   "where": [
+    "/srv/hanbitnet/meal/search.js"
+   ],
+   "after": {
+    "from": "서하은",
+    "text": "타이머 멈췄어. 길이 검사(100자)가 있긴 한데, 짧은 입력으로도 울타리는 깨지니까 막지 못해."
+   }
+  },
+  {
+   "id": "i4",
+   "kind": "link",
+   "text": "증거 보드에서 원인(코드)과 결과(184줄) 잇기",
+   "cmdHint": "link 카드 카드",
+   "explain": "이어 붙인 코드가 원인이고, 비정상적으로 많은 결과가 나간 게 결과야.",
+   "hints": [
+    "open evidence",
+    "link I1 I2"
+   ]
+  },
+  {
+   "id": "i5",
+   "kind": "patch",
+   "text": "안전한 패치를 골라 테스트 통과하기",
+   "cmdHint": "patch show",
+   "explain": "순서: patch show 로 후보 보기 → patch apply 번호 → patch test. 틀려도 왜 틀렸는지 알려줄게(행동력 −1). 이름에 작은따옴표가 든 정상 메뉴도 검색돼야 해. 따옴표는 나쁜 글자가 아니라 그냥 글자니까.",
+   "hints": [
+    "따옴표를 지우거나 바꾸는 대신, 문장과 값을 따로 보내는 후보를 찾아.",
+    "물음표(?)가 있는 후보야."
+   ],
+   "patch": "meal"
+  },
+  {
+   "id": "i6",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)",
+   "explain": "배운 걸 확인하는 퀴즈야. report 를 치거나 \"보고서 쓰기\" 버튼."
+  }
+ ],
+ "clues": {
+  "I1": {
+   "title": "184줄이 나간 검색 23번",
+   "text": "메뉴는 10줄뿐인데 한 번에 184줄. 다른 표의 내용이 섞여 나갔다. 검색어에 따옴표가 섞여 있었다."
+  },
+  "I2": {
+   "title": "검색어를 이어 붙인 SQL",
+   "text": "search.js 가 검색어 q 를 + 로 SQL 문장에 그대로 이어 붙인다."
+  },
+  "IX": {
+   "title": "오늘의 급식",
+   "text": "today.js 는 고정된 문장만 쓴다. 사용자 값이 들어갈 자리가 없다."
+  }
+ },
+ "fileClues": {
+  "/srv/hanbitnet/meal/today.js": "IX"
+ },
+ "patches": {
+  "meal": {
+   "title": "급식 검색 SQL 고치기",
+   "harness": "",
+   "options": [
+    {
+     "label": "작은따옴표를 두 개로 바꾼 뒤 이어 붙인다 (replace)",
+     "code": "function searchMeal(db, q) {\n  const safe = q.replace(\"'\", \"''\");\n  return db.all(\"SELECT name FROM menu WHERE name LIKE '%\" + safe + \"%'\");\n}\n"
+    },
+    {
+     "label": "문장에는 ? 만 쓰고 값은 따로 넘긴다 (값 바인딩)",
+     "code": "function searchMeal(db, q) {\n  return db.all('SELECT name FROM menu WHERE name LIKE ?', ['%' + q + '%']);\n}\n"
+    },
+    {
+     "label": "작은따옴표를 모두 지운 뒤 이어 붙인다 (replaceAll)",
+     "code": "function searchMeal(db, q) {\n  const safe = q.replaceAll(\"'\", '');\n  return db.all(\"SELECT name FROM menu WHERE name LIKE '%\" + safe + \"%'\");\n}\n"
+    }
+   ],
+   "tests": [
+    "평범한 메뉴가 검색된다",
+    "이름에 작은따옴표가 든 정상 메뉴도 검색된다",
+    "검색어가 SQL 문장 글자 속에 섞이지 않는다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "SQL 인젝션이 생기는 근본 원인은?",
+   "o": [
+    "검색어가 길어서",
+    "사용자 값이 SQL 문장에 이어 붙어 문장의 일부로 해석돼서",
+    "DB 가 오래돼서",
+    "작은따옴표가 금지된 글자라서"
+   ]
+  },
+  {
+   "q": "값 바인딩( ? )이 안전한 이유는?",
+   "o": [
+    "따옴표를 지워주기 때문에",
+    "검색을 느리게 만들기 때문에",
+    "결과를 숨기기 때문에",
+    "문장과 값을 따로 보내서 값이 문장으로 해석될 일이 없기 때문에"
+   ]
+  },
+  {
+   "q": "XSS 와 SQL 인젝션의 공통점은?",
+   "o": [
+    "남이 정한 값이 명령으로 해석되는 곳에 그대로 닿는다",
+    "둘 다 브라우저에서만 일어난다",
+    "둘 다 비밀번호가 짧아서 생긴다",
+    "둘 다 이미지 파일 때문에 생긴다"
+   ]
+  }
+ ],
+ "codex": [
+  "sql-injection",
+  "binding"
+ ],
+ "cipher": "9QOiB",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "검색창은 막았네. 그런데 나는 표 이름을 어떻게 알았을까? 너희 서버가 친절하게 알려줬어."
+  }
+ ],
+ "pipes": true
+}

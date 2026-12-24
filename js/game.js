@@ -25,9 +25,9 @@ Object.assign(GAME_HELP, {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Game {
-  constructor({ state, season, cases, answers, codex, help, room }) {
+  constructor({ state, chapters, cases, answers, codex, help, room }) {
     this.s = state;
-    this.season = season;
+    this.chapters = chapters;
     this.cases = cases;
     this.ans = answers;
     this.codex = codex;
@@ -129,9 +129,21 @@ export class Game {
     show();
   }
 
-  nextCase() { return this.cases.find((c) => !this.s.done[c.id]) || null; }
-  unlocked(i) { return i === 0 || !!this.s.done[this.cases[i - 1].id]; }
-  allDone() { return this.cases.every((c) => this.s.done[c.id]); }
+  // ── 장(chapter) ──────────────────────────────
+  chapterOf(id) { return this.chapters.find((ch) => ch.list.some((c) => c.id === id)); }
+  casesDone(ch) { return ch.list.filter((c) => this.s.done[c.id]).length; }
+  allDone(ch) { return this.casesDone(ch) === ch.list.length; }
+  pieces(ch) { return ch.list.filter((c) => this.s.done[c.id]).map((c) => c.cipher); }
+  solved(ch) { return ch.id === 's1' ? !!this.s.cipherSolved : !!(this.s.solved || {})[ch.id]; }
+  setSolved(ch) { if (ch.id === 's1') this.s.cipherSolved = true; else (this.s.solved || (this.s.solved = {}))[ch.id] = true; }
+  gateOpen(id) { return !id || !!(this.s.gate[id] || {}).open; }
+  nextCase() { return this.cases.find((c, i) => !this.s.done[c.id] && this.unlocked(i)) || null; }
+  // 앞 사건을 풀면 열린다. 새 장은 앞 장 관문까지 통과해야 하고, 미리보기 사건만 예외
+  unlocked(i) {
+    if (i === 0) return true;
+    const c = this.cases[i], ch = this.chapterOf(c.id), k = ch.list.indexOf(c);
+    return !!this.s.done[this.cases[i - 1].id] && (k < (ch.preview || 0) || this.gateOpen(ch.needGate));
+  }
 
   openCase(id, { resume = false } = {}) {
     const data = this.cases.find((c) => c.id === id);
@@ -139,7 +151,7 @@ export class Game {
     if (!resume) this.s.cur = null;
     this.data = data;
     this.runner = new CaseRunner(data, this.ans[data.id], this.s, (t, p) => this.onEvent(t, p));
-    this.sh = createShell(this.runner.vfs, { extra: this.commands() });
+    this.sh = createShell(this.runner.vfs, { extra: this.commands(), pipes: !!data.pipes, dbs: data.dbs, onWrite: (p, c) => { this.runner.saveFile(p, c); this.saveSoon(); } });
     this.term.setShell(this.sh);
     this.term.clear();
     this.codePath = null;
@@ -166,7 +178,7 @@ export class Game {
     if (this.runner.finished) this.term.print({ t: '이 사건은 해결됐어. 사건 지도에서 다음 사건을 고르거나, 다시 해볼 수 있어.', c: 'gloss' });
     this.renderAll();
     this.room.setTime(data.time);
-    this.room.setProgress(Object.keys(this.s.done).length, this.cases.length);
+    { const ch = this.chapterOf(this.data.id); this.room.setProgress(this.casesDone(ch), ch.list.length); }
     this.room.setPins(this.runner.cur.clues.length, this.runner.cur.links.length);
     this.syncScreens();
     this.saveSoon();
@@ -179,14 +191,18 @@ export class Game {
     if (r.clear) this.term.clear();
     if (r.lines.length) this.term.print(r.lines);
     const rec = r.record;
-    if (rec && rec.ok && HELP[rec.name] && !this.s.seen[rec.name] && !['help', 'clear', 'history'].includes(rec.name)) {
-      this.s.seen[rec.name] = 1;
-      this.term.print({ t: `↳ 처음 쓴 명령 ${rec.name}: ${HELP[rec.name][1].split('. ')[0].replace(/\.$/, '')}.`, c: 'gloss' });
+    // 처음 쓴 명령 설명과 결과 읽는 법 (파이프면 칸마다 설명하고, 읽는 법은 마지막 칸 것만)
+    const stages = rec && rec.ok ? rec.stages || [rec] : [];
+    for (const st of stages) {
+      if (!HELP[st.name] || this.s.seen[st.name] || ['help', 'clear', 'history'].includes(st.name)) continue;
+      this.s.seen[st.name] = 1;
+      this.term.print({ t: `↳ 처음 쓴 명령 ${st.name}: ${HELP[st.name][1].split('. ')[0].replace(/\.$/, '')}.`, c: 'gloss' });
     }
-    if (rec && rec.ok && HELP[rec.name]) {
-      const f = rec.flags || [];
-      const key = rec.name === 'ls' && f.includes('l') ? 'ls-l' : rec.name === 'grep' && f.includes('c') ? 'grep-c' : rec.name === 'grep' && (f.includes('n') || f.includes('r')) ? 'grep-n' : rec.name;
-      const tip = this.help.tips[key];
+    const lastSt = stages[stages.length - 1];
+    if (lastSt && HELP[lastSt.name] && !rec.redirect) {
+      const n = lastSt.name, f = lastSt.flags || [];
+      const key = n === 'ls' && f.includes('l') ? 'ls-l' : n === 'grep' && f.includes('c') ? 'grep-c' : n === 'grep' && (f.includes('n') || f.includes('r')) ? 'grep-n' : n === 'sort' && f.includes('n') ? 'sort-n' : n;
+      const tip = n === 'sqlite3' && String(rec.sql || '').startsWith('.') ? null : this.help.tips[key];
       if (tip && (this.s.seen['tip:' + key] || 0) < 2) { this.s.seen['tip:' + key] = (this.s.seen['tip:' + key] || 0) + 1; this.term.print({ t: tip, c: 'tip' }); }
     }
     if (rec) this.runner.onCommand(rec);
@@ -401,7 +417,8 @@ export class Game {
   openResult(sum) {
     this.pendingResult = null;
     const cards = sum.codex.map((id) => this.codex.find((c) => c.id === id)).filter(Boolean);
-    const allDone = this.allDone();
+    const ch = this.chapterOf(this.data.id);
+    const allDone = this.allDone(ch);
     const next = this.nextCase();
     const body = h('div', {},
       sum.replay ? h('p', { style: 'color:var(--dim);margin-top:0', text: '다시 해본 사건이라 보상은 없어. 실력 점검용!' }) : null,
@@ -412,10 +429,10 @@ export class Game {
         h('div', { class: 'rbox' }, h('div', { class: 'v', text: sum.noHint ? '0' : '사용' }), h('div', { class: 'l', text: '힌트' }))),
       sum.levelUp ? h('p', { style: 'color:var(--amber);font-weight:700', text: `레벨 업! 이제 Lv ${level(this.s.xp)} · ${title(this.s.xp)}` }) : null,
       cards.length ? h('div', {}, h('div', { class: 'cf-h', text: '새로 열린 도감' }), h('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, cards.map((c) => h('span', { class: 'tag', text: c.title })))) : null,
-      sum.cipher ? h('div', { style: 'margin-top:16px' }, h('div', { class: 'cf-h', text: 'NULL 이 남긴 암호 조각' }), h('span', { class: 'piece', text: sum.cipher }), h('span', { style: 'margin-left:10px;color:var(--dim);font-size:12.5px', text: `${this.s.cipher.length}/${this.season.cipher.parts} 모음` })) : null,
+      sum.cipher ? h('div', { style: 'margin-top:16px' }, h('div', { class: 'cf-h', text: 'NULL 이 남긴 암호 조각' }), h('span', { class: 'piece', text: sum.cipher }), h('span', { style: 'margin-left:10px;color:var(--dim);font-size:12.5px', text: `${this.pieces(ch).length}/${ch.cipher.parts} 모음` })) : null,
     );
     const foot = [h('button', { class: 'btn ghost', text: '도감 보기', onclick: () => { closeModal(); this.showPane('codex'); } })];
-    if (allDone && !this.s.cipherSolved) foot.push(h('button', { class: 'btn primary', text: 'NULL 의 암호 풀기', onclick: () => this.openCipher() }));
+    if (allDone && !this.solved(ch)) foot.push(h('button', { class: 'btn primary', text: 'NULL 의 암호 풀기', onclick: () => this.openCipher(ch) }));
     else if (next) foot.push(h('button', { class: 'btn primary', text: `다음 사건: ${next.title}`, onclick: () => { closeModal(); this.openCase(next.id); } }));
     else foot.push(h('button', { class: 'btn primary', text: '사건 지도', onclick: () => this.openMap() }));
     openModal({ k: 'CASE CLOSED', title: `${this.data.title} — 해결`, body, foot, onClose: () => this.term.focus() });
@@ -426,56 +443,76 @@ export class Game {
   // ── 지도 · 암호 · 관문 ────────────────────────
   openMap() {
     const curId = this.data && this.data.id;
-    const nodes = this.cases.map((c, i) => {
-      const done = !!this.s.done[c.id], open = this.unlocked(i), now = c.id === curId && !this.runner.finished;
+    const node = (c) => {
+      const i = this.cases.indexOf(c), ch = this.chapterOf(c.id), k = ch.list.indexOf(c);
+      const done = !!this.s.done[c.id], open = done || this.unlocked(i), now = c.id === curId && !this.runner.finished;
+      const why = i && !this.s.done[this.cases[i - 1].id] ? '앞 사건을 해결하면 열린다' : '앞 장 관문을 통과하면 열린다';
+      const preview = k < (ch.preview || 0) && !this.gateOpen(ch.needGate);
       return h('div', { class: 'node' + (done ? ' done' : '') + (open ? '' : ' lock') + (now ? ' now' : '') },
-        h('div', { class: 'n', text: `CASE ${String(c.no).padStart(2, '0')}` }),
+        h('div', { class: 'n', text: `CASE ${String(c.no).padStart(2, '0')}` + (preview ? ' · 미리보기' : '') }),
         h('h4', { text: open ? c.title : '???' }),
-        h('div', { class: 's', text: open ? `${c.subtitle} · ${c.time === 'night' ? '밤' : '낮'}` : '앞 사건을 해결하면 열린다' }),
+        h('div', { class: 's', text: open ? `${c.subtitle} · ${c.time === 'night' ? '밤' : '낮'}` : why }),
         open ? h('button', { class: 'btn small', text: now ? '진행 중' : done ? '다시 하기' : '시작', disabled: now, onclick: () => { closeModal(); this.openCase(c.id); } }) : null);
-    });
-    const all = this.allDone();
-    const gate = this.s.gate.s1 || {};
-    const gateRow = h('div', { class: 'gate-row' },
-      h('div', { class: 'g' }, h('b', { text: '1장 관문 · 실전 과제' }), h('span', { text: all ? (this.s.cipherSolved ? (gate.open ? '통과! 2장은 다음 업데이트에서 열린다.' : '게임 밖 실습장 과제 + 블로그 풀이 1편') : '먼저 NULL 의 암호를 풀어야 해') : '사건 5개를 모두 해결하면 열린다' })),
-      all && !this.s.cipherSolved ? h('button', { class: 'btn primary', text: '암호 풀기', onclick: () => this.openCipher() }) : null,
-      all && this.s.cipherSolved ? h('button', { class: 'btn primary', text: gate.open ? '관문 기록 보기' : '실전 과제 열기', onclick: () => this.openGate() }) : null);
-    openModal({ k: this.season.title, title: '사건 지도', body: h('div', {}, h('div', { class: 'map' }, nodes), gateRow), foot: [h('button', { class: 'btn', text: '닫기', onclick: () => closeModal() })], onClose: () => this.term.focus() });
+    };
+    const section = (ch) => {
+      const all = this.allDone(ch), sol = this.solved(ch), g = this.s.gate[ch.id] || {};
+      return h('section', { class: 'chap' },
+        h('h3', { class: 'chap-h' }, ch.title, h('span', { text: `${this.casesDone(ch)}/${ch.list.length}` })),
+        h('div', { class: 'map' }, ch.list.map(node)),
+        h('div', { class: 'gate-row' },
+          h('div', { class: 'g' }, h('b', { text: `${ch.chapter} 관문 · 실전 과제` }), h('span', { text: !all ? '사건 5개를 모두 해결하면 열린다' : !sol ? '먼저 NULL 의 암호를 풀어야 해' : g.open ? `통과 · ${g.date}` : '게임 밖 실습장 과제 + 블로그 풀이 1편' })),
+          all && !sol ? h('button', { class: 'btn primary', text: '암호 풀기', onclick: () => this.openCipher(ch) }) : null,
+          all && sol ? h('button', { class: 'btn primary', text: g.open ? '관문 기록 보기' : '실전 과제 열기', onclick: () => this.openGate(ch) }) : null));
+    };
+    openModal({ k: '한빛넷 관제 지도', title: '사건 지도', body: h('div', {}, this.chapters.map(section)), foot: [h('button', { class: 'btn', text: '닫기', onclick: () => closeModal() })], onClose: () => this.term.focus() });
   }
 
-  openCipher() {
-    const enc = this.s.cipher.join(' ');
-    const shiftText = (s, k) => s.replace(/[A-Z]/g, (ch) => String.fromCharCode(((ch.charCodeAt(0) - 65 - k + 26 * 3) % 26) + 65));
-    const truth = shiftText(enc, this.season.cipher.shift);
-    const dec = h('div', { class: 'cipher-line dec', text: enc });
-    const val = h('b', { text: '0' });
-    const range = h('input', { type: 'range', min: 0, max: 25, value: 0, oninput: () => { dec.textContent = shiftText(enc, +range.value); val.textContent = range.value; } });
+  openCipher(ch) {
+    const K = ch.cipher, isB64 = K.kind === 'base64';
+    const parts = this.pieces(ch), enc = parts.join(isB64 ? '' : ' ');
+    const shiftText = (s, k) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 - k + 26 * 3) % 26) + 65));
+    const truth = isB64 ? atob(enc) : shiftText(enc, K.shift);
     const ans = h('input', { placeholder: '풀어낸 문장을 그대로 써줘 (영어 대문자)', autocomplete: 'off' });
     const msg = h('div', { class: 'err-line' });
-    const body = h('div', {},
-      h('p', { style: 'margin-top:0', text: '사건마다 NULL 이 남긴 알파벳 조각이야. 알파벳을 일정한 칸 수만큼 밀어서 만든 암호(카이사르 암호)로 보인다. 몇 칸을 되돌려야 뜻이 통할까?' }),
-      h('div', { class: 'cipher-line enc', text: enc }),
-      h('div', { class: 'field' }, h('label', {}, '되돌릴 칸 수: ', val), range), dec,
-      h('div', { class: 'field' }, h('label', { text: '해독한 문장' }), ans), msg,
-      h('p', { style: 'color:var(--faint);font-size:12.5px', text: '카이사르 암호는 경우의 수가 25개뿐이라 전부 시도해보면 바로 풀린다(무차별 대입). 그래서 진짜 비밀을 지키는 데는 쓰지 않는다.' }));
+    let puzzle;
+    if (isB64) {
+      puzzle = [
+        h('p', { style: 'margin-top:0', text: '이번 조각은 대문자, 소문자, 숫자가 섞여 있어. 밀어서 푸는 암호가 아니라 base64 라는 인코딩의 모양이야. 조각을 순서대로 띄어쓰기 없이 이어서, 아래 터미널에서 되돌려봐.' }),
+        h('div', { class: 'cipher-line enc', style: 'letter-spacing:.04em', text: parts.join(' ') }),
+        h('p', {}, '명령 모양: ', h('code', { class: 'c', text: 'echo 이어붙인글자 | base64 -d' })),
+        h('p', { style: 'color:var(--faint);font-size:12.5px', text: '열쇠 없이 누구나 되돌릴 수 있으니 base64 는 암호가 아니야. 비밀번호를 base64 로 바꿔 저장하는 건 숨긴 게 아니라 글씨체만 바꾼 것과 같아.' })];
+    } else {
+      const dec = h('div', { class: 'cipher-line dec', text: enc });
+      const val = h('b', { text: '0' });
+      const range = h('input', { type: 'range', min: 0, max: 25, value: 0, oninput: () => { dec.textContent = shiftText(enc, +range.value); val.textContent = range.value; } });
+      puzzle = [
+        h('p', { style: 'margin-top:0', text: '사건마다 NULL 이 남긴 알파벳 조각이야. 알파벳을 일정한 칸 수만큼 밀어서 만든 암호(카이사르 암호)로 보인다. 몇 칸을 되돌려야 뜻이 통할까?' }),
+        h('div', { class: 'cipher-line enc', text: enc }),
+        h('div', { class: 'field' }, h('label', {}, '되돌릴 칸 수: ', val), range), dec,
+        h('p', { style: 'color:var(--faint);font-size:12.5px', text: '카이사르 암호는 경우의 수가 25개뿐이라 전부 시도해보면 바로 풀린다(무차별 대입). 그래서 진짜 비밀을 지키는 데는 쓰지 않는다.' })];
+    }
+    const body = h('div', {}, puzzle, h('div', { class: 'field' }, h('label', { text: '해독한 문장' }), ans), msg);
     const check = () => {
       const norm = (s) => s.toUpperCase().replace(/[^A-Z]/g, '');
       if (norm(ans.value) === norm(truth)) {
-        this.s.cipherSolved = true;
+        this.setSolved(ch);
         this.saveSoon();
-        this.msgr.push({ from: 'NULL', text: truth + '. 데이터베이스에서 기다릴게.' });
-        this.msgr.push({ from: '강도윤 선생님', text: this.season.cipher.reveal });
-        openModal({ k: 'DECODED', title: truth, body: h('div', {}, h('p', { text: this.season.cipher.reveal }), h('p', { style: 'color:var(--dim)', text: '2장이 열리려면 게임 밖 실습장에서 1장 실력을 증명해야 해.' })), foot: [h('button', { class: 'btn primary', text: '실전 과제 보기', onclick: () => this.openGate() })] });
-      } else { msg.textContent = '아직 뜻이 통하지 않아. 칸 수를 바꿔 봐.'; this.sfx('bad'); }
+        this.msgr.push({ from: 'NULL', text: truth + '. ' + (K.nullMsg || '데이터베이스에서 기다릴게.') });
+        this.msgr.push({ from: '강도윤 선생님', text: K.reveal });
+        openModal({ k: 'DECODED', title: truth, body: h('div', {}, h('p', { text: K.reveal }), h('p', { style: 'color:var(--dim)', text: K.next || '2장이 모두 열리려면 게임 밖 실습장에서 1장 실력을 증명해야 해. (2장 첫 사건은 미리보기로 바로 할 수 있어)' })), foot: [h('button', { class: 'btn primary', text: '실전 과제 보기', onclick: () => this.openGate(ch) })] });
+      } else { msg.textContent = isB64 ? '아직 아니야. 터미널에 나온 문장을 그대로 옮겼는지 봐.' : '아직 뜻이 통하지 않아. 칸 수를 바꿔 봐.'; this.sfx('bad'); }
     };
     ans.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
-    openModal({ k: 'CIPHER · 5/5', title: 'NULL 의 암호', body, foot: [h('button', { class: 'btn ghost', text: '나중에', onclick: () => closeModal() }), h('button', { class: 'btn primary', text: '확인', onclick: check })], narrow: true, onClose: () => this.term.focus() });
-    setTimeout(() => ans.focus(), 50);
+    openModal({ k: 'CIPHER · 5/5', title: 'NULL 의 암호', body, foot: [h('button', { class: 'btn ghost', text: '나중에', onclick: () => closeModal() }), h('button', { class: 'btn primary', text: '확인', onclick: check })], narrow: !isB64, dock: isB64, onClose: () => this.term.focus() });
+    if (isB64) { if (!this.sh.pipes) this.openCaseShellForCipher(); this.term.focus(); } else setTimeout(() => ans.focus(), 50);
   }
 
-  openGate() {
-    const G = this.season.gate;
-    const g = this.s.gate.s1 || (this.s.gate.s1 = { checks: {}, blog: '', open: false });
+  // 암호 풀기에는 파이프가 필요하다. 1장 사건을 보고 있었다면 셸의 파이프만 켜준다
+  openCaseShellForCipher() { this.sh.pipes = true; }
+
+  openGate(ch) {
+    const G = ch.gate;
+    const g = this.s.gate[ch.id] || (this.s.gate[ch.id] = { checks: {}, blog: '', open: false });
     const msg = h('div', { class: 'err-line' });
     const url = h('input', { value: g.blog || '', placeholder: 'https://… 내 블로그 풀이 글 주소' });
     const submit = h('button', { class: 'btn primary', text: g.open ? '통과함' : '관문 통과 신청' });
@@ -489,17 +526,18 @@ export class Game {
       h('p', { style: 'margin-top:0', text: G.lead }),
       checks,
       h('div', { class: 'field' }, h('label', { text: G.blog }), url), msg,
-      h('p', { style: 'color:var(--faint);font-size:12.5px;line-height:1.7', text: '스스로 체크하는 방식이야. 아무도 검사하지 않지만, 체크만 하고 넘어가면 2장부터는 진짜로 막힌다. 실습장마다 풀이 공개 규칙이 다르니(정답·플래그 공개 금지 등) 확인하고 써. 실습은 허락된 곳에서만.' }),
+      h('p', { style: 'color:var(--faint);font-size:12.5px;line-height:1.7', text: '스스로 체크하는 방식이야. 아무도 검사하지 않지만, 체크만 하고 넘어가면 다음 장부터는 진짜로 막힌다. 실습장마다 풀이 공개 규칙이 다르니(정답·플래그 공개 금지 등) 확인하고 써. 실습은 허락된 곳에서만.' }),
       g.open ? h('p', { style: 'color:var(--ok);font-weight:700', text: `통과 · ${g.date}` }) : null);
     submit.addEventListener('click', () => {
       g.open = true;
       g.date = new Date().toISOString().slice(0, 10);
       this.saveSoon();
-      this.msgr.push({ from: '서하은', text: '1장 졸업 축하해! 블로그 글 링크는 동아리방 게시판에 걸어둘게. 2장 급식 게시판 사건은 다음 업데이트에서 열려.' });
-      openModal({ k: 'GATE PASSED', title: '1장 통과', body: h('div', {}, h('p', { text: '시즌 1 · 1장을 끝냈어. 2장(급식 게시판의 비밀: 데이터베이스와 SQL)은 다음 업데이트에서 이어진다.' }), h('p', { style: 'color:var(--dim)', text: '기다리는 동안: SQL 인젝션 실습 페이지와 4주차 복습, Bandit 레벨 10까지.' })), foot: [h('button', { class: 'btn primary', text: '확인', onclick: () => closeModal() })], narrow: true });
+      const next = this.nextCase();
+      this.msgr.push({ from: '서하은', text: `${ch.chapter} 졸업 축하해! 블로그 글 링크는 동아리방 게시판에 걸어둘게.` });
+      openModal({ k: 'GATE PASSED', title: `${ch.chapter} 통과`, body: h('div', {}, h('p', { text: G.done || '1장을 끝냈어. 2장 · 급식 게시판의 비밀이 모두 열렸다.' })), foot: [h('button', { class: 'btn primary', text: next ? `다음 사건: ${next.title}` : '확인', onclick: () => { closeModal(); if (next) this.openCase(next.id); } })], narrow: true });
     });
     refresh();
-    openModal({ k: 'GATE · 1장', title: G.title, body, foot: [h('button', { class: 'btn ghost', text: '닫기', onclick: () => closeModal() }), submit], onClose: () => this.term.focus() });
+    openModal({ k: `GATE · ${ch.chapter}`, title: G.title, body, foot: [h('button', { class: 'btn ghost', text: '닫기', onclick: () => closeModal() }), submit], onClose: () => this.term.focus() });
   }
 
   // ── 설정 ─────────────────────────────────────
@@ -585,7 +623,7 @@ export class Game {
         break;
       case 'complete':
         this.renderAll();
-        this.room.setProgress(Object.keys(this.s.done).length, this.cases.length);
+        { const ch = this.chapterOf(this.data.id); this.room.setProgress(this.casesDone(ch), ch.list.length); }
         this.pendingResult = p;
         if (!this.ui.report) setTimeout(() => { if (this.pendingResult) this.openResult(this.pendingResult); }, 600);
         break;

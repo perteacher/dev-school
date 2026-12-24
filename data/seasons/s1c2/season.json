@@ -1,0 +1,44 @@
+{
+ "id": "s1c2",
+ "chapter": "2장",
+ "title": "2장 · 급식 게시판의 비밀",
+ "cases": [
+  "case-05.json",
+  "case-06.json",
+  "case-07.json",
+  "case-08.json",
+  "case-09.json"
+ ],
+ "preview": 1,
+ "needGate": "s1",
+ "cipher": {
+  "parts": 5,
+  "kind": "base64",
+  "next": "실습장에서 2장 실력을 증명하면 3장(인증과 세션)으로 이어진다.",
+  "nullMsg": "다음 정거장은 세션. 이미 로그인한 사람은 의심하지 않더라.",
+  "reveal": "NULL 의 다음 목표는 세션(로그인 표시). 3장 · 인증과 접근 통제에서 계속된다."
+ },
+ "gate": {
+  "title": "2장 실전 과제",
+  "lead": "이번에도 게임 밖 합법 실습장에서 직접 해보고, 블로그에 풀이를 한 편 남긴다.",
+  "tasks": [
+   {
+    "id": "bandit10",
+    "label": "OverTheWire Bandit 레벨 5 → 10 통과 (sort, uniq, base64 가 그대로 나온다)",
+    "url": "https://overthewire.org/wargames/bandit/"
+   },
+   {
+    "id": "sqli",
+    "label": "PortSwigger Academy SQL 인젝션 입문(Apprentice) 랩 2개 풀기",
+    "url": "https://portswigger.net/web-security/sql-injection"
+   },
+   {
+    "id": "juice",
+    "label": "내 개인 PC 의 OWASP Juice Shop(127.0.0.1)에서 쉬운 문제 5개 풀기. 학교 컴퓨터와 학교 인터넷에서는 하지 않기",
+    "url": "https://owasp.org/www-project-juice-shop/"
+   }
+  ],
+  "blog": "위 과제 중 하나의 풀이를 블로그에 쓰고 주소를 적어줘 (실습장의 풀이 공개 규칙을 확인하고).",
+  "done": "2장을 끝냈어. 3장(인증과 세션)은 다음 업데이트에서 이어진다."
+ }
+}

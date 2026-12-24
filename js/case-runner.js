@@ -13,6 +13,8 @@ export class CaseRunner {
     this.emit = emit;
     if (!state.cur || state.cur.id !== data.id) this.fresh();
     this.vfs = new VFS(data.fs);
+    // 플레이어가 > 로 저장한 파일을 되살린다
+    for (const [p, c] of Object.entries(state.cur.files || {})) this.vfs.put(p, { content: c, owner: 'student' });
   }
 
   fresh(keepClues = []) {
@@ -32,6 +34,7 @@ export class CaseRunner {
       patches: {},
       wrongMarks: 0,
       briefed: false,
+      files: {},
     };
   }
 
@@ -112,7 +115,14 @@ export class CaseRunner {
   static matchOne(rec, m) {
     if (!rec || !rec.ok) return false;
     const names = [].concat(m.name);
-    if (!names.includes(rec.name)) return false;
+    // pipe: 앞에서부터 이 순서로 이어진 명령이면 통과 (뒤에 더 붙여도 된다)
+    if (m.pipe) {
+      const st = rec.stages || [];
+      if (!m.pipe.every((w, i) => st[i] && [].concat(w.name).includes(st[i].name) && (w.flags || []).every((f) => st[i].flags.includes(f)) && (!w.raw || new RegExp(w.raw).test(st[i].raw.join(' '))))) return false;
+      if (m.last && (!st.length || st.length !== m.pipe.length)) return false;
+    } else if (!names.includes(rec.name)) return false;
+    if (m.sql && !new RegExp(m.sql).test(rec.sql || '')) return false;
+    if (m.save && rec.redirect !== m.save) return false;
     if (m.flags && !m.flags.every((f) => rec.flags.includes(f))) return false;
     if (m.raw && !m.raw.every((r) => (rec.raw || []).includes(r))) return false;
     if (m.path && !CaseRunner.pathHit(rec.paths.length ? rec.paths : [rec.cwd], m.path)) return false;
@@ -257,6 +267,8 @@ export class CaseRunner {
     this.emit('msg', { from: '서하은', text: `힌트 ${lv + 1}/${hs.length}: ${hs[lv]}` });
     return { ok: true, level: lv + 1, total: hs.length };
   }
+
+  saveFile(path, content) { (this.cur.files || (this.cur.files = {}))[path] = content; }
 
   complete() {
     const c = this.cur;

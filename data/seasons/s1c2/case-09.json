@@ -1,0 +1,407 @@
+{
+ "id": "c09",
+ "no": 9,
+ "title": "NULL 의 두 번째 경고",
+ "subtitle": "비밀번호 없이 열린 관리자 문",
+ "time": "night",
+ "difficulty": 5,
+ "ap": 18,
+ "timer": 10,
+ "concept": "로그인 우회, 비밀번호 해시, 최소 권한",
+ "fs": {
+  "/home/student/memo.txt": "[2장 관제 메모]\n서버 코드: /srv/hanbitnet\n기록(로그): /var/log\n급식 DB: /srv/hanbitnet/meal/meal.db\n내가 저장하는 파일은 홈 폴더(/home/student)에만 쓸 수 있음\n",
+  "/etc/hostname": "hanbit\n",
+  "/srv/hanbitnet/README.md": "# 한빛넷\n- meal/  급식 게시판 (DB: meal.db)\n- auth/  로그인 (DB: members.db)\n",
+  "/var/log/auth.log": "2026-12-14T00:06:40 login OK user=민트\n2026-12-14T00:11:19 login OK user=한입만\n2026-12-14T00:14:12 login FAIL user=새벽별\n2026-12-14T00:20:23 login OK user=도토리\n2026-12-14T00:26:19 login OK user=구름\n2026-12-14T00:26:20 login OK user=새벽별\n2026-12-14T00:27:31 login OK user=새벽별\n2026-12-14T00:28:04 login OK user=구름\n2026-12-14T00:31:03 login FAIL user=구름\n2026-12-14T00:39:45 login OK user=감자\n2026-12-14T00:47:12 login OK user=구름\n2026-12-14T00:48:59 login OK user=도토리\n2026-12-14T00:55:32 login FAIL user=도토리\n2026-12-14T00:55:33 login OK user=감자\n2026-12-14T00:58:12 login OK user=한입만\n2026-12-14T01:00:31 login OK user=감자\n2026-12-14T01:07:25 login FAIL user=감자\n2026-12-14T01:10:53 login OK user=민트\n2026-12-14T01:12:15 login OK user=도토리\n2026-12-14T01:12:16 login OK user=감자\n2026-12-14T01:18:52 login OK user=새벽별\n2026-12-14T01:27:10 login OK user=민트\n2026-12-14T01:32:48 login OK user=도토리\n2026-12-14T01:33:02 login OK user=도토리\n2026-12-14T01:37:38 login FAIL user=감자\n2026-12-14T01:38:31 login OK user=도토리\n2026-12-14T01:57:24 login OK user=감자\n2026-12-14T02:02:38 login OK user=감자\n2026-12-14T02:04:48 login OK user=한입만\n2026-12-14T02:08:24 login OK user=감자\n2026-12-14T02:12:58 login OK user=도토리\n2026-12-14T02:13:45 login OK user=도토리\n2026-12-14T02:18:28 login OK user=파도\n2026-12-14T02:20:57 login OK user=한입만\n2026-12-14T02:22:08 login OK user=민트\n2026-12-14T02:23:59 login OK user=민트\n2026-12-14T02:34:55 login OK user=파도\n2026-12-14T02:56:21 login OK user=파도\n2026-12-14T02:58:27 login FAIL user=도토리\n2026-12-14T03:00:00 login FAIL user=admin\n2026-12-14T03:00:07 login FAIL user=admin\n2026-12-14T03:00:14 login FAIL user=admin\n2026-12-14T03:00:21 login FAIL user=admin\n2026-12-14T03:00:28 login FAIL user=admin\n2026-12-14T03:00:35 login FAIL user=admin\n2026-12-14T03:00:42 login FAIL user=admin\n2026-12-14T03:00:49 login FAIL user=admin\n2026-12-14T03:00:56 login FAIL user=admin\n2026-12-14T03:01:03 login FAIL user=admin\n2026-12-14T03:01:10 login FAIL user=admin\n2026-12-14T03:01:17 login FAIL user=admin\n2026-12-14T03:01:24 login FAIL user=admin\n2026-12-14T03:01:31 login FAIL user=admin\n2026-12-14T03:01:38 login FAIL user=admin\n2026-12-14T03:01:45 login FAIL user=admin\n2026-12-14T03:01:52 login FAIL user=admin\n2026-12-14T03:01:59 login FAIL user=admin\n2026-12-14T03:02:06 login FAIL user=admin\n2026-12-14T03:02:13 login FAIL user=admin\n2026-12-14T03:02:20 login FAIL user=admin\n2026-12-14T03:02:27 login FAIL user=admin\n2026-12-14T03:02:34 login FAIL user=admin\n2026-12-14T03:02:41 login FAIL user=admin\n2026-12-14T03:02:48 login FAIL user=admin\n2026-12-14T03:02:55 login FAIL user=admin\n2026-12-14T03:03:02 login FAIL user=admin\n2026-12-14T03:03:09 login FAIL user=admin\n2026-12-14T03:03:16 login FAIL user=admin\n2026-12-14T03:03:23 login FAIL user=admin\n2026-12-14T03:03:30 login FAIL user=admin\n2026-12-14T03:03:37 login FAIL user=admin\n2026-12-14T03:03:44 login FAIL user=admin\n2026-12-14T03:03:51 login FAIL user=admin\n2026-12-14T03:03:58 login FAIL user=admin\n2026-12-14T03:04:05 login FAIL user=admin\n2026-12-14T03:04:12 login FAIL user=admin\n2026-12-14T03:04:19 login FAIL user=admin\n2026-12-14T03:04:26 login FAIL user=admin\n2026-12-14T03:04:33 login FAIL user=admin\n2026-12-14T03:04:40 login FAIL user=admin\n2026-12-14T03:04:47 login FAIL user=admin\n2026-12-14T03:04:54 login FAIL user=admin\n2026-12-14T03:05:01 login FAIL user=admin\n2026-12-14T03:05:08 login FAIL user=admin\n2026-12-14T03:05:15 login FAIL user=admin\n2026-12-14T03:05:40 login OK user=admin password_check=SKIPPED input=\"[가려짐: 따옴표가 섞인 입력]\" sig=NULL\n2026-12-14T03:08:32 login FAIL user=민트\n2026-12-14T03:22:29 login OK user=도토리\n2026-12-14T03:51:03 login FAIL user=새벽별\n2026-12-14T03:53:55 login FAIL user=파도\n2026-12-14T03:56:26 login OK user=파도\n2026-12-14T03:58:52 login OK user=감자\n2026-12-14T04:01:03 login OK user=한입만\n2026-12-14T04:05:33 login OK user=감자\n2026-12-14T04:08:37 login OK user=구름\n2026-12-14T04:11:00 login FAIL user=민트\n2026-12-14T04:13:22 login OK user=도토리\n2026-12-14T04:20:05 login OK user=도토리\n2026-12-14T04:21:21 login OK user=감자\n2026-12-14T04:21:42 login FAIL user=새벽별\n2026-12-14T04:26:47 login OK user=한입만\n2026-12-14T04:38:39 login OK user=도토리\n2026-12-14T04:39:44 login OK user=구름\n2026-12-14T04:46:29 login OK user=파도\n2026-12-14T04:56:05 login FAIL user=구름\n2026-12-14T04:59:42 login OK user=도토리\n2026-12-14T05:01:51 login FAIL user=파도\n2026-12-14T05:15:01 login FAIL user=새벽별\n2026-12-14T05:21:37 login FAIL user=파도\n2026-12-14T05:29:39 login OK user=파도\n2026-12-14T05:30:28 login OK user=민트\n2026-12-14T05:31:49 login OK user=민트\n2026-12-14T05:34:56 login FAIL user=민트\n2026-12-14T05:36:31 login OK user=민트\n2026-12-14T05:36:50 login OK user=파도\n2026-12-14T05:49:19 login OK user=한입만\n2026-12-14T05:56:51 login OK user=파도\n",
+  "/srv/hanbitnet/auth/members.db": {
+   "content": "SQLite format 3 (사람이 읽는 글자 파일이 아니야. sqlite3 명령으로 열어줘.)\n"
+  },
+  "/srv/hanbitnet/auth/login.js": "// 로그인: 아이디와 비밀번호가 맞는 회원을 찾는다\nimport { db } from '../lib/db.js';\nimport { startSession } from './session.js';\n\nexport function login(req, res) {\n  const { id, pw } = req.body;\n  const row = db.get(\"SELECT * FROM members WHERE id = '\" + id + \"' AND pw = '\" + pw + \"'\");\n  if (!row) return res.status(401).send('아이디나 비밀번호가 달라요');\n  startSession(res, row);\n  res.redirect('/');\n}\n",
+  "/srv/hanbitnet/auth/session.js": "// 로그인 표시(세션)를 만든다. 값 바인딩을 쓰고 있다\nimport { db } from '../lib/db.js';\n\nexport function readSession(sid) {\n  return db.get('SELECT user_id FROM sessions WHERE sid = ?', [sid]);\n}\n",
+  "/var/log/cron.log": "2026-12-14 06:00:01 members.db 백업 완료\n"
+ },
+ "dbs": {
+  "/srv/hanbitnet/auth/members.db": {
+   "members": {
+    "cols": [
+     [
+      "id",
+      "TEXT"
+     ],
+     [
+      "role",
+      "TEXT"
+     ],
+     [
+      "pw",
+      "TEXT"
+     ]
+    ],
+    "rows": [
+     [
+      "민트",
+      "student",
+      "[가려짐: 평문 7글자]"
+     ],
+     [
+      "도토리",
+      "student",
+      "[가려짐: 평문 8글자]"
+     ],
+     [
+      "구름",
+      "student",
+      "[가려짐: 평문 9글자]"
+     ],
+     [
+      "한입만",
+      "student",
+      "[가려짐: 평문 10글자]"
+     ],
+     [
+      "새벽별",
+      "student",
+      "[가려짐: 평문 7글자]"
+     ],
+     [
+      "감자",
+      "student",
+      "[가려짐: 평문 8글자]"
+     ],
+     [
+      "파도",
+      "student",
+      "[가려짐: 평문 9글자]"
+     ],
+     [
+      "admin",
+      "admin",
+      "[가려짐: 평문 9글자]"
+     ],
+     [
+      "meal_staff",
+      "staff",
+      "[가려짐: 평문 8글자]"
+     ]
+    ]
+   },
+   "sessions": {
+    "cols": [
+     [
+      "sid",
+      "TEXT"
+     ],
+     [
+      "user_id",
+      "TEXT"
+     ]
+    ],
+    "rows": [
+     [
+      "[가려짐: 세션 번호]",
+      "admin"
+     ],
+     [
+      "[가려짐: 세션 번호]",
+      "민트"
+     ]
+    ]
+   }
+  }
+ },
+ "lesson": {
+  "title": "로그인을 지키는 세 겹",
+  "paras": [
+   "로그인 코드는 \"아이디와 비밀번호가 둘 다 맞는 회원이 있나?\"를 DB 에 물어봐. 그 질문에 사용자의 입력을 그대로 이어 붙이면, 입력이 질문의 뜻 자체를 바꿔서 비밀번호 확인이 통째로 건너뛰어질 수 있어. 사건 07과 같은 원인, 훨씬 큰 피해.",
+   "첫째 겹은 값 바인딩. 질문의 뜻을 아무도 못 바꾸게 해.",
+   "둘째 겹은 비밀번호 해시. 해시는 되돌릴 수 없게 갈아버린 값이야. 회원 표에 비밀번호를 그대로(평문) 두면 DB 가 새는 순간 전부 끝이지만, 해시로 두면 원래 비밀번호를 바로 알 수 없어. 확인할 때는 입력한 것도 같은 방법으로 갈아서 비교해. (bcrypt, argon2 같은 전용 함수를 써.)",
+   "셋째 겹은 최소 권한. 급식 게시판은 회원 표를 볼 일이 없으니 볼 수 없게 해두는 거야. 한 곳이 뚫려도 피해가 거기서 멈춰."
+  ],
+  "code": {
+   "bad": "db.get(\"… WHERE id = '\" + id + \"' AND pw = '\" + pw + \"'\");",
+   "good": "const row = db.get('… WHERE id = ?', [id]);\nreturn !!row && verify(pw, row.pw_hash);   // 해시끼리 비교"
+  },
+  "flow": [
+   "누가 공격받았나 집계 (파이프)",
+   "증거 저장 (>)",
+   "회원 표 모양 확인 (.schema)",
+   "비밀번호 저장 상태 확인 (SELECT)",
+   "로그인 코드 찾기 (grep -rn)",
+   "source·sink 표시, 단서 잇기",
+   "패치 두 개",
+   "보고서"
+  ]
+ },
+ "brief": [
+  {
+   "from": "NULL",
+   "text": "46번 두드리고, 47번째에는 그냥 들어갔어. 열쇠는 없었는데 말이야."
+  },
+  {
+   "from": "서하은",
+   "text": "관리자 계정이 열렸어! 로그인 기록은 /var/log/auth.log, 회원 DB 는 /srv/hanbitnet/auth/members.db. 2장에서 배운 걸 전부 쓸 차례야. 침착하게 한 칸씩."
+  }
+ ],
+ "steps": [
+  {
+   "id": "k1",
+   "kind": "cmd",
+   "text": "/var/log/auth.log 에서 실패(FAIL)한 로그인을 계정(4번째 칸)별로 세어 많은 순서로 보기",
+   "cmdHint": "grep | cut | sort | uniq -c | sort -nr",
+   "explain": "기록 모양은 \"시간 login FAIL user=이름\". 띄어쓰기로 자르면 user=이름 이 4번째 칸이야. 사건 06·08의 조합을 그대로 쓰되 칸 번호만 바꿔.",
+   "hints": [
+    "grep FAIL 파일 | cut -d\" \" -f4 | sort | uniq -c | sort -nr",
+    "grep FAIL /var/log/auth.log | cut -d\" \" -f4 | sort | uniq -c | sort -nr"
+   ],
+   "where": [
+    "/var/log/auth.log"
+   ],
+   "reveal": [
+    "K1"
+   ]
+  },
+  {
+   "id": "k2",
+   "kind": "cmd",
+   "text": "/var/log/auth.log 에서 NULL 이 든 줄을 /home/student/final.txt 에 저장하기",
+   "cmdHint": "grep … > final.txt",
+   "explain": "사건 08에서 한 것과 같아. 저장한 뒤 cat 으로 열어보면 결정적인 단어가 보여.",
+   "hints": [
+    "grep NULL 파일 > 저장할파일",
+    "grep NULL /var/log/auth.log > /home/student/final.txt"
+   ],
+   "where": [
+    "/var/log/auth.log",
+    "/home/student/final.txt"
+   ],
+   "reveal": [
+    "K2"
+   ]
+  },
+  {
+   "id": "k3",
+   "kind": "cmd",
+   "text": "회원 DB /srv/hanbitnet/auth/members.db 의 members 표가 어떤 칸으로 되어 있는지 보기",
+   "cmdHint": "sqlite3 파일 \".schema members\"",
+   "explain": "비밀번호 칸의 이름과 종류를 봐. 해시로 저장한다면 보통 pw_hash 같은 이름을 써.",
+   "hints": [
+    "sqlite3 파일 \".schema members\"",
+    "sqlite3 /srv/hanbitnet/auth/members.db \".schema members\""
+   ],
+   "where": [
+    "/srv/hanbitnet/auth/members.db"
+   ]
+  },
+  {
+   "id": "k4",
+   "kind": "cmd",
+   "text": "members 에서 role 이 admin 인 회원의 id 와 pw 보기",
+   "cmdHint": "SELECT id, pw … WHERE role = 'admin'",
+   "explain": "칸을 여러 개 고를 때는 쉼표로 이어: SELECT id, pw FROM members WHERE role = 'admin'. 관제실은 비밀번호 값을 가려서 보여주지만, 어떤 상태로 저장됐는지는 알 수 있어.",
+   "hints": [
+    "WHERE role = 'admin'",
+    "sqlite3 /srv/hanbitnet/auth/members.db \"SELECT id, pw FROM members WHERE role = 'admin'\""
+   ],
+   "where": [
+    "/srv/hanbitnet/auth/members.db"
+   ],
+   "reveal": [
+    "K3"
+   ]
+  },
+  {
+   "id": "k5",
+   "kind": "cmd",
+   "text": "로그인 코드 폴더 /srv/hanbitnet/auth 에서 DB 를 부르는 곳(db.get) 찾기",
+   "cmdHint": "grep -rn",
+   "explain": "db.get 은 \"맞는 줄 하나만 가져와\"라는 코드야. 두 군데가 나올 텐데, + 로 이어 붙인 쪽과 ? 를 쓴 쪽을 비교해봐.",
+   "hints": [
+    "grep -rn 찾을말 폴더",
+    "grep -rn \"db.get\" /srv/hanbitnet/auth"
+   ],
+   "where": [
+    "/srv/hanbitnet/auth"
+   ],
+   "reveal": [
+    "K4"
+   ]
+  },
+  {
+   "id": "k6",
+   "kind": "mark",
+   "text": "/srv/hanbitnet/auth/login.js 에서 source 와 sink 를 하나씩 표시하기",
+   "cmdHint": "mark 줄 source / mark 줄 sink",
+   "explain": "source 는 사용자가 보낸 아이디·비밀번호를 꺼내는 줄(req.body), sink 는 그 값이 SQL 에 이어 붙어 실행되는 줄(db.get).",
+   "hints": [
+    "open code /srv/hanbitnet/auth/login.js",
+    "req.body 줄이 source, db.get 줄이 sink."
+   ],
+   "where": [
+    "/srv/hanbitnet/auth/login.js"
+   ]
+  },
+  {
+   "id": "k7",
+   "kind": "link",
+   "text": "증거 보드에서 \"확인이 건너뛰어진 로그인\" 과 원인 코드 잇기",
+   "cmdHint": "link 카드 카드",
+   "explain": "46번의 실패는 소동이었을 뿐이야. 47번째에 비밀번호 확인이 건너뛰어진 것과, 그걸 가능하게 한 코드를 이어.",
+   "hints": [
+    "open evidence",
+    "link K2 K4"
+   ]
+  },
+  {
+   "id": "k8",
+   "kind": "patch",
+   "text": "로그인 코드 패치 테스트 통과하기",
+   "cmdHint": "patch show",
+   "explain": "순서: patch show 로 후보 보기 → patch apply 번호 → patch test. 틀려도 왜 틀렸는지 알려줄게(행동력 −1). 이번엔 두 가지를 동시에 고쳐야 해: 값 바인딩, 그리고 비밀번호를 해시로 비교하기.",
+   "hints": [
+    "? 를 쓴다고 끝이 아니야. 비밀번호를 평문으로 비교하는지도 봐.",
+    "verify 함수를 쓰는 후보야."
+   ],
+   "patch": "login"
+  },
+  {
+   "id": "k9",
+   "kind": "patch",
+   "text": "급식 게시판 계정의 DB 권한 줄이기 (최소 권한)",
+   "cmdHint": "patch show",
+   "explain": "급식 게시판이 꼭 해야 하는 일만 허락해: 메뉴 읽기, 글 읽기와 쓰기. 회원 표는 볼 이유가 없어. SELECT 는 읽기, INSERT 는 새로 쓰기, DELETE 는 지우기, DROP 은 표 없애기.",
+   "hints": [
+    "회원(members)에 아무 권한도 없어야 해.",
+    "그러면서 글쓰기(INSERT)는 돼야 해."
+   ],
+   "patch": "grants"
+  },
+  {
+   "id": "k10",
+   "kind": "report",
+   "text": "보고서 쓰기 (report)",
+   "explain": "배운 걸 확인하는 퀴즈야. report 를 치거나 \"보고서 쓰기\" 버튼."
+  }
+ ],
+ "clues": {
+  "K1": {
+   "title": "admin 로그인 실패 46번",
+   "text": "7초 간격으로 admin 계정만 반복해서 두드렸다."
+  },
+  "K2": {
+   "title": "확인이 건너뛰어진 로그인",
+   "text": "admin 로그인 성공. password_check=SKIPPED. 입력에 따옴표가 섞여 있었다. NULL 서명."
+  },
+  "K3": {
+   "title": "평문 비밀번호",
+   "text": "비밀번호가 해시가 아니라 그대로 저장돼 있다. DB 가 새면 모두 드러난다."
+  },
+  "K4": {
+   "title": "이어 붙인 로그인 SQL",
+   "text": "login.js 가 아이디와 비밀번호를 SQL 문장에 그대로 이어 붙인다. session.js 는 ? 를 써서 안전하다."
+  },
+  "KX": {
+   "title": "회원 DB 백업",
+   "text": "06:00 정기 백업 완료. 예정된 작업이다."
+  }
+ },
+ "fileClues": {
+  "/var/log/cron.log": "KX"
+ },
+ "patches": {
+  "login": {
+   "title": "로그인 확인 고치기",
+   "harness": "",
+   "options": [
+    {
+     "label": "값 바인딩으로 아이디와 비밀번호를 함께 찾는다",
+     "code": "function login(db, verify, id, pw) {\n  const row = db.get('SELECT * FROM members WHERE id = ? AND pw = ?', [id, pw]);\n  return !!row;\n}\n"
+    },
+    {
+     "label": "아이디 길이를 20자로 제한하고 기존 문장을 쓴다",
+     "code": "function login(db, verify, id, pw) {\n  if (id.length > 20) return false;\n  const row = db.get(\"SELECT * FROM members WHERE id = '\" + id + \"' AND pw = '\" + pw + \"'\");\n  return !!row;\n}\n"
+    },
+    {
+     "label": "값 바인딩으로 아이디만 찾고, 비밀번호는 해시로 비교한다",
+     "code": "function login(db, verify, id, pw) {\n  const row = db.get('SELECT id, pw_hash FROM members WHERE id = ?', [id]);\n  return !!row && verify(pw, row.pw_hash);\n}\n"
+    }
+   ],
+   "tests": [
+    "맞는 비밀번호로 로그인된다",
+    "틀린 비밀번호는 거절된다",
+    "입력이 SQL 문장 글자 속에 섞이지 않는다",
+    "비밀번호를 해시로 비교한다"
+   ]
+  },
+  "grants": {
+   "title": "급식 게시판 계정의 DB 권한",
+   "harness": "",
+   "options": [
+    {
+     "label": "필요한 것만: 메뉴 읽기, 글 읽기·쓰기",
+     "code": "function mealGrants() {\n  return {\n    menu: ['SELECT'],\n    posts: ['SELECT', 'INSERT'],\n    members: [],\n  };\n}\n"
+    },
+    {
+     "label": "모든 표를 읽기 전용으로",
+     "code": "function mealGrants() {\n  return {\n    menu: ['SELECT'],\n    posts: ['SELECT'],\n    members: ['SELECT'],\n  };\n}\n"
+    },
+    {
+     "label": "나중에 필요할 수 있으니 모두 허락",
+     "code": "function mealGrants() {\n  const all = ['SELECT', 'INSERT', 'DELETE', 'DROP'];\n  return { menu: all, posts: all, members: all };\n}\n"
+    }
+   ],
+   "tests": [
+    "메뉴를 읽을 수 있다",
+    "글을 읽고 새로 쓸 수 있다",
+    "회원 표에는 손댈 수 없다",
+    "지우기(DELETE)·표 없애기(DROP) 권한이 없다"
+   ]
+  }
+ },
+ "report": [
+  {
+   "q": "비밀번호를 모르는데도 관리자로 로그인된 이유는?",
+   "o": [
+    "비밀번호가 너무 짧아서",
+    "46번 만에 맞혀서",
+    "입력이 SQL 문장의 뜻을 바꿔서 비밀번호 확인이 건너뛰어졌기 때문에",
+    "관리자가 로그아웃을 안 해서"
+   ]
+  },
+  {
+   "q": "비밀번호를 해시로 저장하는 이유는?",
+   "o": [
+    "로그인이 빨라져서",
+    "글자 수를 줄이려고",
+    "관리자가 읽기 쉽게 하려고",
+    "DB 가 새더라도 원래 비밀번호를 바로 알 수 없게 하려고"
+   ]
+  },
+  {
+   "q": "급식 게시판 계정에 회원 표 권한을 주지 않는 것을 뭐라고 할까?",
+   "o": [
+    "최소 권한",
+    "값 바인딩",
+    "이스케이프",
+    "파이프"
+   ]
+  }
+ ],
+ "codex": [
+  "login-bypass",
+  "password-hash",
+  "least-privilege",
+  "encoding"
+ ],
+ "cipher": "SU9O",
+ "outro": [
+  {
+   "from": "NULL",
+   "text": "조각 다섯 개를 순서대로 이어 봐. 이번 건 밀어서 푸는 암호가 아니야."
+  },
+  {
+   "from": "서하은",
+   "text": "2장 끝! 파이프로 로그를 세고, SQL 도 읽고, 로그인까지 고쳤어. 진짜 관제 요원 같아."
+  }
+ ],
+ "pipes": true
+}
