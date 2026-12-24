@@ -311,6 +311,9 @@ input[type=range] { width: 100%; accent-color: var(--lantern); }
 .tform input:focus { border-color: var(--lantern); }
 .tlegal { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--faint); text-align: left; border-left: 2px solid rgba(255,184,77,.5); padding-left: 12px; }
 .tlegal b { color: var(--amber); font-weight: 600; }
+.tlink { margin-top: 16px; font-size: 13px; }
+.tlink a { color: var(--lantern); text-decoration: underline; text-underline-offset: 3px; }
+.tlink a:hover { color: var(--text); }
 
 /* 토스트 */
 #toast { position: fixed; left: 50%; top: calc(var(--hud) + 16px); transform: translateX(-50%); z-index: 60; display: grid; gap: 8px; pointer-events: none; }
